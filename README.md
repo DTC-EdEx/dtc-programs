@@ -24,6 +24,7 @@ program's files reaches another program. Guides:
 - [Setting up a sub-account](docs/canvas-sub-account-setup.md)
 - [Building a program-only activity and moving it into SALT](docs/program-activities.md)
 - [Testing SALT in Canvas Beta](docs/canvas-beta-testing.md) (optional; production is the default)
+- [Banner images](docs/banners.md) (stored here so links never expire)
 - [GitHub organization settings](docs/github-organization-setup.md) (owners)
 
 ## Folder layout
@@ -39,6 +40,8 @@ programs/<program>/
     canvas-upload/            two loader files, uploaded once to the sub-account theme
     home-page/                (one file per course, e.g. tepl-1120.html)
     student-lounge/           Student Lounge (orientation course) pages
+    banners/home-page/        banner images for course home pages
+    banners/student-lounge/   banner images for the Student Lounge
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
 .github/CODEOWNERS            who is notified about changes to each folder
 ```
