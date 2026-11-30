@@ -1,6 +1,6 @@
 # DTC EdEx — Program Pages
 
-Home pages, orientation pages, and pilot activities for every Davis Tech program,
+Course home pages, Student Lounges, and pilot activities for every Davis Tech program,
 built on the shared [SALT framework](https://github.com/DTC-EdEx/DTC-Main-SALT).
 
 Think of it like a team playbook: **SALT** is the core offense everyone runs,
@@ -24,20 +24,21 @@ program's files reaches another program. Guides:
 - [Setting up a sub-account](docs/canvas-sub-account-setup.md)
 - [Building a program-only activity and moving it into SALT](docs/program-activities.md)
 - [Testing SALT in Canvas Beta](docs/canvas-beta-testing.md) (optional; production is the default)
+- [GitHub organization settings](docs/github-organization-setup.md) (owners)
 
 ## Folder layout
 
 ```
 CLAUDE.md                     team rules Claude reads every session
-templates/                    orientation page template, program CLAUDE.md template
+templates/                    program CLAUDE.md template
 docs/                         how-to guides
 programs/<program>/
     CLAUDE.md                 how this program uses Canvas (fill this in!)
     program.css               pilot activity styles
     program.js                pilot activity code
     canvas-upload/            two loader files, uploaded once to the sub-account theme
-    home-page/                home page HTML
-    orientation/              orientation page HTML
+    home-page/                (one file per course, e.g. tepl-1120.html)
+    student-lounge/           Student Lounge (orientation course) pages
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
 .github/CODEOWNERS            who is notified about changes to each folder
 ```
@@ -51,7 +52,12 @@ programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts i
    a computer and in the Canvas mobile app.
 4. Run the **Canvas accessibility checker** and **UDOIT**.
 5. Open a pull request and complete its checklist. The program's designer is
-   automatically asked to look. Anyone on the team can merge.
+   automatically notified.
+   - **Your own program:** merge it yourself.
+   - **Home pages:** Heather may merge in any program. **Student Lounges:** Keith
+     may merge in any program.
+   - **Someone else's program otherwise:** wait for that designer's approval.
+   - **SALT itself (DTC-Main-SALT):** Trae or Wes approves.
 6. Paste the final HTML into the real course.
 
 ## Programs
