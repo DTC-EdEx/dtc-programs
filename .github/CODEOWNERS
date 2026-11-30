@@ -1,52 +1,171 @@
-# CODEOWNERS — who is ASKED TO REVIEW changes to each folder.
-# This team uses it to NOTIFY, not to block: anyone on the team can merge
-# ("Require review from Code Owners" stays OFF for this repository).
-# GitHub uses the LAST line that matches a file.
+# CODEOWNERS: who is NOTIFIED about changes to each folder.
+# Nothing here blocks a merge ("Require review from Code Owners" stays OFF).
+# Team rule (also in CLAUDE.md): designers merge changes to their own programs
+# themselves. A change that touches someone else's program waits for that
+# designer's approval, except Heather's home page work and Keith's Student
+# Lounge work, which they may merge in any program.
+# GitHub uses the LAST line that matches a file, so the home-page and
+# student-lounge lines list the program's designer again.
 #
-# TODO: replace each @NAME-GITHUB-USERNAME with the person's real
-# GitHub username once their account exists.
+# TODO: replace each @NAME-GITHUB-USERNAME with the person's real username.
 
-# Default: anything not listed below
-*    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+*            @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/CLAUDE.md   @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/.github/    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
-# Team-wide rules and pull request checklist (accessibility lead reviews)
-/CLAUDE.md                       @JODIE-GITHUB-USERNAME @DurtschiDTCLSA
-/.github/                        @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# Nurse Assistant / Home Health Aide
+/programs/nurse-assistant-home-health-aide/                   @HEATHER-GITHUB-USERNAME
+/programs/nurse-assistant-home-health-aide/home-page/         @HEATHER-GITHUB-USERNAME
+/programs/nurse-assistant-home-health-aide/student-lounge/    @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
-# Shared templates: role leads keep these consistent across programs
-/templates/orientation-page.html @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
+# Dental Assisting
+/programs/dental-assisting/                                   @HEATHER-GITHUB-USERNAME
+/programs/dental-assisting/home-page/                         @HEATHER-GITHUB-USERNAME
+/programs/dental-assisting/student-lounge/                    @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
-# Programs: the program's designer (plus a backup) is asked to look at
-# every change, including home page and orientation changes made by others.
-# The UDC line also covers every UDC sub-account folder inside it.
-/programs/nurse-assistant-home-health-aide/       @HEATHER-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/dental-assisting/                       @HEATHER-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/drafting-and-design/                    @HEATHER-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/surgical-technology/                    @HEATHER-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/phlebotomy/                             @HEATHER-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/business/                               @HEATHER-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/manufacturing-technology/               @IXCHEL-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/firefighter-emt-advanced-emt/           @IXCHEL-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/udc-programs/                           @IXCHEL-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/pharmacy-technician/                    @JODIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/machining-technology/                   @JODIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/cosmetology/                            @JODIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/nail-technician/                        @JODIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/culinary-arts/                          @JODIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/esthetician-brow-and-lash/              @JODIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/it-networking-and-cybersecurity/        @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/automation-control-systems-robotics/    @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/web-and-graphic-design/                 @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/automotive-advanced-automotive/         @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/medical-assistant/                      @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/diesel-technology/                      @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/medical-coding-and-billing/             @KEITH-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/data-technician-software-development/   @STACIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/welding-technology/                     @STACIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/cdl-class-a/                            @STACIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/practical-nursing/                      @STACIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/workplace-success-academic-development/ @STACIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/composite-technology/                   @STACIE-GITHUB-USERNAME @DurtschiDTCLSA
-/programs/electrical-apprenticeship/              @DurtschiDTCLSA @WES-GITHUB-USERNAME
-/programs/plumbing-apprenticeship/                @DurtschiDTCLSA @WES-GITHUB-USERNAME
-/programs/hvacr-technician/                       @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# Drafting and Design
+/programs/drafting-and-design/                                @HEATHER-GITHUB-USERNAME
+/programs/drafting-and-design/home-page/                      @HEATHER-GITHUB-USERNAME
+/programs/drafting-and-design/student-lounge/                 @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Surgical Technology
+/programs/surgical-technology/                                @HEATHER-GITHUB-USERNAME
+/programs/surgical-technology/home-page/                      @HEATHER-GITHUB-USERNAME
+/programs/surgical-technology/student-lounge/                 @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Phlebotomy
+/programs/phlebotomy/                                         @HEATHER-GITHUB-USERNAME
+/programs/phlebotomy/home-page/                               @HEATHER-GITHUB-USERNAME
+/programs/phlebotomy/student-lounge/                          @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Business
+/programs/business/                                           @HEATHER-GITHUB-USERNAME
+/programs/business/home-page/                                 @HEATHER-GITHUB-USERNAME
+/programs/business/student-lounge/                            @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Manufacturing Technology
+/programs/manufacturing-technology/                           @IXCHEL-GITHUB-USERNAME
+/programs/manufacturing-technology/home-page/                 @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/manufacturing-technology/student-lounge/            @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Firefighter / EMT / Advanced EMT
+/programs/firefighter-emt-advanced-emt/                       @IXCHEL-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/home-page/             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/student-lounge/        @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# UDC Programs
+/programs/udc-programs/                                       @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/home-page/                             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/udc-programs/student-lounge/                        @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/udc-programs/*/home-page/                           @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/udc-programs/*/student-lounge/                      @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Pharmacy Technician
+/programs/pharmacy-technician/                                @JODIE-GITHUB-USERNAME
+/programs/pharmacy-technician/home-page/                      @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/pharmacy-technician/student-lounge/                 @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Machining Technology
+/programs/machining-technology/                               @JODIE-GITHUB-USERNAME
+/programs/machining-technology/home-page/                     @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/machining-technology/student-lounge/                @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Cosmetology
+/programs/cosmetology/                                        @JODIE-GITHUB-USERNAME
+/programs/cosmetology/home-page/                              @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/cosmetology/student-lounge/                         @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Nail Technician
+/programs/nail-technician/                                    @JODIE-GITHUB-USERNAME
+/programs/nail-technician/home-page/                          @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/nail-technician/student-lounge/                     @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Culinary Arts
+/programs/culinary-arts/                                      @JODIE-GITHUB-USERNAME
+/programs/culinary-arts/home-page/                            @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/culinary-arts/student-lounge/                       @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Esthetician / Brow and Lash
+/programs/esthetician-brow-and-lash/                          @JODIE-GITHUB-USERNAME
+/programs/esthetician-brow-and-lash/home-page/                @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/esthetician-brow-and-lash/student-lounge/           @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Information Technology / Networking and Cybersecurity
+/programs/it-networking-and-cybersecurity/                    @KEITH-GITHUB-USERNAME
+/programs/it-networking-and-cybersecurity/home-page/          @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/it-networking-and-cybersecurity/student-lounge/     @KEITH-GITHUB-USERNAME
+
+# Automation Technology / Control Systems and Robotics
+/programs/automation-control-systems-robotics/                @KEITH-GITHUB-USERNAME
+/programs/automation-control-systems-robotics/home-page/      @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/automation-control-systems-robotics/student-lounge/ @KEITH-GITHUB-USERNAME
+
+# Web and Graphic Design
+/programs/web-and-graphic-design/                             @KEITH-GITHUB-USERNAME
+/programs/web-and-graphic-design/home-page/                   @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/web-and-graphic-design/student-lounge/              @KEITH-GITHUB-USERNAME
+
+# Automotive / Advanced Automotive
+/programs/automotive-advanced-automotive/                     @KEITH-GITHUB-USERNAME
+/programs/automotive-advanced-automotive/home-page/           @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/automotive-advanced-automotive/student-lounge/      @KEITH-GITHUB-USERNAME
+
+# Medical Assistant
+/programs/medical-assistant/                                  @KEITH-GITHUB-USERNAME
+/programs/medical-assistant/home-page/                        @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/medical-assistant/student-lounge/                   @KEITH-GITHUB-USERNAME
+
+# Diesel Technology
+/programs/diesel-technology/                                  @KEITH-GITHUB-USERNAME
+/programs/diesel-technology/home-page/                        @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/diesel-technology/student-lounge/                   @KEITH-GITHUB-USERNAME
+
+# Medical Coding and Billing
+/programs/medical-coding-and-billing/                         @KEITH-GITHUB-USERNAME
+/programs/medical-coding-and-billing/home-page/               @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/medical-coding-and-billing/student-lounge/          @KEITH-GITHUB-USERNAME
+
+# Data Technician / Software Development
+/programs/data-technician-software-development/               @STACIE-GITHUB-USERNAME
+/programs/data-technician-software-development/home-page/     @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/data-technician-software-development/student-lounge/@STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Welding Technology
+/programs/welding-technology/                                 @STACIE-GITHUB-USERNAME
+/programs/welding-technology/home-page/                       @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/welding-technology/student-lounge/                  @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Commercial Driver's License Class A
+/programs/cdl-class-a/                                        @STACIE-GITHUB-USERNAME
+/programs/cdl-class-a/home-page/                              @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/cdl-class-a/student-lounge/                         @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Practical Nursing
+/programs/practical-nursing/                                  @STACIE-GITHUB-USERNAME
+/programs/practical-nursing/home-page/                        @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/practical-nursing/student-lounge/                   @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Workplace Success and Academic Development
+/programs/workplace-success-academic-development/             @STACIE-GITHUB-USERNAME
+/programs/workplace-success-academic-development/home-page/   @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/workplace-success-academic-development/student-lounge/@STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Composite Technology
+/programs/composite-technology/                               @STACIE-GITHUB-USERNAME
+/programs/composite-technology/home-page/                     @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/composite-technology/student-lounge/                @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+
+# Electrical Apprenticeship
+/programs/electrical-apprenticeship/                          @DurtschiDTCLSA
+/programs/electrical-apprenticeship/home-page/                @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
+/programs/electrical-apprenticeship/student-lounge/           @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
+
+# Plumbing Apprenticeship
+/programs/plumbing-apprenticeship/                            @DurtschiDTCLSA
+/programs/plumbing-apprenticeship/home-page/                  @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
+/programs/plumbing-apprenticeship/student-lounge/             @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
+
+# HVACR Technician
+/programs/hvacr-technician/                                   @DurtschiDTCLSA
+/programs/hvacr-technician/home-page/                         @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
+/programs/hvacr-technician/student-lounge/                    @DurtschiDTCLSA @KEITH-GITHUB-USERNAME

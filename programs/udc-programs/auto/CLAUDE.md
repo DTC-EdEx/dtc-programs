@@ -38,7 +38,8 @@ in a typical week, and what happens outside Canvas]
 
 - **Home page needs:** [PLACEHOLDER: what students must find in the first
   10 seconds]
-- **Orientation needs:** [PLACEHOLDER: safety rules, uniforms, tools, hours,
+- **Student Lounge needs:** [PLACEHOLDER: what this program's Student Lounge
+  (orientation course) must cover: safety rules, uniforms, tools, hours,
   certifications, ...]
 - **SALT components that fit this program:** [PLACEHOLDER]
 - **Avoid:** [PLACEHOLDER: anything instructors or students don't want]
