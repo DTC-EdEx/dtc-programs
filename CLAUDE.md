@@ -17,11 +17,14 @@ working on before making any change there.
     (for example `tepl-1120.html`).
   - `student-lounge/` — the program's Student Lounge pages (the Student
     Lounge is the program's orientation course).
+  - `banners/home-page/` and `banners/student-lounge/` — banner images for
+    those pages, served from GitHub Pages. See `docs/banners.md`.
 - `programs/udc-programs/` — the UDC (Utah Department of Corrections)
   sub-account, with its 13 sub-accounts as folders inside it. Canvas loads the
   UDC folder's files in all of them.
 - `templates/` — the program `CLAUDE.md` template.
-- `docs/` — how-to guides for people (Canvas setup, pilot activities, Beta).
+- `docs/` — how-to guides for people (Canvas setup, pilot activities, Beta,
+  banners).
 
 The approved **examples** that every home page and Student Lounge is built
 from live in `DTC-EdEx/DTC-Main-SALT`:
@@ -39,8 +42,8 @@ Follow them when you open or suggest merging a pull request:
 | Change | Who decides |
 | --- | --- |
 | Anything in the designer's **own** program folders | The designer merges it themselves |
-| Any program's `home-page/` | **Heather** may merge it; the program's designer is notified |
-| Any program's `student-lounge/` | **Keith** may merge it; the program's designer is notified |
+| Any program's `home-page/` or `banners/home-page/` | **Heather** may merge it; the program's designer is notified |
+| Any program's `student-lounge/` or `banners/student-lounge/` | **Keith** may merge it; the program's designer is notified |
 | Anything else in **another designer's** program | Wait for that program's designer to approve |
 | Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`) | Trae or Wes |
 
@@ -58,7 +61,9 @@ screenshot, and names the program and course.
 2. Start from the current `examples/home-page-plumbing.html` in
    `DTC-Main-SALT`. Follow the four changes listed at its top.
 3. Carry over **from the old page**, exactly: course code and name, banner
-   image URL, every link URL (Modules, Syllabus, Instructors, Student Lounge,
+   image URL (if the banner is on OneDrive or another link that expires, say
+   so and suggest saving it in `banners/home-page/`; see `docs/banners.md`),
+   every link URL (Modules, Syllabus, Instructors, Student Lounge,
    ...), and the course description and objectives text. Keep each link's
    `data-salt-course-path` pattern from the example where it applies.
 4. Never invent a link, image, or description. Anything missing stays
@@ -134,7 +139,7 @@ program before it becomes part of SALT. Follow
 3. **Headings start at `<h2>`.** Canvas uses `<h1>` for the page title. Never
    skip a level (h2 → h4).
 4. **Every image needs meaningful `alt` text**, or `alt=""` if it is purely
-   decorative.
+   decorative. A banner with words in it gets those words as its `alt` text.
 5. **Link text says where it goes** ("Program calendar", not "click here").
    Links that leave Canvas open in a new tab with `target="_blank" rel="noopener"`.
 6. **Color is never the only way to show meaning.** Text and its background
