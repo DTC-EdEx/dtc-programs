@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** [not set up yet: ask Trae or Wes to add this program to tools/program-colors.json]
+- **SALT program class:** Each UDC folder uses the class of its matching main-campus program, so UDC pages look the same as the main campus. See "SALT program class" in each folder's `CLAUDE.md`.
 
 ## Pilot activities
 

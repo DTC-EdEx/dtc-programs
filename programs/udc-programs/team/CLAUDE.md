@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** [not set up yet: ask Trae or Wes to add this program to tools/program-colors.json]
+- **SALT program class:** `salt-program-automotive` (primary `#5D232F`) [ASSUMED from the code UDC - TEAM: confirm with Trae or Wes which main-campus program this matches]
 
 ## Pilot activities
 
