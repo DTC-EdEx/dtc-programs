@@ -67,3 +67,5 @@ accessibility review for moving into main SALT.
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-11-23 — Accent is BYU Royal `#0062b8`. BYU Navy was too close to the primary `#484959` to tell apart. Uses folder-style tabs and outlined cards.

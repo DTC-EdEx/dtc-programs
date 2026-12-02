@@ -36,14 +36,18 @@ ruleset per repository, targeting the default branch (`main`).
 | Require review from Code Owners | ✅ (Trae or Wes) | ❌ (notify only) | none |
 | Block force pushes | ✅ | ✅ | none |
 | Restrict deletions | ✅ | ✅ | ✅ |
-| Bypass list | Organization admins (emergencies only) | none | none |
+| Bypass list | **Repository admin**, "for pull requests only" (Trae and Wes) | none | none |
 
 **Why these choices:**
 
-- **DTC-Main-SALT** loads on every Canvas page, so every change needs Trae's or
-  Wes's approval. GitHub won't let anyone approve their own pull request, so
-  Wes approves Trae's changes, and vice versa. The bypass is for emergencies,
-  like a broken page that has to be fixed right away.
+- **DTC-Main-SALT** loads on every Canvas page, so every change from the
+  team needs Trae's or Wes's approval. GitHub won't let anyone approve their
+  own pull request, and Trae and Wes aren't always working the same day, so
+  each of them can merge their own pull requests alone: they're on the bypass
+  list as repository admins (organization owners count). "For pull requests
+  only" means even they can't push straight to `main`. On their own pull
+  request, they check **"Merge without waiting for requirements to be met
+  (bypass rules)"** under the merge button.
 - **dtc-programs** needs a pull request, which keeps a clear history and sends
   notifications, but no approval. Designers merge their own work, and the
   team's "who can merge what" rules in `CLAUDE.md` cover the rest.
@@ -58,6 +62,40 @@ ruleset per repository, targeting the default branch (`main`).
 3. When starting a Claude Code session, they select the repositories they need.
    To work on SALT and program pages together, select both `DTC-Main-SALT` and
    `dtc-programs`.
+
+## Setting up the DTC-Main-SALT ruleset, step by step
+
+1. Open the repository on GitHub → **Settings** → **Rules** → **Rulesets**.
+2. **New ruleset** → **New branch ruleset**. Name it `Protect main`.
+3. **Enforcement status:** Active.
+4. **Bypass list:** Add bypass → **Repository admin** → set it to
+   **For pull requests only**.
+5. **Target branches:** Add target → **Include default branch**.
+6. **Rules:** Restrict deletions ✅, Block force pushes ✅, Require a pull
+   request before merging ✅ → Required approvals **1**, Require review from
+   Code Owners ✅.
+7. **Create.**
+
+## Changing someone's GitHub or Claude account
+
+For example, when the college moves staff to Davis Tech Claude accounts with
+Microsoft sign-in.
+
+- **Keep the same GitHub account if you can.** Add the new work email to it
+  (GitHub → Settings → Emails). Then nothing in the repositories changes:
+  history, `CODEOWNERS`, and organization ownership all stay.
+- **If a new GitHub account is made,** invite it to the organization with the
+  same role *before* removing the old one (an organization always needs an
+  owner). Then replace the old username in `.github/CODEOWNERS` in both
+  `DTC-Main-SALT` and `dtc-programs`.
+- **A new Claude account** connects to GitHub at claude.ai/connect-github. The
+  Claude GitHub App on the organization stays installed; if the new account
+  can't see the repositories, an owner checks the app's repository access.
+- **What carries over on its own:** everything in the repositories, including
+  these `CLAUDE.md` files, which every new session reads.
+- **What doesn't:** past session history, scheduled tasks, cloud environment
+  settings, and personal Claude settings or memory. Push any unfinished work
+  before switching.
 
 ## Not needed
 
