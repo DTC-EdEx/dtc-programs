@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** [not set up yet: ask Trae or Wes to add this program to tools/program-colors.json]
+- **SALT program class:** `salt-program-nursing-assistant` (Nursing Assistant) or `salt-program-home-health` (Home Health Aide). Both use the same colors (primary `#5B72B3`).
 
 ## Pilot activities
 

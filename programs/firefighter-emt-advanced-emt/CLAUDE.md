@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** [not set up yet: ask Trae or Wes to add this program to tools/program-colors.json]
+- **SALT program class:** `salt-program-emt` (EMT and Advanced EMT) or `salt-program-firefighter` (Firefighter). Both use the same colors (primary `#8B0000`).
 
 ## Pilot activities
 
