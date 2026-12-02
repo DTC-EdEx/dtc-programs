@@ -67,3 +67,6 @@ accessibility review for moving into main SALT.
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-11-25 — Accent changed from antique gold to charcoal `#3a3e41` at the program's request after they saw the gold.
+- 2026-11-23 — HVACR colors added: primary green `#144931`.

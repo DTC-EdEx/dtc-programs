@@ -67,3 +67,5 @@ accessibility review for moving into main SALT.
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-11-23 — Plumbing was the first program theme and is SALT's default for pages with no program class. Primary `#144992`, accent `#b32839`.

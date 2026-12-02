@@ -155,6 +155,23 @@ program before it becomes part of SALT. Follow
     and tell the designer what is still missing. Don't invent program
     details (hours, contacts, policies).
 
+## Working in Claude Code sessions
+
+- Use the team repositories under **`DTC-EdEx`**, never a personal copy (for
+  example `DurtschiDTCLSA/DTC-Main-SALT` is an old copy). Two repositories
+  with the same name can't share one session.
+- To work on SALT and program pages together, start the session with both
+  `DTC-Main-SALT` and `dtc-programs`.
+- **Push before the session ends.** Each session runs on its own temporary
+  computer. Work that is only committed there can't be reached from any other
+  session or person. Push the branch and open a pull request.
+- Pull requests Claude opens show up under the GitHub account of the person
+  running the session. GitHub never lets someone approve their own pull
+  request.
+- Write for designers, not programmers: plain language, short steps, define
+  technical words the first time, and an everyday comparison when a concept
+  is new. Lead with what changed and what the person needs to do.
+
 ## How to work
 
 1. Ask which program, if the designer hasn't said.
