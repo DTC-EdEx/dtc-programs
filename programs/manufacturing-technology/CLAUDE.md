@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** [not set up yet: the Program Color Palettes sheet lists Manufacturing Technology as TBD]
+- **SALT program class:** `salt-program-manufacturing` (primary `#4A4A4A`: accessible gray, black and white. Added 2026-12-02; the program may be discontinued)
 
 ## Pilot activities
 

@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** [not set up yet: ask Trae or Wes to add this program to tools/program-colors.json]
+- **SALT program class:** `salt-program-automation` (primary `#980000`) (same colors as main-campus Automation and Robotics)
 
 ## Pilot activities
 
@@ -71,3 +71,5 @@ accessibility review for moving into main SALT.
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-12-03: TEAM is the new version of the Automation courses (not automotive). It uses the main campus Automation colors. (Trae)
