@@ -12,9 +12,8 @@ programs/<program>/banners/
 ## Why here instead of OneDrive
 
 OneDrive public links expire after 30 days. This repository is public and
-GitHub Pages already serves it to Canvas (that's how each program's
-`program.js` loads), so a banner saved here keeps working until someone
-deletes it.
+GitHub Pages serves it to Canvas, so a banner saved here keeps working until
+someone deletes it.
 
 ## Which banner a page shows
 

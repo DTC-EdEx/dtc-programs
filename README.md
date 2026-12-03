@@ -1,6 +1,7 @@
 # DTC EdEx — Program Pages
 
-Course home pages, Student Lounges, and pilot activities for every Davis Tech program,
+Course home pages, Student Lounges, and other Canvas pages for every Davis Tech program,
+plus each designer's practice sandbox,
 built on the shared [SALT framework](https://github.com/DTC-EdEx/DTC-Main-SALT).
 
 Think of it like a team playbook: **SALT** is the core offense everyone runs,
@@ -9,20 +10,27 @@ playbook, so when someone moves on, the notes stay.
 
 ## How it fits together
 
+**Right now, program pages are HTML only.** Designers tell Claude which
+program, what the page is about, and which SALT components they'd like to use.
+Claude builds the page from SALT's pre-approved components and examples, and
+the designer pastes it into Canvas. Programs have no CSS or JavaScript of
+their own. The team is going slowly on purpose so nothing breaks.
+
 ```
-Canvas root account theme ──► SALT (DTC-Main-SALT)                 all components, every page
+Canvas root account theme ──► SALT (DTC-Main-SALT)            every page, every sub-account
         │
-        └─ sub-account theme ──► programs/<program>/program.css + .js   that program only
+        ├─ program sub-accounts ──► nothing extra               pages use SALT only
+        │
+        └─ designer sandbox sub-account ──► sandboxes/<name>/   that designer's practice courses only
 ```
 
-Canvas loads the root account's theme files in every sub-account too, so each
-sub-account adds only its own pilot activities. Program colors live in SALT
-(`tools/program-colors.json`) and are chosen on each page with a
-`salt-program-` class. Nothing in one
-program's files reaches another program. Guides:
+Each designer also has a **sandbox**: their own Canvas sub-account plus a
+folder here, where they can try new CSS and JavaScript safely. Only that
+designer approves changes to it. An idea from a sandbox reaches real pages
+only after the team sees it and Trae or Wes adds it to SALT. Guides:
 
-- [Setting up a sub-account](docs/canvas-sub-account-setup.md)
-- [Building a program-only activity and moving it into SALT](docs/program-activities.md)
+- [Designer sandboxes](docs/sandboxes.md)
+- [Canvas sub-account setup](docs/canvas-sub-account-setup.md)
 - [Testing SALT in Canvas Beta](docs/canvas-beta-testing.md) (optional; production is the default)
 - [Banner images](docs/banners.md) (stored here so links never expire)
 - [GitHub organization settings](docs/github-organization-setup.md) (owners)
@@ -31,26 +39,26 @@ program's files reaches another program. Guides:
 
 ```
 CLAUDE.md                     team rules Claude reads every session
-templates/                    program CLAUDE.md template
+templates/                    program and sandbox templates; paused program code
 docs/                         how-to guides
 programs/<program>/
     CLAUDE.md                 how this program uses Canvas (fill this in!)
-    program.css               pilot activity styles
-    program.js                pilot activity code
-    canvas-upload/            two loader files, uploaded once to the sub-account theme
     home-page/                (one file per course, e.g. tepl-1120.html)
     student-lounge/           Student Lounge (orientation course) pages
+    pages/                    other pages, named by topic (e.g. shop-safety-rules.html)
     banners/home-page/        banner images for course home pages
     banners/student-lounge/   banner images for the Student Lounge
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
+sandboxes/<name>/             each designer's practice space (sandbox.css, sandbox.js, pages/)
 .github/CODEOWNERS            who is notified about changes to each folder
 ```
 
 ## Everyday workflow
 
-1. Open Claude Code on this repository and say which program you're working on.
+1. Open Claude Code on this repository and say which program you're working on,
+   what the page is about, and which SALT components you'd like to use.
 2. Claude reads the team `CLAUDE.md` and the program's `CLAUDE.md`, then builds
-   or edits the page on a branch.
+   or edits the page on a branch, using only SALT's pre-approved components.
 3. **Preview:** paste the HTML into your sandbox course in Canvas. Check it on
    a computer and in the Canvas mobile app.
 4. Run the **Canvas accessibility checker** and **UDOIT**.
@@ -60,6 +68,8 @@ programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts i
    - **Home pages:** Heather may merge in any program. **Student Lounges:** Keith
      may merge in any program.
    - **Someone else's program otherwise:** wait for that designer's approval.
+   - **Your own sandbox:** only you approve and merge. Never change someone
+     else's sandbox.
    - **SALT itself (DTC-Main-SALT):** Trae or Wes approves.
 6. Paste the final HTML into the real course.
 

@@ -53,18 +53,15 @@ the page wrapper.
 
 - **SALT program class:** `salt-program-machining` (primary `#C44D00`) if ever needed. TEMT uses its own CSS and JavaScript for now, so it does not need SALT program colors yet.
 
-## Pilot activities
+## Program code (paused)
 
-Custom activities built only for this program live in `program.js` and
-`program.css`, with class names starting `salt-pilot-`. List each one here:
-what it does, which pages use it, and whether it has passed the mobile and
-accessibility review for moving into main SALT.
+Right now this program has **no CSS or JavaScript of its own**. Its pages use
+only SALT's pre-approved components and examples (see the team `CLAUDE.md`,
+"What designers build right now"). An idea that needs new code is tried in the
+designer's sandbox (`sandboxes/<name>/`) and shown to the team first.
 
-- (none yet)
-
-> This sub-account sits under the **UDC** sub-account, so Canvas also
-> loads `programs/udc-programs/program.css` and `program.js` here.
-> Read `programs/udc-programs/CLAUDE.md` for facility rules first.
+TEMT is the exception: its own CSS and JavaScript are managed outside this
+repository (see "Decisions and notes"). Don't change them from here.
 
 ## Decisions and notes
 

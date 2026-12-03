@@ -53,14 +53,12 @@ the page wrapper.
 
 - **SALT program class:** [salt-program-...]
 
-## Pilot activities
+## Program code (paused)
 
-Custom activities built only for this program live in `program.js` and
-`program.css`, with class names starting `salt-pilot-`. List each one here:
-what it does, which pages use it, and whether it has passed the mobile and
-accessibility review for moving into main SALT.
-
-- (none yet)
+Right now this program has **no CSS or JavaScript of its own**. Its pages use
+only SALT's pre-approved components and examples (see the team `CLAUDE.md`,
+"What designers build right now"). An idea that needs new code is tried in the
+designer's sandbox (`sandboxes/<name>/`) and shown to the team first.
 
 ## Decisions and notes
 
