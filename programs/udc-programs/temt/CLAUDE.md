@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-manufacturing` (primary `#4A4A4A`) [ASSUMED from the code UDC - TEMT: confirm with Trae or Wes which main-campus program this matches]
+- **SALT program class:** `salt-program-machining` (primary `#C44D00`) if ever needed. TEMT uses its own CSS and JavaScript for now, so it does not need SALT program colors yet.
 
 ## Pilot activities
 
@@ -71,3 +71,5 @@ accessibility review for moving into main SALT.
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-12-03: TEMT is the college's CNC Machining program. It uses its own CSS and JavaScript, so it likely will not need changes from the EdEx team for a while. (Trae)

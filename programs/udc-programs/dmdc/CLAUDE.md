@@ -51,7 +51,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-web-design` (primary `#113740`) [ASSUMED from the code UDC - DMDC: confirm with Trae or Wes which main-campus program this matches]
+- **SALT program class:** `salt-program-web-design` (primary `#113740`) (same colors as main-campus Web and Graphic Design)
 
 ## Pilot activities
 
@@ -71,3 +71,5 @@ accessibility review for moving into main SALT.
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-12-03: DMDC is Web and Graphic Design. It uses the main campus Web and Graphic Design colors. (Trae)
