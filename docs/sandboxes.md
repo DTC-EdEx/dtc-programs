@@ -41,13 +41,17 @@ Sandboxes today: `heather`, `ixchel`, `jodie`, `keith`, `stacie`, `trae`.
 
 ## Rules that still apply in a sandbox
 
-1. **Public repository.** No student names, grades, photos, or records.
-2. **Never copy `salt.js` or `salt.css`** into a sandbox or a page. SALT
+1. **Keep the SALT look and feel.** Colors and corners only from SALT's
+   `var(--salt-...)` settings, SALT's focus outline, phone-first. See
+   [salt-look-and-feel.md](salt-look-and-feel.md).
+
+2. **Public repository.** No student names, grades, photos, or records.
+3. **Never copy `salt.js` or `salt.css`** into a sandbox or a page. SALT
    already loads from the root account. A second copy breaks every
    interactive component.
-3. **Prefix everything with `salt-pilot-`**: classes, `data-` attributes, and
+4. **Prefix everything with `salt-pilot-`**: classes, `data-` attributes, and
    saved browser data. Then an idea can move into SALT without colliding.
-4. **Activate only on pages that use it.** Each experiment looks for its own
+5. **Activate only on pages that use it.** Each experiment looks for its own
    class and leaves other pages alone.
 
 ## From sandbox to everyone

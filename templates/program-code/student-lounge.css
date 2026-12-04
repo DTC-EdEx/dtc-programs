@@ -1,0 +1,10 @@
+/* =========================================================
+   [PROGRAM NAME] — Student Lounge code (student-lounge.css)
+   Owner: Keith Collinwood. Loads on EVERY Canvas page in this sub-account, in
+   browsers and the Canvas app, AFTER the main SALT theme.
+   Applies to: Student Lounge pages only: every selector starts with [data-salt-pilot-page="student-lounge"].
+   Follow docs/salt-look-and-feel.md: colors and corners come only from
+   var(--salt-...) settings, so pages keep the SALT look and each program's
+   colors. Program COLORS themselves live in DTC-Main-SALT.
+   Never restyle Canvas's own menus, buttons, or pages.
+   ========================================================= */

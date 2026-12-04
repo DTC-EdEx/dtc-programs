@@ -59,6 +59,9 @@ Right now this program has **no CSS or JavaScript of its own**. Its pages use
 only SALT's pre-approved components and examples (see the team `CLAUDE.md`,
 "What designers build right now"). An idea that needs new code is tried in the
 designer's sandbox (`sandboxes/<name>/`) and shown to the team first.
+When the team is ready, Trae or Wes turn program code on with
+`node tools/enable-program-code.js <folder>` (see
+`docs/canvas-sub-account-setup.md`).
 
 ## Decisions and notes
 

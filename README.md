@@ -30,6 +30,7 @@ designer approves changes to it. An idea from a sandbox reaches real pages
 only after the team sees it and Trae or Wes adds it to SALT. Guides:
 
 - [Designer sandboxes](docs/sandboxes.md)
+- [Keeping the SALT look and feel](docs/salt-look-and-feel.md) (for any CSS or JavaScript written here)
 - [Canvas sub-account setup](docs/canvas-sub-account-setup.md)
 - [Testing SALT in Canvas Beta](docs/canvas-beta-testing.md) (optional; production is the default)
 - [Banner images](docs/banners.md) (stored here so links never expire)
@@ -50,6 +51,7 @@ programs/<program>/
     banners/student-lounge/   banner images for the Student Lounge
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
 sandboxes/<name>/             each designer's practice space (sandbox.css, sandbox.js, pages/)
+tools/enable-program-code.js  turns on CSS/JavaScript for a program (Trae or Wes)
 .github/CODEOWNERS            who is notified about changes to each folder
 ```
 

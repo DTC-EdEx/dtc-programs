@@ -1,0 +1,10 @@
+/* =========================================================
+   [PROGRAM NAME] — course home page code (home-page.css)
+   Owner: Heather Andicochea. Loads on EVERY Canvas page in this sub-account, in
+   browsers and the Canvas app, AFTER the main SALT theme.
+   Applies to: course home pages only: every selector starts with [data-salt-pilot-page="home-page"].
+   Follow docs/salt-look-and-feel.md: colors and corners come only from
+   var(--salt-...) settings, so pages keep the SALT look and each program's
+   colors. Program COLORS themselves live in DTC-Main-SALT.
+   Never restyle Canvas's own menus, buttons, or pages.
+   ========================================================= */

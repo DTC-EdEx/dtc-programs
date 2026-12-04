@@ -1,24 +1,20 @@
 /* =========================================================
-   [PROGRAM NAME] — program JavaScript
-   Runs on EVERY Canvas page in this sub-account (and any sub-accounts under
-   it), in browsers and the Canvas app, after the main SALT theme loads.
-   PAUSED: programs have no CSS/JS right now. See docs/sandboxes.md.
-
-   Rules:
-   1. Only act on pages that contain your activity's .salt-pilot- class.
-      Pages without it must be left completely alone.
-   2. Never change Canvas's own menus, buttons, gradebook, or quizzes.
-   3. Never copy salt.js (or any part of it) into this file.
+   [PROGRAM NAME] — program JavaScript/styles (program.js)
+   Owner: the program's designer. Loads on EVERY Canvas page in this sub-account, in
+   browsers and the Canvas app, after the main SALT theme.
+   Applies to: its own .salt-pilot- activities.
+   Follow docs/salt-look-and-feel.md. Never copy salt.js into this file, and
+   never change Canvas's own menus, buttons, Gradebook, or Quizzes.
    ========================================================= */
 (function () {
     "use strict";
 
-    var PROGRAM = "[program-folder]";
+    var KEY = "[program-folder]:" + "program";
     window.DTCProgramLoaded = window.DTCProgramLoaded || {};
-    if (window.DTCProgramLoaded[PROGRAM]) {
+    if (window.DTCProgramLoaded[KEY]) {
         return; /* already loaded on this page */
     }
-    window.DTCProgramLoaded[PROGRAM] = true;
+    window.DTCProgramLoaded[KEY] = true;
 
     function whenReady(callback) {
         if (document.readyState === "loading") {
@@ -29,10 +25,10 @@
     }
 
     whenReady(function () {
-        /* Pilot activities go here. Pattern:
+        /* Code goes here. Only act inside matching elements, for example:
 
-        document.querySelectorAll(".salt-pilot-example").forEach(function (el) {
-            // set up the activity inside el only
+        document.querySelectorAll('.salt-pilot-example').forEach(function (el) {
+            // set up inside el only
         });
         */
     });

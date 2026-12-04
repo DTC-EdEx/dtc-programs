@@ -12,9 +12,19 @@ examples.** Designers do not add CSS or JavaScript for their programs, and
 program sub-accounts in Canvas load nothing but SALT. The team is going
 slowly on purpose, so nothing breaks while everyone is trained. Creative
 experiments with new code happen only in each designer's own **sandbox**
-(see "Sandboxes" below). This may open up later; until this file says so,
-don't create `program.css`, `program.js`, or `canvas-upload/` in a program
-folder, even if asked. Explain the rule and suggest the sandbox instead.
+(see "Sandboxes" below). This may open up later, one program at a time.
+A program has code only when its `CLAUDE.md` says **"Program code (on)"**.
+Until then, don't create `program.css`, `program.js`, `home-page.*`,
+`student-lounge.*`, or `canvas-upload/` in its folder, even if asked. Explain
+the rule and suggest the sandbox instead. Only Trae or Wes turn program code
+on, with `node tools/enable-program-code.js <folder>` (see "Turning on
+program code" below).
+
+**All CSS and JavaScript written in this repository**, in a sandbox now or in
+a program later, **must keep the SALT look and feel**: colors and corners only
+from SALT's `var(--salt-...)` settings, SALT's focus outline, phone-first, and
+the accessibility rules. Follow `docs/salt-look-and-feel.md` every time, and
+run its quick check before opening a pull request.
 
 ## What this repository is
 
@@ -33,8 +43,10 @@ folder, even if asked. Explain the rule and suggest the sandbox instead.
 - `sandboxes/<name>/` — each designer's practice space, loaded only in their
   own Canvas sandbox sub-account. See "Sandboxes" below.
 - `templates/` — the program `CLAUDE.md` template, the sandbox template, and
-  `program-code/` (the paused program CSS/JS files, kept for later).
-- `docs/` — how-to guides for people (Canvas setup, sandboxes, Beta, banners).
+  `program-code/` (program CSS/JS starter files, used when code is turned on).
+- `tools/enable-program-code.js` — turns on code for a program (Trae or Wes).
+- `docs/` — how-to guides for people (Canvas setup, sandboxes, the SALT look
+  and feel, Beta, banners).
 
 The approved **examples** that every home page and Student Lounge is built
 from live in `DTC-EdEx/DTC-Main-SALT`:
@@ -56,6 +68,10 @@ Follow them when you open or suggest merging a pull request:
 | Any program's `student-lounge/` or `banners/student-lounge/` | **Keith** may merge it; the program's designer is notified |
 | Anything else in **another designer's** program | Wait for that program's designer to approve |
 | A designer's **own** `sandboxes/<name>/` | Only that designer approves and merges |
+| When program code is on: a program's `program.css` / `program.js` | That program's designer |
+| When program code is on: any program's `home-page.css` / `home-page.js` | **Heather** may merge it; the program's designer is notified |
+| When program code is on: any program's `student-lounge.css` / `student-lounge.js` | **Keith** may merge it; the program's designer is notified |
+| Turning program code on, or `canvas-upload/` | Trae or Wes |
 | Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`) | Trae or Wes |
 
 If a pull request would touch more than one program, say so plainly in it
@@ -152,6 +168,8 @@ Rules for a sandbox session:
   another sandbox, or `DTC-Main-SALT`.
 - Only the sandbox's owner approves and merges its pull requests.
 - Prefix classes, `data-` attributes, and storage keys with `salt-pilot-`.
+- Keep the SALT look and feel (`docs/salt-look-and-feel.md`): only
+  `var(--salt-...)` colors and corners, SALT's focus outline, phone-first.
 - Never copy SALT CSS or JavaScript into the sandbox.
 - Public repository: never any student information.
 - Run `node --check` on any JavaScript you change.
@@ -166,6 +184,34 @@ can it be used on program pages.
 New designer? Copy `templates/sandbox/` to `sandboxes/<first-name>/`, replace
 the bracketed names, and add the folder to `.github/CODEOWNERS`. See
 `docs/sandboxes.md`.
+
+## Turning on program code (Trae or Wes)
+
+When the team decides a program (or all programs) may have its own code:
+
+1. Run `node tools/enable-program-code.js <folder>` (or `--all`), for example
+   `hvacr-technician` or `udc-programs/weld`. It adds three pairs of files
+   from `templates/program-code/`, the Canvas loader files, the program's
+   "Program code (on)" section, and `.github/CODEOWNERS` lines. It never
+   overwrites an existing file.
+2. Open the pull request. After it merges, upload the program's two
+   `canvas-upload/` files in its Canvas sub-account
+   (`docs/canvas-sub-account-setup.md`).
+
+Who owns which files once code is on:
+
+- `program.css` / `program.js`: the program's designer, for `salt-pilot-`
+  activities.
+- `home-page.css` / `home-page.js`: **Heather**, in any program, for course
+  home pages. Every selector starts with `[data-salt-pilot-page="home-page"]`,
+  an attribute added to the home page's wrapper `<div>`.
+- `student-lounge.css` / `student-lounge.js`: **Keith**, in any program, for
+  Student Lounge pages. Every selector starts with
+  `[data-salt-pilot-page="student-lounge"]`.
+
+All three follow `docs/salt-look-and-feel.md`. Until a program's code is on,
+Heather's and Keith's home page and Student Lounge design changes go into
+SALT itself (Trae or Wes approve), and they can try ideas in their sandboxes.
 
 ## Changes to core SALT (DTC-Main-SALT)
 

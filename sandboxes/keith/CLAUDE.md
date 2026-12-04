@@ -34,7 +34,10 @@ nothing you do changes a real game.
 4. **Start every class name, `data-` attribute, and saved browser data with
    `salt-pilot-`** so an idea can move into SALT later without renaming
    collisions.
-5. **If you want the team to use an idea**, build it to pass review: keyboard
+5. **Keep the SALT look and feel.** Use SALT's color and shape settings
+   (`var(--salt-primary)`, `var(--salt-radius)`, ...), never your own hex
+   colors or fonts. See `docs/salt-look-and-feel.md`.
+6. **If you want the team to use an idea**, build it to pass review: keyboard
    only (Tab, Enter, Space, Esc), visible focus, screen-reader labels, works
    on a phone and in the Canvas app, never color alone. Then show it at a
    team meeting. Trae or Wes decides whether it moves into SALT.

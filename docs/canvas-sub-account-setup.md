@@ -11,9 +11,24 @@ sub-account needs **no uploaded files**. Program colors come from each page's
 > load twice. `salt.js` resets itself when it starts, so a second copy attaches
 > every button twice, and reveals and flip cards open and instantly close.
 
-If the team later decides programs may have their own CSS and JavaScript, the
-paused files are in `templates/program-code/`, and the steps are the same as
-for a sandbox below.
+## Turning on program code later (Trae or Wes)
+
+When the team decides a program may have its own CSS and JavaScript:
+
+1. In a Claude Code session on this repository, run
+   `node tools/enable-program-code.js <folder>` (for example
+   `hvacr-technician`, `udc-programs/weld`, or `--all` for every program).
+   It adds the program's files, its Canvas loader files, the "Program code
+   (on)" section in its `CLAUDE.md`, and the `.github/CODEOWNERS` lines.
+2. Open a pull request and merge it.
+3. Upload the program's `canvas-upload/program-theme.css` and
+   `program-theme.js` in its sub-account theme, the same way as a sandbox
+   (table below, with `program-theme` in place of `sandbox-theme`).
+
+The program's sub-account then loads three pairs of files after SALT:
+`program.*` (the designer's), `home-page.*` (Heather's, course home pages
+only), and `student-lounge.*` (Keith's, Student Lounge pages only). All follow
+[salt-look-and-feel.md](salt-look-and-feel.md).
 
 ## Designer sandbox sub-accounts
 
