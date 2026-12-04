@@ -1,8 +1,8 @@
 # Keeping the SALT look and feel
 
-Any CSS or JavaScript written outside SALT must look and behave like SALT. That
-covers a designer's sandbox now, and later program code, home page code
-(Heather), and Student Lounge code (Keith). Think of SALT as the college's
+Any CSS or JavaScript written for Canvas must look and behave like SALT. That
+covers designers' sandboxes, Keith's Student Lounge code, Heather's home page
+design changes in SALT, and program code later. Think of SALT as the college's
 uniform: you can add a patch for your program, but it's still the same uniform.
 Claude follows this page whenever it writes code in this repository.
 
@@ -54,11 +54,10 @@ add it to SALT rather than inventing a color.
 ## 4. Stay in your lane
 
 - **Prefix everything you add** (classes, `data-` attributes, saved browser
-  data) with `salt-pilot-`. Home page code uses `salt-pilot-home-` and Student
-  Lounge code uses `salt-pilot-lounge-`.
-- **Every CSS selector is scoped** to your own `salt-pilot-` class, or to the
-  page markers in "When program code is on" below. Never restyle Canvas's own
-  menus, buttons, Gradebook, Quizzes, or Modules.
+  data) with `salt-pilot-`. Student Lounge code uses `salt-pilot-lounge-`.
+- **Every CSS selector is scoped** to your own `salt-pilot-` class (Student
+  Lounge code may also restyle SALT classes such as `.salt-home`). Never
+  restyle Canvas's own menus, buttons, Gradebook, Quizzes, or Modules.
 - JavaScript acts only on pages that contain its own class, runs once, and
   never copies `salt.js` or `salt.css`.
 
@@ -68,22 +67,16 @@ add it to SALT rather than inventing a color.
 - [ ] Looks right in two programs' colors (for example `salt-program-plumbing` and `salt-program-hvac`)
 - [ ] Phone width and the Canvas app
 - [ ] Keyboard only, visible focus, screen reader, reduced motion
-- [ ] Every selector starts with my `salt-pilot-` class or my page marker
+- [ ] Every selector starts with my `salt-pilot-` class (or, in Student Lounge code, a SALT class)
 
-## When program code is on
+## Who writes code where
 
-When Trae or Wes turn on code for a program (`node tools/enable-program-code.js`,
-see `docs/canvas-sub-account-setup.md`), its folder gets three pairs of files.
-Each pair has its own owner:
+| Code | Where it lives | Loads in | Who approves |
+| --- | --- | --- | --- |
+| A designer's experiments | `sandboxes/<name>/` here | that designer's sandbox sub-account | the designer |
+| Student Lounge design | `student-lounges/` here | the **Student Lounges** sub-account | **Keith** (no other approval) |
+| Course home page design | `salt.css` / `salt.js` and `examples/home-page-*.html` in `DTC-Main-SALT` | every course | **Heather** designs; **Trae or Wes** approve |
+| Program code (later) | `programs/<program>/program.*` here, once turned on | that program's sub-account | the program's designer |
 
-| Files | Owner | Applies to |
-| --- | --- | --- |
-| `program.css` / `program.js` | the program's designer | that program's own `salt-pilot-` activities |
-| `home-page.css` / `home-page.js` | **Heather** (any program) | course home pages: selectors start `[data-salt-pilot-page="home-page"]` |
-| `student-lounge.css` / `student-lounge.js` | **Keith** (any program) | Student Lounge pages: selectors start `[data-salt-pilot-page="student-lounge"]` |
-
-The page marker is an attribute on the page wrapper, for example
-`<div class="salt-home salt-program-hvac" data-salt-pilot-page="home-page">`.
-That way Heather's and Keith's code only ever reaches their own pages, even
-though all three files load in the same sub-account. They may restyle SALT's
-`salt-home` pieces on their pages, as long as they follow sections 1 to 4.
+Every row follows this page. Heather's and anyone else's SALT changes also
+follow SALT's own rules (`CLAUDE.md` in `DTC-Main-SALT`).

@@ -7,9 +7,9 @@
  *   node tools/enable-program-code.js --all
  *
  * For each program folder it:
- *   1. copies templates/program-code/ into programs/<folder>/ (program.*,
- *      home-page.*, student-lounge.*, and the two Canvas loader files),
- *      filling in the program's name and folder;
+ *   1. copies templates/program-code/ into programs/<folder>/ (program.css,
+ *      program.js, and the two Canvas loader files), filling in the
+ *      program's name and folder;
  *   2. switches the program's CLAUDE.md from "Program code (paused)" to
  *      "Program code (on)", with today's date and who owns which files;
  *   3. adds .github/CODEOWNERS lines so the right people are notified.
@@ -103,14 +103,10 @@ function enable(folder, today) {
     if (end === -1) fail("programs/" + folder + '/CLAUDE.md has no "' + NOTES + '" section.');
     var section =
         "## Program code (on)\n\n" +
-        "Turned on " + today + ". This program's sub-account loads three pairs of\n" +
-        "files from this folder, after SALT. All code follows\n" +
-        "`docs/salt-look-and-feel.md`.\n\n" +
-        "| Files | Owner | Applies to |\n" +
-        "| --- | --- | --- |\n" +
-        "| `program.css` / `program.js` | this program's designer | `salt-pilot-` activities |\n" +
-        "| `home-page.css` / `home-page.js` | Heather | pages marked `data-salt-pilot-page=\"home-page\"` |\n" +
-        "| `student-lounge.css` / `student-lounge.js` | Keith | pages marked `data-salt-pilot-page=\"student-lounge\"` |\n\n" +
+        "Turned on " + today + ". This program's sub-account loads `program.css` and\n" +
+        "`program.js` from this folder, after SALT. The program's designer owns them.\n" +
+        "All code follows `docs/salt-look-and-feel.md`. Home page design stays in\n" +
+        "SALT (Heather), and Student Lounge code stays in `student-lounges/` (Keith).\n\n" +
         "`canvas-upload/` holds the two loader files for the Canvas sub-account\n" +
         "theme. Don't change them.\n\n" +
         "### Activities\n\n" +
@@ -131,8 +127,6 @@ function enable(folder, today) {
         var top = folder.split("/")[0];
         var designer = ownersOf(lines, "/programs/" + top + "/") || [];
         var admins = ownersOf(lines, "*") || [];
-        var homeOwners = ownersOf(lines, "/programs/" + top + "/home-page/") || designer;
-        var loungeOwners = ownersOf(lines, "/programs/" + top + "/student-lounge/") || designer;
         var base = "/programs/" + folder + "/";
         function row(p, owners) {
             var key = base + p;
@@ -143,8 +137,6 @@ function enable(folder, today) {
             "",
             "# " + name + ": program code (turned on " + today + ")",
             row("program.*", designer),
-            row("home-page.*", homeOwners),
-            row("student-lounge.*", loungeOwners),
             row("canvas-upload/", admins)
         ];
         fs.writeFileSync(CODEOWNERS, co.replace(/\n*$/, "\n") + block.join("\n") + "\n");
@@ -169,6 +161,4 @@ if (changed.length) {
     console.log("1. Open a pull request (Trae or Wes approve).");
     console.log("2. After it merges, upload each program's canvas-upload/ files in its Canvas");
     console.log("   sub-account theme (docs/canvas-sub-account-setup.md).");
-    console.log('3. Add data-salt-pilot-page="home-page" / "student-lounge" to saved home page');
-    console.log("   and Student Lounge pages when Heather or Keith first add code for them.");
 }

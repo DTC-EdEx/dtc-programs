@@ -243,3 +243,6 @@
 /sandboxes/keith/                                             @KEITH-GITHUB-USERNAME
 /sandboxes/stacie/                                            @STACIE-GITHUB-USERNAME
 /sandboxes/trae/                                              @DurtschiDTCLSA
+
+# Student Lounges sub-account: Keith merges his own changes.
+/student-lounges/                                             @KEITH-GITHUB-USERNAME

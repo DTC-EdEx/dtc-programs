@@ -1,5 +1,5 @@
 /* =========================================================
-   [PROGRAM NAME] — program JavaScript/styles (program.js)
+   [PROGRAM NAME] — program JavaScript (program.js)
    Owner: the program's designer. Loads on EVERY Canvas page in this sub-account, in
    browsers and the Canvas app, after the main SALT theme.
    Applies to: its own .salt-pilot- activities.
@@ -9,7 +9,7 @@
 (function () {
     "use strict";
 
-    var KEY = "[program-folder]:" + "program";
+    var KEY = "[program-folder]:program";
     window.DTCProgramLoaded = window.DTCProgramLoaded || {};
     if (window.DTCProgramLoaded[KEY]) {
         return; /* already loaded on this page */

@@ -14,14 +14,17 @@ slowly on purpose, so nothing breaks while everyone is trained. Creative
 experiments with new code happen only in each designer's own **sandbox**
 (see "Sandboxes" below). This may open up later, one program at a time.
 A program has code only when its `CLAUDE.md` says **"Program code (on)"**.
-Until then, don't create `program.css`, `program.js`, `home-page.*`,
-`student-lounge.*`, or `canvas-upload/` in its folder, even if asked. Explain
-the rule and suggest the sandbox instead. Only Trae or Wes turn program code
+Until then, don't create `program.css`, `program.js`, or `canvas-upload/` in
+its folder, even if asked. Explain the rule and suggest the sandbox instead. Only Trae or Wes turn program code
 on, with `node tools/enable-program-code.js <folder>` (see "Turning on
 program code" below).
 
-**All CSS and JavaScript written in this repository**, in a sandbox now or in
-a program later, **must keep the SALT look and feel**: colors and corners only
+Two exceptions are already in place: **Keith's Student Lounge code** in
+`student-lounges/` (see "Student Lounges" below), and **Heather's home page
+design**, which is a SALT change in `DTC-Main-SALT`.
+
+**All CSS and JavaScript**, in a sandbox, the Student Lounges, SALT, or a
+program later, **must keep the SALT look and feel**: colors and corners only
 from SALT's `var(--salt-...)` settings, SALT's focus outline, phone-first, and
 the accessibility rules. Follow `docs/salt-look-and-feel.md` every time, and
 run its quick check before opening a pull request.
@@ -42,18 +45,22 @@ run its quick check before opening a pull request.
   sub-account, with its 13 sub-accounts as folders inside it.
 - `sandboxes/<name>/` — each designer's practice space, loaded only in their
   own Canvas sandbox sub-account. See "Sandboxes" below.
+- `student-lounges/` — Keith's Student Lounge code and design examples, loaded
+  only in the **Student Lounges** Canvas sub-account. See "Student Lounges".
 - `templates/` — the program `CLAUDE.md` template, the sandbox template, and
   `program-code/` (program CSS/JS starter files, used when code is turned on).
 - `tools/enable-program-code.js` — turns on code for a program (Trae or Wes).
 - `docs/` — how-to guides for people (Canvas setup, sandboxes, the SALT look
   and feel, Beta, banners).
 
-The approved **examples** that every home page and Student Lounge is built
-from live in `DTC-EdEx/DTC-Main-SALT`:
-- Course home page: `examples/home-page-plumbing.html`
-- Student Lounge: `examples/student-lounge/` (the lounge home page
-  `student-lounge-electrical.html` plus Advising and Support, Peer Mentorship,
-  Faculty Contact Info, and Course Completion Instructions)
+The approved **examples** that pages are built from:
+- **Course home page** (Heather's design): `examples/home-page-plumbing.html`
+  in `DTC-EdEx/DTC-Main-SALT`. Changes there need Trae or Wes.
+- **Student Lounge** (Keith's design): `student-lounges/examples/` in this
+  repository (the lounge home page `student-lounge-electrical.html` plus
+  Advising and Support, Peer Mentorship, Faculty Contact Info, and Course
+  Completion Instructions). It started as a copy of SALT's
+  `examples/student-lounge/`; Keith's copy here is the current one.
 
 ## Who can merge what
 
@@ -63,16 +70,16 @@ Follow them when you open or suggest merging a pull request:
 
 | Change | Who decides |
 | --- | --- |
-| Pages in the designer's **own** program folders | The designer merges it themselves |
-| Any program's `home-page/` or `banners/home-page/` | **Heather** may merge it; the program's designer is notified |
+| Pages and banners in the designer's **own** program folders | The designer merges it themselves |
+| Any program's `home-page/` or `banners/home-page/` | **Heather** may merge it (she may add or change any program's banner); the program's designer is notified |
 | Any program's `student-lounge/` or `banners/student-lounge/` | **Keith** may merge it; the program's designer is notified |
+| `student-lounges/` (Student Lounge CSS, JavaScript, design examples) | **Keith** merges it himself, no other approval |
 | Anything else in **another designer's** program | Wait for that program's designer to approve |
 | A designer's **own** `sandboxes/<name>/` | Only that designer approves and merges |
 | When program code is on: a program's `program.css` / `program.js` | That program's designer |
-| When program code is on: any program's `home-page.css` / `home-page.js` | **Heather** may merge it; the program's designer is notified |
-| When program code is on: any program's `student-lounge.css` / `student-lounge.js` | **Keith** may merge it; the program's designer is notified |
 | Turning program code on, or `canvas-upload/` | Trae or Wes |
-| Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`) | Trae or Wes |
+| Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`, `tools/`) | Trae or Wes |
+| Home page design (SALT `salt-home` code and `examples/home-page-*.html` in `DTC-Main-SALT`) | Heather designs; **Trae or Wes** approve (GitHub enforces it) |
 
 If a pull request would touch more than one program, say so plainly in it
 and list each program's designer. Never mix a sandbox change and a program
@@ -98,50 +105,65 @@ students need to know or do, and their ideas for which SALT components to use.
    phone, in the Canvas app, and with the accessibility checker and UDOIT
    before students see it.
 
-## Re-creating a course home page (usually Heather)
+## Making a course home page (any designer, or Heather)
 
-The designer pastes the course's current Canvas home page HTML, often with a
-screenshot, and names the program and course.
+The designer names the program and the course, for example "a home page for
+the Business program, TEBP 2250." They paste the course's current Canvas home
+page HTML (and maybe a screenshot) so the real links and text carry over.
 
 1. Read the program's `CLAUDE.md` for its `salt-program-` class. If the
    program has no class yet, stop and say colors must be added to SALT first.
-2. Start from the current `examples/home-page-plumbing.html` in
-   `DTC-Main-SALT`. Follow the four changes listed at its top.
-3. Carry over **from the old page**, exactly: course code and name, banner
-   image URL (if the banner is on OneDrive or another link that expires, say
-   so and suggest saving it in `banners/home-page/`; see `docs/banners.md`),
-   every link URL (Modules, Syllabus, Instructors, Student Lounge,
-   ...), and the course description and objectives text. Keep each link's
-   `data-salt-course-path` pattern from the example where it applies.
-4. Never invent a link, image, or description. Anything missing stays
+2. Start from Heather's current design, `examples/home-page-plumbing.html` in
+   `DTC-Main-SALT`. Follow the changes listed at its top.
+3. Course code and name: from the designer (title bar and `data-salt-welcome`).
+4. Banner: `data-salt-banner="<program folder>/<course code>"` (for example
+   `business/tebp-2250`) and the program's banner in the `<img src>`. SALT
+   shows the course's own banner if one is saved, otherwise the program's
+   (see `docs/banners.md`). If the program has no banner saved yet, keep the
+   old page's banner and say so; if that one is on OneDrive or another link
+   that expires, suggest saving it in `banners/home-page/`.
+5. Carry over **from the old page**, exactly: every link URL (Modules,
+   Syllabus, Instructors, Student Lounge, ...) and the course description and
+   objectives text. Replace every link in Heather's design with the course's
+   own, and keep each link's `data-salt-course-path` pattern where it applies.
+6. Never invent a link, image, or description. Anything missing stays
    `[PLACEHOLDER]` and is listed for the designer.
-5. Save as `programs/<program>/home-page/<course-code>.html` and list what
-   still needs checking.
+7. Save as `programs/<program>/home-page/<course-code>.html` (for example
+   `tebp-2250.html`) and list what still needs checking.
 
 ## Re-creating a Student Lounge (usually Keith)
 
-Keith pastes the program's current Student Lounge pages (HTML and
-screenshots) and names the program.
+Keith or a designer names the program and pastes the program's current
+Student Lounge pages (HTML, information, links, and maybe screenshots).
 
-1. Read the program's `CLAUDE.md` for its `salt-program-` class.
-2. Start from the current `examples/student-lounge/` files in
-   `DTC-Main-SALT`: the lounge home page and each supporting page.
+1. Read `student-lounges/CLAUDE.md` and the program's `CLAUDE.md` for its
+   `salt-program-` class.
+2. Start from Keith's current design in `student-lounges/examples/`: the
+   lounge home page and each supporting page.
 3. Carry over the program's own content, links, contacts, and tabs from the
-   old pages. Keep the example's structure and components. Never invent
+   old pages. Keep the design's structure and components. Never invent
    contacts, hours, or policies; use `[PLACEHOLDER]`.
-4. Save each page in `programs/<program>/student-lounge/` using the example's
+4. Banner: `data-salt-banner="<program folder>/student-lounge"` with the
+   program's home page banner in the `<img src>`.
+5. Save each page in `programs/<program>/student-lounge/` using the example's
    file names (`student-lounge.html`, `advising-and-support.html`, ...).
 
 ## Updating a design everywhere (Heather or Keith)
 
-The look and behavior of home pages and Student Lounges come from SALT
-(`salt.css`, `salt.js`) and its example files in `DTC-Main-SALT`. Changing
-them is a SALT change, so Trae or Wes approves it. After it merges, update the
-saved pages in every program's `home-page/` or `student-lounge/` folder to
-match, keeping each page's own links and text. Then the designer pastes the
-updated HTML into each course in Canvas. Keeping every page saved in this
-repository is what makes a design update a single job instead of hundreds of
-copy-and-pastes.
+- **Home pages (Heather):** the look and behavior come from SALT (`salt.css`,
+  `salt.js`) and `examples/home-page-plumbing.html` in `DTC-Main-SALT`.
+  Heather's design changes are SALT changes: they follow
+  `docs/salt-look-and-feel.md`, are accessible and mobile-ready, and Trae or
+  Wes approve them before they merge.
+- **Student Lounges (Keith):** the look comes from SALT plus Keith's
+  `student-lounges/` CSS, JavaScript, and `examples/`. Keith merges these
+  himself, following `docs/salt-look-and-feel.md`.
+
+After a design change merges, update the saved pages in every program's
+`home-page/` or `student-lounge/` folder to match, keeping each page's own
+links and text. Then the designer pastes the updated HTML into each course in
+Canvas. Keeping every page saved in this repository is what makes a design
+update a single job instead of hundreds of copy-and-pastes.
 
 The shared SALT code (`salt.css`, `salt.js`) lives in a different repository,
 `DTC-EdEx/DTC-Main-SALT`. It loads on every Canvas page at the college.
@@ -185,33 +207,37 @@ New designer? Copy `templates/sandbox/` to `sandboxes/<first-name>/`, replace
 the bracketed names, and add the folder to `.github/CODEOWNERS`. See
 `docs/sandboxes.md`.
 
+## Student Lounges (Keith)
+
+Every program's Student Lounge course is in one Canvas sub-account,
+**Student Lounges**. It loads SALT (from the root account) plus
+`student-lounges/student-lounges.css` and `student-lounges.js` from this
+repository, through the two loader files in `student-lounges/canvas-upload/`.
+
+- Keith changes this code and merges it himself. No other approval is needed.
+- It must keep the SALT look and feel, be accessible, and work on a phone and
+  in the Canvas app (`docs/salt-look-and-feel.md`, `student-lounges/CLAUDE.md`).
+- CSS may restyle SALT pieces (`.salt-home`, `.salt-page`, ...) because it
+  only loads in Student Lounge courses. New classes, `data-` attributes, and
+  storage keys start with `salt-pilot-lounge-`. Never restyle Canvas itself.
+- When the design changes, update `student-lounges/examples/` too.
+
 ## Turning on program code (Trae or Wes)
 
 When the team decides a program (or all programs) may have its own code:
 
 1. Run `node tools/enable-program-code.js <folder>` (or `--all`), for example
-   `hvacr-technician` or `udc-programs/weld`. It adds three pairs of files
-   from `templates/program-code/`, the Canvas loader files, the program's
-   "Program code (on)" section, and `.github/CODEOWNERS` lines. It never
-   overwrites an existing file.
+   `hvacr-technician` or `udc-programs/weld`. It adds `program.css`,
+   `program.js`, the Canvas loader files, the program's "Program code (on)"
+   section, and `.github/CODEOWNERS` lines. It never overwrites a file.
 2. Open the pull request. After it merges, upload the program's two
    `canvas-upload/` files in its Canvas sub-account
    (`docs/canvas-sub-account-setup.md`).
 
-Who owns which files once code is on:
-
-- `program.css` / `program.js`: the program's designer, for `salt-pilot-`
-  activities.
-- `home-page.css` / `home-page.js`: **Heather**, in any program, for course
-  home pages. Every selector starts with `[data-salt-pilot-page="home-page"]`,
-  an attribute added to the home page's wrapper `<div>`.
-- `student-lounge.css` / `student-lounge.js`: **Keith**, in any program, for
-  Student Lounge pages. Every selector starts with
-  `[data-salt-pilot-page="student-lounge"]`.
-
-All three follow `docs/salt-look-and-feel.md`. Until a program's code is on,
-Heather's and Keith's home page and Student Lounge design changes go into
-SALT itself (Trae or Wes approve), and they can try ideas in their sandboxes.
+The program's designer owns `program.css` / `program.js`. Home page design
+stays in SALT (Heather) and Student Lounge code stays in `student-lounges/`
+(Keith), so there's one place for each. All of it follows
+`docs/salt-look-and-feel.md`.
 
 ## Changes to core SALT (DTC-Main-SALT)
 
@@ -268,12 +294,13 @@ SALT itself (Trae or Wes approve), and they can try ideas in their sandboxes.
 
 ## How to work
 
-1. Ask which program (or whether it's a sandbox session), if the designer
-   hasn't said.
+1. Ask which program (or whether it's a sandbox or Student Lounges
+   session), if the designer hasn't said.
 2. Read `programs/<program>/CLAUDE.md`. For a UDC program, also read
    `programs/udc-programs/CLAUDE.md`. Look at the current `DTC-Main-SALT`
    README and showcase too: SALT changes often.
-3. Build home pages and Student Lounges from the SALT examples, and other
+3. Build home pages from Heather's SALT example, Student Lounges from
+   Keith's `student-lounges/examples/`, and other
    pages from the SALT showcase components (see above), with the program's
    `salt-program-` class on the page wrapper. HTML only. Fit pages to how the
    program actually uses Canvas. A program that only uses Canvas for quizzes
