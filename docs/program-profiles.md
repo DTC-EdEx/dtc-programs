@@ -1,0 +1,70 @@
+# Program profile sessions
+
+Each program gets one Claude Code session that's just for getting to know it:
+who the students are, where and how they learn, and what instructors want on
+their pages. Claude saves what it learns in the program's `CLAUDE.md`, under
+**"Students and how the program works"** and **"Page preferences."** Every
+later session, for any designer, reads it first.
+
+Think of it like the notes a substitute teacher leaves for the next one:
+whoever builds the next page starts already knowing the class.
+
+## Before the session
+
+- Talk with the program's lead instructor if you can. Their answers matter
+  most.
+- If you can, have the program's current Canvas pages handy and watch a
+  student use Canvas on the shop floor, in the lab, or wherever they learn.
+
+## Running the session
+
+1. Start a Claude Code session with `dtc-programs` (add `DTC-Main-SALT` too
+   if you'll build pages afterward).
+2. Say: **"This is a program profile session for <program>."**
+3. Claude asks the questions below **a few at a time**, in plain language.
+   Answer in your own words. "I don't know yet" is fine; Claude leaves a
+   `[PLACEHOLDER]`.
+4. Claude reads its notes back to you, fixes anything you correct, saves them
+   in the program's `CLAUDE.md`, and opens a pull request. Merge it yourself
+   (it's your program).
+
+You can run another session any time things change. Claude updates the
+profile and adds a dated line under "Decisions and notes."
+
+## Questions Claude asks
+
+**Where and how students learn**
+- Where does learning happen: a computer lab, a classroom lecture, a shop,
+  lab, or clinical floor, online at home, or at a job site?
+- Is it on-campus, hybrid, or online? Self-paced and open-entry, or a cohort
+  on a set schedule?
+- How much time is in Canvas, and how much is hands-on practice?
+
+**How students reach Canvas**
+- Mostly on a phone, a computer, or both? When in their day?
+- Is Wi-Fi spotty where they are? Are their hands busy or gloved?
+
+**Who the students are** (in general, never one student)
+- Working adults, high school students, career changers, English learners?
+- How comfortable are they with computers?
+- What helps them succeed? What trips them up?
+
+**Page preferences**
+- Text size: is SALT's normal size fine, or do they want larger text?
+- Drop-downs, tabs, and flip cards hide content until clicked. Fine, use
+  sparingly, or avoid?
+- Short pages or one long page? Checklists? Lots of pictures?
+- What must students find on the home page in the first 10 seconds?
+- Anything instructors or students have asked to avoid?
+
+## What Claude does with it
+
+- Fits every page to the profile. For example, a program that avoids
+  drop-downs gets pages with everything shown, and a mostly-phone program
+  gets short sections with the most important thing first.
+- Uses only SALT's components. If a preference needs something SALT can't do
+  yet (for example, larger text across a whole page), Claude records it,
+  says so plainly, and suggests asking for it as a SALT change (see
+  "Asking for a SALT change" in the team `CLAUDE.md`).
+- Never saves student names, grades, or anything from a student record. This
+  repository is public.

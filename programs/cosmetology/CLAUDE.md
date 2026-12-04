@@ -28,14 +28,37 @@ in a typical week, and what happens outside Canvas]
 
 **Outside tools:** [PLACEHOLDER: publisher platforms, simulators, apps]
 
-## Students
+## Students and how the program works
 
-- **Where and how they use Canvas:** [PLACEHOLDER: shop floor on a phone,
-  computer lab, at home, ...]
-- **Things that trip them up:** [PLACEHOLDER]
+Filled in during the program's **profile session** (`docs/program-profiles.md`)
+and kept up to date. Claude uses this to fit every page to these students.
+Describe students in general only: never a student's name or record.
 
-## Pages
+- **Where students learn:** [PLACEHOLDER: computer lab, classroom lecture,
+  shop / lab / clinical floor, online at home, at a job site (apprenticeship), ...]
+- **Format and pace:** [PLACEHOLDER: on-campus, hybrid, or online;
+  self-paced and open-entry, or a cohort on a set schedule]
+- **How they reach Canvas:** [PLACEHOLDER: mostly phone, mostly computer, or
+  both; when in the day; any spotty Wi-Fi]
+- **Time in Canvas vs. hands-on practice:** [PLACEHOLDER: e.g. 20% Canvas,
+  80% in the shop practicing the trade]
+- **Comfort with computers:** [PLACEHOLDER: new to computers, comfortable, or
+  very tech-savvy]
+- **Who the students are:** [PLACEHOLDER: in general, e.g. working adults,
+  high school students, English learners, reading level]
+- **What helps them succeed:** [PLACEHOLDER]
+- **What trips them up:** [PLACEHOLDER]
 
+## Page preferences
+
+What instructors and students want on every page. Claude follows these
+unless the designer says otherwise for one page.
+
+- **Text size:** [PLACEHOLDER: SALT's normal size, or larger (e.g. "14 point")]
+- **Drop-downs, tabs, and flip cards (content that starts hidden):**
+  [PLACEHOLDER: fine to use, use sparingly, or avoid and show everything]
+- **Page length and layout:** [PLACEHOLDER: short pages, one long scrolling
+  page, checklists, lots of pictures, ...]
 - **Home page needs:** [PLACEHOLDER: what students must find in the first
   10 seconds]
 - **Student Lounge needs:** [PLACEHOLDER: what this program's Student Lounge

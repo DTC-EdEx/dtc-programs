@@ -43,14 +43,18 @@ function lower(name) {
 var admins = (people.admins || []).map(lower);
 var isAdmin = admins.indexOf(author) !== -1;
 
-function git(args) {
-    return execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+function git(args, quiet) {
+    return execFileSync("git", args, {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+        stdio: ["ignore", "pipe", quiet ? "ignore" : "inherit"]
+    });
 }
 var mergeBase = git(["merge-base", base, head]).trim();
 
 function fileAt(ref, file) {
     try {
-        return git(["show", ref + ":" + file]);
+        return git(["show", ref + ":" + file], true);
     } catch (e) {
         return null; /* the file doesn't exist there */
     }

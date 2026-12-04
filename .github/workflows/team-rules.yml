@@ -18,19 +18,24 @@ jobs:
     name: Team rules
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Fetch the pull request (read only)
+      # Plain git instead of a marketplace action, so the check runs even when
+      # the organization allows only its own actions. The repository is
+      # public, so no token is needed to read it.
+      - name: Get main and the pull request (read only)
         env:
+          REPO: ${{ github.repository }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: git fetch --no-tags origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+        run: |
+          git init -q repo
+          cd repo
+          git remote add origin "https://github.com/${REPO}.git"
+          git fetch --no-tags -q origin "+refs/heads/${BASE_REF}:refs/remotes/origin/base" "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+          git checkout -q --detach "$BASE_SHA"
 
       - name: Check the changes
+        working-directory: repo
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
