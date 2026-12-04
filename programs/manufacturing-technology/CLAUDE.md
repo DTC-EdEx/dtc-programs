@@ -1,8 +1,8 @@
 # Manufacturing Technology
 
-> Claude: read this before changing anything in this folder. When the designer
-> tells you something lasting about this program, add it under
-> "Decisions and notes" with the date.
+> Claude: read this before changing anything in this folder. Whenever you
+> learn something lasting about this program, save it in the section where it
+> fits (team `CLAUDE.md`, "Saving what you learn about a program").
 
 ## Program basics
 
@@ -30,9 +30,11 @@ in a typical week, and what happens outside Canvas]
 
 ## Students and how the program works
 
-Filled in during the program's **profile session** (`docs/program-profiles.md`)
-and kept up to date. Claude uses this to fit every page to these students.
-Describe students in general only: never a student's name or record.
+Claude adds to this whenever a designer mentions something lasting about the
+program, in any session, and during a profile session
+(`docs/program-profiles.md`). Claude uses it to fit every page to these
+students. Students are described in general only: never a student's name,
+story, or record.
 
 - **Where students learn:** [PLACEHOLDER: computer lab, classroom lecture,
   shop / lab / clinical floor, online at home, at a job site (apprenticeship), ...]
@@ -54,7 +56,6 @@ Describe students in general only: never a student's name or record.
 What instructors and students want on every page. Claude follows these
 unless the designer says otherwise for one page.
 
-- **Text size:** [PLACEHOLDER: SALT's normal size, or larger (e.g. "14 point")]
 - **Drop-downs, tabs, and flip cards (content that starts hidden):**
   [PLACEHOLDER: fine to use, use sparingly, or avoid and show everything]
 - **Page length and layout:** [PLACEHOLDER: short pages, one long scrolling
