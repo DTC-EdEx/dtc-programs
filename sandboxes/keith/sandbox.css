@@ -1,0 +1,8 @@
+/* =========================================================
+   Keith Collinwood's sandbox — styles
+   Loads ONLY in Keith's Canvas sandbox sub-account, in browsers and the
+   Canvas app, AFTER the main SALT theme.
+   Start every selector with .salt-pilot- so experiments can move into SALT
+   later. Use SALT's color variables (var(--salt-primary), ...) so experiments
+   follow each program's colors.
+   ========================================================= */

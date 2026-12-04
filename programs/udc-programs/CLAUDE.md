@@ -53,29 +53,12 @@ the page wrapper.
 
 - **SALT program class:** Each UDC folder uses the class of its matching main-campus program, so UDC pages look the same as the main campus. See "SALT program class" in each folder's `CLAUDE.md`.
 
-## Pilot activities
+## Program code (paused)
 
-Custom activities built only for this program live in `program.js` and
-`program.css`, with class names starting `salt-pilot-`. List each one here:
-what it does, which pages use it, and whether it has passed the mobile and
-accessibility review for moving into main SALT.
-
-- (none yet)
-
-## Facility notes (Utah Department of Corrections)
-
-- **Internet access for students:** [PLACEHOLDER: can students open sites
-  outside Canvas? YouTube? Publisher sites?]
-- **Devices:** [PLACEHOLDER: lab computers, tablets, no mobile app?]
-- **Does SALT load inside the facility?** SALT and these program files load
-  from `dtc-edex.github.io`. If that address is blocked, pages show plain
-  text without components. [PLACEHOLDER: tested? date]
-- **Content restrictions:** [PLACEHOLDER: anything the facility does not
-  allow on screen, in links, or in images]
-
-> This is the parent **UDC** sub-account. Anything in this folder's
-> `program.css` / `program.js` loads in **every** UDC sub-account below it.
-> Program-specific work belongs in that program's own folder.
+Right now this program has **no CSS or JavaScript of its own**. Its pages use
+only SALT's pre-approved components and examples (see the team `CLAUDE.md`,
+"What designers build right now"). An idea that needs new code is tried in the
+designer's sandbox (`sandboxes/<name>/`) and shown to the team first.
 
 ## Decisions and notes
 

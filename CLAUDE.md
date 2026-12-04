@@ -2,29 +2,39 @@
 
 You are helping the Davis Technical College Educational Excellence (EdEx) team
 build Canvas pages for the college's programs. Read this file at the start of
-every session, then read the `CLAUDE.md` inside the program folder you are
-working on before making any change there.
+every session, then read the `CLAUDE.md` inside the program folder (or
+sandbox folder) you are working on before making any change there.
+
+## The most important rule right now
+
+**Program pages are HTML only, built from SALT's pre-approved components and
+examples.** Designers do not add CSS or JavaScript for their programs, and
+program sub-accounts in Canvas load nothing but SALT. The team is going
+slowly on purpose, so nothing breaks while everyone is trained. Creative
+experiments with new code happen only in each designer's own **sandbox**
+(see "Sandboxes" below). This may open up later; until this file says so,
+don't create `program.css`, `program.js`, or `canvas-upload/` in a program
+folder, even if asked. Explain the rule and suggest the sandbox instead.
 
 ## What this repository is
 
 - `programs/<program>/` — one folder per program (one Canvas sub-account each).
   - `CLAUDE.md` — how this program uses Canvas. **Always read it first.**
-  - `program.css` — styles for this program's pilot activities (no colors).
-  - `program.js` — JavaScript for this program's pilot activities.
-  - `canvas-upload/` — the two small loader files uploaded once into the
-    sub-account's Canvas theme. Do not change them.
   - `home-page/` — one HTML file per course home page, named by course code
     (for example `tepl-1120.html`).
   - `student-lounge/` — the program's Student Lounge pages (the Student
     Lounge is the program's orientation course).
+  - `pages/` — other pages for this program, named after the topic (for
+    example `shop-safety-rules.html`).
   - `banners/home-page/` and `banners/student-lounge/` — banner images for
     those pages, served from GitHub Pages. See `docs/banners.md`.
 - `programs/udc-programs/` — the UDC (Utah Department of Corrections)
-  sub-account, with its 13 sub-accounts as folders inside it. Canvas loads the
-  UDC folder's files in all of them.
-- `templates/` — the program `CLAUDE.md` template.
-- `docs/` — how-to guides for people (Canvas setup, pilot activities, Beta,
-  banners).
+  sub-account, with its 13 sub-accounts as folders inside it.
+- `sandboxes/<name>/` — each designer's practice space, loaded only in their
+  own Canvas sandbox sub-account. See "Sandboxes" below.
+- `templates/` — the program `CLAUDE.md` template, the sandbox template, and
+  `program-code/` (the paused program CSS/JS files, kept for later).
+- `docs/` — how-to guides for people (Canvas setup, sandboxes, Beta, banners).
 
 The approved **examples** that every home page and Student Lounge is built
 from live in `DTC-EdEx/DTC-Main-SALT`:
@@ -41,15 +51,36 @@ Follow them when you open or suggest merging a pull request:
 
 | Change | Who decides |
 | --- | --- |
-| Anything in the designer's **own** program folders | The designer merges it themselves |
+| Pages in the designer's **own** program folders | The designer merges it themselves |
 | Any program's `home-page/` or `banners/home-page/` | **Heather** may merge it; the program's designer is notified |
 | Any program's `student-lounge/` or `banners/student-lounge/` | **Keith** may merge it; the program's designer is notified |
 | Anything else in **another designer's** program | Wait for that program's designer to approve |
+| A designer's **own** `sandboxes/<name>/` | Only that designer approves and merges |
 | Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`) | Trae or Wes |
 
 If a pull request would touch more than one program, say so plainly in it
-and list each program's designer. Program `program.css` / `program.js`
-changes never need Trae or Wes. Changes to SALT itself always do (see below).
+and list each program's designer. Never mix a sandbox change and a program
+change in one pull request. Changes to SALT itself always need Trae or Wes
+(see below).
+
+## Building a page on a topic (any designer)
+
+The designer names the program and describes the page: the topic, what
+students need to know or do, and their ideas for which SALT components to use.
+
+1. Read the program's `CLAUDE.md` for its `salt-program-` class and notes.
+2. Read the current `DTC-Main-SALT` component showcase
+   (`examples/salt-component-showcase.html`) and README. Use **only**
+   components shown there, with their markup copied exactly.
+3. If the designer's idea needs something SALT doesn't have, say so plainly,
+   offer the closest existing component, and suggest trying the idea in their
+   sandbox. Never invent new class names, inline scripts, or `<style>`.
+4. Wrap the page in `<div class="salt-page salt-program-<key>">`.
+5. Save it as `programs/<program>/pages/<topic>.html` and list anything still
+   `[PLACEHOLDER]`.
+6. Remind the designer: they are responsible for checking the page on a
+   phone, in the Canvas app, and with the accessibility checker and UDOIT
+   before students see it.
 
 ## Re-creating a course home page (usually Heather)
 
@@ -101,23 +132,40 @@ The shared SALT code (`salt.css`, `salt.js`) lives in a different repository,
 **Never copy SALT CSS or JavaScript into this repository or into a page.**
 Loading SALT twice breaks its interactive components.
 
-## Program activities (program.js / program.css)
+## Sandboxes
 
-A designer can build a new activity, such as a game or lab-prep tool, for one
-program before it becomes part of SALT. Follow
-`docs/program-activities.md`. In short:
+Wes wants every designer to have a place to be creative and practice with
+Claude Code without any risk to real courses. Each designer has:
 
-- The code goes in that program's `program.js` / `program.css` only.
-- Every class name, `data-` attribute, and storage key starts with `salt-pilot-`.
-- The code only acts on pages that contain its own `salt-pilot-` class, and does
-  nothing anywhere else. It runs on every page in the sub-account, including
-  Gradebook and Quizzes.
-- Never change Canvas's own interface.
-- Build it keyboard-accessible, screen-reader friendly, and phone-ready from
-  the start. That is what's checked before it can move into SALT.
-- Record each pilot activity in the program's `CLAUDE.md` under
-  "Pilot activities."
+- a **sandbox sub-account** in Canvas, with practice courses inside it, and
+- a matching folder here, `sandboxes/<name>/`, with `sandbox.css`,
+  `sandbox.js`, `pages/`, and the two loader files in `canvas-upload/`.
+
+The sandbox sub-account loads SALT (from the root account) plus that one
+folder's `sandbox.css` and `sandbox.js`. Nothing in a sandbox folder loads in
+any program sub-account or anyone else's sandbox.
+
+Rules for a sandbox session:
+
+- The designer says it's a sandbox session. Read `sandboxes/<name>/CLAUDE.md`.
+- Change **only** that person's sandbox folder. Never a program folder,
+  another sandbox, or `DTC-Main-SALT`.
+- Only the sandbox's owner approves and merges its pull requests.
+- Prefix classes, `data-` attributes, and storage keys with `salt-pilot-`.
+- Never copy SALT CSS or JavaScript into the sandbox.
+- Public repository: never any student information.
 - Run `node --check` on any JavaScript you change.
+
+**When an experiment is worth sharing:** the designer shows it at a team
+meeting and confirms it works on a phone, in the Canvas app, and with a
+keyboard and screen reader (Jodie Ward can help). If Trae or Wes agree,
+it's copied into `DTC-Main-SALT` as a new SALT component (renamed from
+`salt-pilot-` to `salt-`) through a pull request they approve. Only then
+can it be used on program pages.
+
+New designer? Copy `templates/sandbox/` to `sandboxes/<first-name>/`, replace
+the bracketed names, and add the folder to `.github/CODEOWNERS`. See
+`docs/sandboxes.md`.
 
 ## Changes to core SALT (DTC-Main-SALT)
 
@@ -174,14 +222,16 @@ program before it becomes part of SALT. Follow
 
 ## How to work
 
-1. Ask which program, if the designer hasn't said.
+1. Ask which program (or whether it's a sandbox session), if the designer
+   hasn't said.
 2. Read `programs/<program>/CLAUDE.md`. For a UDC program, also read
    `programs/udc-programs/CLAUDE.md`. Look at the current `DTC-Main-SALT`
    README and showcase too: SALT changes often.
-3. Build home pages and Student Lounges from the SALT examples (see above),
-   with the program's `salt-program-` class on the page wrapper. Fit other
-   pages to how the program actually uses Canvas. A program that only uses
-   Canvas for quizzes needs very different pages than a fully online one.
+3. Build home pages and Student Lounges from the SALT examples, and other
+   pages from the SALT showcase components (see above), with the program's
+   `salt-program-` class on the page wrapper. HTML only. Fit pages to how the
+   program actually uses Canvas. A program that only uses Canvas for quizzes
+   needs very different pages than a fully online one.
 4. **Remember what you learn.** When the designer tells you something lasting
    about the program (a preference, a rule, a decision), add it to that
    program's `CLAUDE.md` under "Decisions and notes" with the date. This is

@@ -3,7 +3,8 @@
 # Team rule (also in CLAUDE.md): designers merge changes to their own programs
 # themselves. A change that touches someone else's program waits for that
 # designer's approval, except Heather's home page work and Keith's Student
-# Lounge work, which they may merge in any program.
+# Lounge work, which they may merge in any program. Each sandbox (sandboxes/<name>/)
+# is approved and merged only by its owner.
 # GitHub uses the LAST line that matches a file, so the home-page and
 # student-lounge lines (and their banners/ folders) list the program's
 # designer again.
@@ -234,3 +235,11 @@
 /programs/hvacr-technician/banners/home-page/                 @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
 /programs/hvacr-technician/student-lounge/                    @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
 /programs/hvacr-technician/banners/student-lounge/            @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
+
+# Designer sandboxes: only the owner approves and merges changes to their own.
+/sandboxes/heather/                                           @HEATHER-GITHUB-USERNAME
+/sandboxes/ixchel/                                            @IXCHEL-GITHUB-USERNAME
+/sandboxes/jodie/                                             @JODIE-GITHUB-USERNAME
+/sandboxes/keith/                                             @KEITH-GITHUB-USERNAME
+/sandboxes/stacie/                                            @STACIE-GITHUB-USERNAME
+/sandboxes/trae/                                              @DurtschiDTCLSA
