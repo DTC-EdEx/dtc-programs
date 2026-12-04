@@ -24,8 +24,9 @@ Sandboxes today: `heather`, `ixchel`, `jodie`, `keith`, `stacie`, `trae`.
 
 ## Who changes what
 
-- **Only you approve and merge changes to your own sandbox.** GitHub notifies
-  you (through `.github/CODEOWNERS`) if anyone else touches it.
+- **Only you approve and merge changes to your own sandbox.** The Team rules
+  check blocks anyone else's pull request that changes it (Trae and Wes
+  excepted), and GitHub notifies you through `.github/CODEOWNERS`.
 - Never change someone else's sandbox, a program folder, or `DTC-Main-SALT`
   from a sandbox session.
 
@@ -41,13 +42,17 @@ Sandboxes today: `heather`, `ixchel`, `jodie`, `keith`, `stacie`, `trae`.
 
 ## Rules that still apply in a sandbox
 
-1. **Public repository.** No student names, grades, photos, or records.
-2. **Never copy `salt.js` or `salt.css`** into a sandbox or a page. SALT
+1. **Keep the SALT look and feel.** Colors and corners only from SALT's
+   `var(--salt-...)` settings, SALT's focus outline, phone-first. See
+   [salt-look-and-feel.md](salt-look-and-feel.md).
+
+2. **Public repository.** No student names, grades, photos, or records.
+3. **Never copy `salt.js` or `salt.css`** into a sandbox or a page. SALT
    already loads from the root account. A second copy breaks every
    interactive component.
-3. **Prefix everything with `salt-pilot-`**: classes, `data-` attributes, and
+4. **Prefix everything with `salt-pilot-`**: classes, `data-` attributes, and
    saved browser data. Then an idea can move into SALT without colliding.
-4. **Activate only on pages that use it.** Each experiment looks for its own
+5. **Activate only on pages that use it.** Each experiment looks for its own
    class and leaves other pages alone.
 
 ## From sandbox to everyone
@@ -67,6 +72,7 @@ Sandboxes today: `heather`, `ixchel`, `jodie`, `keith`, `stacie`, `trae`.
 
 1. Copy `templates/sandbox/` to `sandboxes/<first-name>/`.
 2. Replace `[NAME]`, `[FIRST]`, and `[folder]` in every file.
-3. Add the folder to `.github/CODEOWNERS` with the designer's GitHub username.
+3. Add the folder to `.github/CODEOWNERS` and `.github/guard/people.json`
+   (under `sandboxes`) with the designer's GitHub username.
 4. Create their sandbox sub-account in Canvas and upload the two loader files
    (see [canvas-sub-account-setup.md](canvas-sub-account-setup.md)).

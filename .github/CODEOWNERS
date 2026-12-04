@@ -5,9 +5,8 @@
 # designer's approval, except Heather's home page work and Keith's Student
 # Lounge work, which they may merge in any program. Each sandbox (sandboxes/<name>/)
 # is approved and merged only by its owner.
-# GitHub uses the LAST line that matches a file, so the home-page and
-# student-lounge lines (and their banners/ folders) list the program's
-# designer again.
+# GitHub uses the LAST line that matches a file, so the home-page,
+# student-lounge and banners/ lines list the program's designer again.
 #
 # TODO: replace each @NAME-GITHUB-USERNAME with the person's real username.
 
@@ -18,223 +17,189 @@
 # Nurse Assistant / Home Health Aide
 /programs/nurse-assistant-home-health-aide/                   @HEATHER-GITHUB-USERNAME
 /programs/nurse-assistant-home-health-aide/home-page/         @HEATHER-GITHUB-USERNAME
-/programs/nurse-assistant-home-health-aide/banners/home-page/ @HEATHER-GITHUB-USERNAME
+/programs/nurse-assistant-home-health-aide/banners/           @HEATHER-GITHUB-USERNAME
 /programs/nurse-assistant-home-health-aide/student-lounge/    @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/nurse-assistant-home-health-aide/banners/student-lounge/ @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Dental Assisting
 /programs/dental-assisting/                                   @HEATHER-GITHUB-USERNAME
 /programs/dental-assisting/home-page/                         @HEATHER-GITHUB-USERNAME
-/programs/dental-assisting/banners/home-page/                 @HEATHER-GITHUB-USERNAME
+/programs/dental-assisting/banners/                           @HEATHER-GITHUB-USERNAME
 /programs/dental-assisting/student-lounge/                    @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/dental-assisting/banners/student-lounge/            @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Drafting and Design
 /programs/drafting-and-design/                                @HEATHER-GITHUB-USERNAME
 /programs/drafting-and-design/home-page/                      @HEATHER-GITHUB-USERNAME
-/programs/drafting-and-design/banners/home-page/              @HEATHER-GITHUB-USERNAME
+/programs/drafting-and-design/banners/                        @HEATHER-GITHUB-USERNAME
 /programs/drafting-and-design/student-lounge/                 @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/drafting-and-design/banners/student-lounge/         @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Surgical Technology
 /programs/surgical-technology/                                @HEATHER-GITHUB-USERNAME
 /programs/surgical-technology/home-page/                      @HEATHER-GITHUB-USERNAME
-/programs/surgical-technology/banners/home-page/              @HEATHER-GITHUB-USERNAME
+/programs/surgical-technology/banners/                        @HEATHER-GITHUB-USERNAME
 /programs/surgical-technology/student-lounge/                 @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/surgical-technology/banners/student-lounge/         @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Phlebotomy
 /programs/phlebotomy/                                         @HEATHER-GITHUB-USERNAME
 /programs/phlebotomy/home-page/                               @HEATHER-GITHUB-USERNAME
-/programs/phlebotomy/banners/home-page/                       @HEATHER-GITHUB-USERNAME
+/programs/phlebotomy/banners/                                 @HEATHER-GITHUB-USERNAME
 /programs/phlebotomy/student-lounge/                          @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/phlebotomy/banners/student-lounge/                  @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Business
 /programs/business/                                           @HEATHER-GITHUB-USERNAME
 /programs/business/home-page/                                 @HEATHER-GITHUB-USERNAME
-/programs/business/banners/home-page/                         @HEATHER-GITHUB-USERNAME
+/programs/business/banners/                                   @HEATHER-GITHUB-USERNAME
 /programs/business/student-lounge/                            @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/business/banners/student-lounge/                    @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Manufacturing Technology
 /programs/manufacturing-technology/                           @IXCHEL-GITHUB-USERNAME
 /programs/manufacturing-technology/home-page/                 @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/manufacturing-technology/banners/home-page/         @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/manufacturing-technology/banners/                   @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/manufacturing-technology/student-lounge/            @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/manufacturing-technology/banners/student-lounge/    @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Firefighter / EMT / Advanced EMT
 /programs/firefighter-emt-advanced-emt/                       @IXCHEL-GITHUB-USERNAME
 /programs/firefighter-emt-advanced-emt/home-page/             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/firefighter-emt-advanced-emt/banners/home-page/     @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/banners/               @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/firefighter-emt-advanced-emt/student-lounge/        @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/firefighter-emt-advanced-emt/banners/student-lounge/ @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # UDC Programs
 /programs/udc-programs/                                       @IXCHEL-GITHUB-USERNAME
 /programs/udc-programs/home-page/                             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/banners/home-page/                     @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/student-lounge/                        @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/udc-programs/banners/student-lounge/                @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/udc-programs/banners/                               @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/udc-programs/*/home-page/                           @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/*/banners/home-page/                   @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/*/student-lounge/                      @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/udc-programs/*/banners/student-lounge/              @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/udc-programs/*/banners/                             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 
 # Pharmacy Technician
 /programs/pharmacy-technician/                                @JODIE-GITHUB-USERNAME
 /programs/pharmacy-technician/home-page/                      @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/pharmacy-technician/banners/home-page/              @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/pharmacy-technician/banners/                        @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/pharmacy-technician/student-lounge/                 @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/pharmacy-technician/banners/student-lounge/         @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Machining Technology
 /programs/machining-technology/                               @JODIE-GITHUB-USERNAME
 /programs/machining-technology/home-page/                     @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/machining-technology/banners/home-page/             @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/machining-technology/banners/                       @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/machining-technology/student-lounge/                @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/machining-technology/banners/student-lounge/        @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Cosmetology
 /programs/cosmetology/                                        @JODIE-GITHUB-USERNAME
 /programs/cosmetology/home-page/                              @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/cosmetology/banners/home-page/                      @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/cosmetology/banners/                                @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/cosmetology/student-lounge/                         @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/cosmetology/banners/student-lounge/                 @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Nail Technician
 /programs/nail-technician/                                    @JODIE-GITHUB-USERNAME
 /programs/nail-technician/home-page/                          @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/nail-technician/banners/home-page/                  @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/nail-technician/banners/                            @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/nail-technician/student-lounge/                     @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/nail-technician/banners/student-lounge/             @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Culinary Arts
 /programs/culinary-arts/                                      @JODIE-GITHUB-USERNAME
 /programs/culinary-arts/home-page/                            @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/culinary-arts/banners/home-page/                    @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/culinary-arts/banners/                              @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/culinary-arts/student-lounge/                       @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/culinary-arts/banners/student-lounge/               @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Esthetician / Brow and Lash
 /programs/esthetician-brow-and-lash/                          @JODIE-GITHUB-USERNAME
 /programs/esthetician-brow-and-lash/home-page/                @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/esthetician-brow-and-lash/banners/home-page/        @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/esthetician-brow-and-lash/banners/                  @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/esthetician-brow-and-lash/student-lounge/           @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/esthetician-brow-and-lash/banners/student-lounge/   @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Information Technology / Networking and Cybersecurity
 /programs/it-networking-and-cybersecurity/                    @KEITH-GITHUB-USERNAME
 /programs/it-networking-and-cybersecurity/home-page/          @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/it-networking-and-cybersecurity/banners/home-page/  @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/it-networking-and-cybersecurity/banners/            @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/it-networking-and-cybersecurity/student-lounge/     @KEITH-GITHUB-USERNAME
-/programs/it-networking-and-cybersecurity/banners/student-lounge/ @KEITH-GITHUB-USERNAME
 
 # Automation Technology / Control Systems and Robotics
 /programs/automation-control-systems-robotics/                @KEITH-GITHUB-USERNAME
 /programs/automation-control-systems-robotics/home-page/      @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/automation-control-systems-robotics/banners/home-page/ @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/automation-control-systems-robotics/banners/           @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/automation-control-systems-robotics/student-lounge/ @KEITH-GITHUB-USERNAME
-/programs/automation-control-systems-robotics/banners/student-lounge/ @KEITH-GITHUB-USERNAME
 
 # Web and Graphic Design
 /programs/web-and-graphic-design/                             @KEITH-GITHUB-USERNAME
 /programs/web-and-graphic-design/home-page/                   @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/web-and-graphic-design/banners/home-page/           @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/web-and-graphic-design/banners/                     @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/web-and-graphic-design/student-lounge/              @KEITH-GITHUB-USERNAME
-/programs/web-and-graphic-design/banners/student-lounge/      @KEITH-GITHUB-USERNAME
 
 # Automotive / Advanced Automotive
 /programs/automotive-advanced-automotive/                     @KEITH-GITHUB-USERNAME
 /programs/automotive-advanced-automotive/home-page/           @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/automotive-advanced-automotive/banners/home-page/   @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/automotive-advanced-automotive/banners/             @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/automotive-advanced-automotive/student-lounge/      @KEITH-GITHUB-USERNAME
-/programs/automotive-advanced-automotive/banners/student-lounge/ @KEITH-GITHUB-USERNAME
 
 # Medical Assistant
 /programs/medical-assistant/                                  @KEITH-GITHUB-USERNAME
 /programs/medical-assistant/home-page/                        @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/medical-assistant/banners/home-page/                @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/medical-assistant/banners/                          @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/medical-assistant/student-lounge/                   @KEITH-GITHUB-USERNAME
-/programs/medical-assistant/banners/student-lounge/           @KEITH-GITHUB-USERNAME
 
 # Diesel Technology
 /programs/diesel-technology/                                  @KEITH-GITHUB-USERNAME
 /programs/diesel-technology/home-page/                        @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/diesel-technology/banners/home-page/                @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/diesel-technology/banners/                          @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/diesel-technology/student-lounge/                   @KEITH-GITHUB-USERNAME
-/programs/diesel-technology/banners/student-lounge/           @KEITH-GITHUB-USERNAME
 
 # Medical Coding and Billing
 /programs/medical-coding-and-billing/                         @KEITH-GITHUB-USERNAME
 /programs/medical-coding-and-billing/home-page/               @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/medical-coding-and-billing/banners/home-page/       @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/medical-coding-and-billing/banners/                 @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/medical-coding-and-billing/student-lounge/          @KEITH-GITHUB-USERNAME
-/programs/medical-coding-and-billing/banners/student-lounge/  @KEITH-GITHUB-USERNAME
 
 # Data Technician / Software Development
 /programs/data-technician-software-development/               @STACIE-GITHUB-USERNAME
 /programs/data-technician-software-development/home-page/     @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/data-technician-software-development/banners/home-page/ @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/data-technician-software-development/banners/           @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/data-technician-software-development/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/data-technician-software-development/banners/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Welding Technology
 /programs/welding-technology/                                 @STACIE-GITHUB-USERNAME
 /programs/welding-technology/home-page/                       @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/welding-technology/banners/home-page/               @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/welding-technology/banners/                         @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/welding-technology/student-lounge/                  @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/welding-technology/banners/student-lounge/          @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Commercial Driver's License Class A
 /programs/cdl-class-a/                                        @STACIE-GITHUB-USERNAME
 /programs/cdl-class-a/home-page/                              @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/cdl-class-a/banners/home-page/                      @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/cdl-class-a/banners/                                @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/cdl-class-a/student-lounge/                         @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/cdl-class-a/banners/student-lounge/                 @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Practical Nursing
 /programs/practical-nursing/                                  @STACIE-GITHUB-USERNAME
 /programs/practical-nursing/home-page/                        @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/practical-nursing/banners/home-page/                @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/practical-nursing/banners/                          @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/practical-nursing/student-lounge/                   @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/practical-nursing/banners/student-lounge/           @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Workplace Success and Academic Development
 /programs/workplace-success-academic-development/             @STACIE-GITHUB-USERNAME
 /programs/workplace-success-academic-development/home-page/   @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/workplace-success-academic-development/banners/home-page/ @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/workplace-success-academic-development/banners/           @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/workplace-success-academic-development/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/workplace-success-academic-development/banners/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Composite Technology
 /programs/composite-technology/                               @STACIE-GITHUB-USERNAME
 /programs/composite-technology/home-page/                     @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/composite-technology/banners/home-page/             @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/composite-technology/banners/                       @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/composite-technology/student-lounge/                @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
-/programs/composite-technology/banners/student-lounge/        @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Electrical Apprenticeship
 /programs/electrical-apprenticeship/                          @DurtschiDTCLSA
 /programs/electrical-apprenticeship/home-page/                @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/electrical-apprenticeship/banners/home-page/        @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
+/programs/electrical-apprenticeship/banners/                  @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
 /programs/electrical-apprenticeship/student-lounge/           @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
-/programs/electrical-apprenticeship/banners/student-lounge/   @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
 
 # Plumbing Apprenticeship
 /programs/plumbing-apprenticeship/                            @DurtschiDTCLSA
 /programs/plumbing-apprenticeship/home-page/                  @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/plumbing-apprenticeship/banners/home-page/          @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
+/programs/plumbing-apprenticeship/banners/                    @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
 /programs/plumbing-apprenticeship/student-lounge/             @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
-/programs/plumbing-apprenticeship/banners/student-lounge/     @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
 
 # HVACR Technician
 /programs/hvacr-technician/                                   @DurtschiDTCLSA
 /programs/hvacr-technician/home-page/                         @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/hvacr-technician/banners/home-page/                 @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
+/programs/hvacr-technician/banners/                           @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
 /programs/hvacr-technician/student-lounge/                    @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
-/programs/hvacr-technician/banners/student-lounge/            @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
 
 # Designer sandboxes: only the owner approves and merges changes to their own.
 /sandboxes/heather/                                           @HEATHER-GITHUB-USERNAME
@@ -243,3 +208,6 @@
 /sandboxes/keith/                                             @KEITH-GITHUB-USERNAME
 /sandboxes/stacie/                                            @STACIE-GITHUB-USERNAME
 /sandboxes/trae/                                              @DurtschiDTCLSA
+
+# Student Lounges sub-account: Keith merges his own changes.
+/student-lounges/                                             @KEITH-GITHUB-USERNAME

@@ -3,6 +3,6 @@
    Loads ONLY in Keith's Canvas sandbox sub-account, in browsers and the
    Canvas app, AFTER the main SALT theme.
    Start every selector with .salt-pilot- so experiments can move into SALT
-   later. Use SALT's color variables (var(--salt-primary), ...) so experiments
-   follow each program's colors.
+   later. Keep the SALT look: colors and corners only from var(--salt-...)
+   settings, never your own hex colors or fonts (docs/salt-look-and-feel.md).
    ========================================================= */

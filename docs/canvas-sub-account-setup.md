@@ -11,9 +11,37 @@ sub-account needs **no uploaded files**. Program colors come from each page's
 > load twice. `salt.js` resets itself when it starts, so a second copy attaches
 > every button twice, and reveals and flip cards open and instantly close.
 
-If the team later decides programs may have their own CSS and JavaScript, the
-paused files are in `templates/program-code/`, and the steps are the same as
-for a sandbox below.
+## The Student Lounges sub-account (Keith)
+
+Every program's Student Lounge course is in the **Student Lounges**
+sub-account. It gets Keith's two loader files, uploaded **once**, the same way
+as a sandbox (table below):
+
+- `student-lounges/canvas-upload/student-lounges-theme.css` as the CSS file
+  and the Mobile app CSS file
+- `student-lounges/canvas-upload/student-lounges-theme.js` as the JavaScript
+  file and the Mobile app JavaScript file
+
+After that, Keith's merged changes reach every Student Lounge in about 10
+minutes. Check that `https://dtc-edex.github.io/dtc-programs/student-lounges/student-lounges.css`
+shows code before uploading.
+
+## Turning on program code later (Trae or Wes)
+
+When the team decides a program may have its own CSS and JavaScript:
+
+1. In a Claude Code session on this repository, run
+   `node tools/enable-program-code.js <folder>` (for example
+   `hvacr-technician`, `udc-programs/weld`, or `--all` for every program).
+   It adds the program's `program.css` and `program.js`, its Canvas loader
+   files, the "Program code (on)" section in its `CLAUDE.md`, and the
+   `.github/CODEOWNERS` lines.
+2. Open a pull request and merge it.
+3. Upload the program's `canvas-upload/program-theme.css` and
+   `program-theme.js` in its sub-account theme, the same way as a sandbox
+   (table below, with `program-theme` in place of `sandbox-theme`).
+
+All program code follows [salt-look-and-feel.md](salt-look-and-feel.md).
 
 ## Designer sandbox sub-accounts
 

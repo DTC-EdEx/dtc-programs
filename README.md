@@ -21,15 +21,31 @@ Canvas root account theme ──► SALT (DTC-Main-SALT)            every page, 
         │
         ├─ program sub-accounts ──► nothing extra               pages use SALT only
         │
+        ├─ Student Lounges sub-account ──► student-lounges/     Keith's Student Lounge code
+        │
         └─ designer sandbox sub-account ──► sandboxes/<name>/   that designer's practice courses only
 ```
 
 Each designer also has a **sandbox**: their own Canvas sub-account plus a
 folder here, where they can try new CSS and JavaScript safely. Only that
 designer approves changes to it. An idea from a sandbox reaches real pages
-only after the team sees it and Trae or Wes adds it to SALT. Guides:
+only after the team sees it and Trae or Wes adds it to SALT.
+
+Two designers own a shared design:
+
+- **Keith** owns the Student Lounge design: CSS, JavaScript, and example pages
+  in `student-lounges/`, loaded only in the **Student Lounges** sub-account. He
+  merges his own changes.
+- **Heather** owns the course home page design, which lives in SALT
+  (`DTC-Main-SALT`). Trae or Wes approve her changes. She can also add or
+  change the banner in any program.
+
+Both keep the SALT look and feel, accessibility, and phone support.
+
+Guides:
 
 - [Designer sandboxes](docs/sandboxes.md)
+- [Keeping the SALT look and feel](docs/salt-look-and-feel.md) (for any CSS or JavaScript written here)
 - [Canvas sub-account setup](docs/canvas-sub-account-setup.md)
 - [Testing SALT in Canvas Beta](docs/canvas-beta-testing.md) (optional; production is the default)
 - [Banner images](docs/banners.md) (stored here so links never expire)
@@ -46,10 +62,11 @@ programs/<program>/
     home-page/                (one file per course, e.g. tepl-1120.html)
     student-lounge/           Student Lounge (orientation course) pages
     pages/                    other pages, named by topic (e.g. shop-safety-rules.html)
-    banners/home-page/        banner images for course home pages
-    banners/student-lounge/   banner images for the Student Lounge
+    banners/                  program banner (welding.png) and course banners (tewg-1200.png)
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
 sandboxes/<name>/             each designer's practice space (sandbox.css, sandbox.js, pages/)
+student-lounges/              Keith's Student Lounge CSS, JavaScript and design examples
+tools/enable-program-code.js  turns on CSS/JavaScript for a program (Trae or Wes)
 .github/CODEOWNERS            who is notified about changes to each folder
 ```
 
@@ -65,8 +82,8 @@ sandboxes/<name>/             each designer's practice space (sandbox.css, sandb
 5. Open a pull request and complete its checklist. The program's designer is
    automatically notified.
    - **Your own program:** merge it yourself.
-   - **Home pages:** Heather may merge in any program. **Student Lounges:** Keith
-     may merge in any program.
+   - **Home pages and home page banners:** Heather may merge in any program.
+     **Student Lounge pages and `student-lounges/`:** Keith may merge.
    - **Someone else's program otherwise:** wait for that designer's approval.
    - **Your own sandbox:** only you approve and merge. Never change someone
      else's sandbox.
@@ -118,8 +135,8 @@ Development, UDC - AUTO, UDC - CULA, UDC - DMDC, UDC - IAMT, UDC - TEAM,
 UDC - ITEC, UDC - TEBP, UDC - TECA, UDC - TEIT, UDC - TEMT, UDC - TEWG,
 UDC - WELD**.
 
-When a program changes hands, update its `CLAUDE.md`, this table, and
-`.github/CODEOWNERS`.
+When a program changes hands, update its `CLAUDE.md`, this table,
+`.github/CODEOWNERS`, and `.github/guard/people.json`.
 
 ## Ground rules
 
