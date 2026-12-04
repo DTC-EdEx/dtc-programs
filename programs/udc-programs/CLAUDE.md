@@ -68,3 +68,6 @@ When the team is ready, Trae or Wes turn program code on with
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-12-04 — UDC programs have no Student Lounges. Their orientation
+  instructions happen in person, not in Canvas. (Trae)

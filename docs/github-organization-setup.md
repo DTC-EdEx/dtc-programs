@@ -34,9 +34,10 @@ ruleset per repository, targeting the default branch (`main`).
 | Require a pull request before merging | ✅ | ✅ | none |
 | Required approvals | **1** | **0** | none |
 | Require review from Code Owners | ✅ (Trae or Wes) | ❌ (notify only) | none |
+| Require status checks to pass | none | ✅ **Team rules** | none |
 | Block force pushes | ✅ | ✅ | none |
 | Restrict deletions | ✅ | ✅ | ✅ |
-| Bypass list | **Repository admin**, "for pull requests only" (Trae and Wes) | none | none |
+| Bypass list | **Repository admin**, "for pull requests only" (Trae and Wes) | **Repository admin**, "for pull requests only" (Trae and Wes) | none |
 
 **Why these choices:**
 
@@ -49,8 +50,15 @@ ruleset per repository, targeting the default branch (`main`).
   request, they check **"Merge without waiting for requirements to be met
   (bypass rules)"** under the merge button.
 - **dtc-programs** needs a pull request, which keeps a clear history and sends
-  notifications, but no approval. Designers merge their own work, and the
-  team's "who can merge what" rules in `CLAUDE.md` cover the rest.
+  notifications, but no approval: designers merge their own work. The
+  **Team rules** check (`.github/workflows/team-rules.yml`) runs on every pull
+  request and blocks the merge if it changes something the rules keep for
+  someone else: team instructions and guides, another person's sandbox, the
+  Student Lounge code (Keith only), program CSS or JavaScript while it's
+  turned off, `<script>` or `<style>` in a page, Canvas loader files, or a
+  program's "Colors" and "Program code" settings. Who may do what is listed
+  in `.github/guard/people.json`. The check itself always runs from `main`, so
+  a pull request can't change the check that judges it.
 - **DTC-Main-SALT-Beta** is a test copy that Claude overwrites from production
   before each Beta test, so it has no merge rules.
 
@@ -76,6 +84,23 @@ ruleset per repository, targeting the default branch (`main`).
    Code Owners ✅.
 7. **Create.**
 
+## Setting up the dtc-programs ruleset, step by step
+
+1. **Settings** → **Actions** → **General**: Actions permissions **Allow all
+   actions**, and Workflow permissions **Read repository contents**. Save.
+2. Open any pull request after `.github/workflows/team-rules.yml` is on
+   `main`, so GitHub has seen the **Team rules** check once.
+3. **Settings** → **Rules** → **Rulesets** → **New branch ruleset**. Name it
+   `Protect main`, Enforcement status **Active**.
+4. **Bypass list:** Add bypass → **Repository admin** → **For pull requests
+   only**.
+5. **Target branches:** Add target → **Include default branch**.
+6. **Rules:** Restrict deletions ✅, Block force pushes ✅, Require a pull
+   request before merging ✅ (Required approvals **0**), Require status
+   checks to pass ✅ → Add checks → **Team rules**.
+7. **Create.** Members keep the **Write** role; only owners can change
+   rulesets, so a designer can't turn the check off.
+
 ## Changing someone's GitHub or Claude account
 
 For example, when the college moves staff to Davis Tech Claude accounts with
@@ -87,7 +112,8 @@ Microsoft sign-in.
 - **If a new GitHub account is made,** invite it to the organization with the
   same role *before* removing the old one (an organization always needs an
   owner). Then replace the old username in `.github/CODEOWNERS` in both
-  `DTC-Main-SALT` and `dtc-programs`.
+  `DTC-Main-SALT` and `dtc-programs`, and in `.github/guard/people.json` in
+  `dtc-programs`.
 - **A new Claude account** connects to GitHub at claude.ai/connect-github. The
   Claude GitHub App on the organization stays installed; if the new account
   can't see the repositories, an owner checks the app's repository access.
@@ -101,16 +127,18 @@ Microsoft sign-in.
 
 - **Codespaces:** Claude Code already runs in the cloud. Leave it off so nothing
   is billed.
-- **GitHub Actions:** nothing needs it yet. Later, an Action could
-  automatically check JavaScript syntax and SALT's color contrast on every pull
-  request.
+- **More GitHub Actions:** only the Team rules check in `dtc-programs` is
+  needed. Later, an Action could also check JavaScript syntax and SALT's color
+  contrast on every pull request.
 - **Projects, Discussions, Wikis:** optional; the guides in `docs/` cover this.
 
 ## When someone joins or leaves
 
 - **Joins:** invite them as a Member (and add them to the team), add them to
-  the Claude plan, and replace their placeholder in `.github/CODEOWNERS`.
+  the Claude plan, and replace their placeholder in `.github/CODEOWNERS` and
+  `.github/guard/people.json`.
 - **Leaves:** remove them from the organization and the Claude plan. In one pull
   request, move their programs to the new designer: each program's
-  `CLAUDE.md`, the README table, and `.github/CODEOWNERS`. Their work and
+  `CLAUDE.md`, the README table, `.github/CODEOWNERS`, and
+  `.github/guard/people.json`. Their work and
   notes stay in the repository.

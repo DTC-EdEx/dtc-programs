@@ -24,8 +24,9 @@ Sandboxes today: `heather`, `ixchel`, `jodie`, `keith`, `stacie`, `trae`.
 
 ## Who changes what
 
-- **Only you approve and merge changes to your own sandbox.** GitHub notifies
-  you (through `.github/CODEOWNERS`) if anyone else touches it.
+- **Only you approve and merge changes to your own sandbox.** The Team rules
+  check blocks anyone else's pull request that changes it (Trae and Wes
+  excepted), and GitHub notifies you through `.github/CODEOWNERS`.
 - Never change someone else's sandbox, a program folder, or `DTC-Main-SALT`
   from a sandbox session.
 
@@ -71,6 +72,7 @@ Sandboxes today: `heather`, `ixchel`, `jodie`, `keith`, `stacie`, `trae`.
 
 1. Copy `templates/sandbox/` to `sandboxes/<first-name>/`.
 2. Replace `[NAME]`, `[FIRST]`, and `[folder]` in every file.
-3. Add the folder to `.github/CODEOWNERS` with the designer's GitHub username.
+3. Add the folder to `.github/CODEOWNERS` and `.github/guard/people.json`
+   (under `sandboxes`) with the designer's GitHub username.
 4. Create their sandbox sub-account in Canvas and upload the two loader files
    (see [canvas-sub-account-setup.md](canvas-sub-account-setup.md)).

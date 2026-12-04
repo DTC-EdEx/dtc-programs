@@ -10,7 +10,8 @@
 - **Owner:** Keith Collinwood. Keith merges changes to this folder himself;
   no other approval is needed.
 - **Canvas sub-account:** Student Lounges (every program's Student Lounge
-  course lives in it).
+  course lives in it). UDC programs have no Student Lounges; their
+  orientation happens in person, outside Canvas.
 - **Folder:** `student-lounges/`
 
 ## What's here
@@ -22,6 +23,8 @@
   and its supporting pages. **This is the design every program's Student
   Lounge is built from.** It started as a copy of SALT's
   `examples/student-lounge/`.
+- `banners/` holds Student Lounge banners, named after the program
+  (`welding.png`). A program without one uses its program banner.
 - `canvas-upload/` has the two loader files, uploaded once in the Student
   Lounges sub-account theme. Don't change them.
 
@@ -53,8 +56,10 @@ pages' HTML, information, and links.
 2. Start from the pages in `student-lounges/examples/`.
 3. Carry over the program's own content, links, contacts, and tabs exactly.
    Never invent contacts, hours, or policies; use `[PLACEHOLDER]`.
-4. Banner: `data-salt-banner="<program folder>/student-lounge"` with the
-   program's home page banner as the `<img src>` (see `docs/banners.md`).
+4. Banner: `data-salt-banner="<program folder>/student-lounge"`. SALT shows
+   `student-lounges/banners/<program name>.png` (for example `welding.png`)
+   if it exists, otherwise the program banner in
+   `programs/<program>/banners/`. See `docs/banners.md`.
 5. Save in `programs/<program>/student-lounge/` with the example's file names,
    and list anything still `[PLACEHOLDER]`.
 
@@ -70,6 +75,8 @@ Trae or Wes approve. Until then it stays here.
 - 2026-12-01 — Contact cards show office hours under the name. (Keith)
 -->
 
+- 2026-12-04 — UDC programs have no Student Lounges; their orientation
+  instructions are in person, not in Canvas. (Trae)
 - 2026-12-04 — Keith owns Student Lounge CSS and JavaScript in the Student
   Lounges sub-account and merges without other approval, as long as it keeps
   the SALT look and feel and is accessible and mobile-ready. (Trae)

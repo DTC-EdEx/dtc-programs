@@ -36,11 +36,13 @@ run its quick check before opening a pull request.
   - `home-page/` — one HTML file per course home page, named by course code
     (for example `tepl-1120.html`).
   - `student-lounge/` — the program's Student Lounge pages (the Student
-    Lounge is the program's orientation course).
+    Lounge is the program's orientation course). UDC programs have no
+    Student Lounges; their orientation happens in person, outside Canvas.
   - `pages/` — other pages for this program, named after the topic (for
     example `shop-safety-rules.html`).
-  - `banners/home-page/` and `banners/student-lounge/` — banner images for
-    those pages, served from GitHub Pages. See `docs/banners.md`.
+  - `banners/` — the program banner (named after the program, for example
+    `welding.png`) and any course banners (named after the course, for
+    example `tewg-1200.png`), served from GitHub Pages. See `docs/banners.md`.
 - `programs/udc-programs/` — the UDC (Utah Department of Corrections)
   sub-account, with its 13 sub-accounts as folders inside it.
 - `sandboxes/<name>/` — each designer's practice space, loaded only in their
@@ -64,16 +66,23 @@ The approved **examples** that pages are built from:
 
 ## Who can merge what
 
-GitHub notifies the right people about every change (`.github/CODEOWNERS`),
-but it doesn't block merges in this repository. These are the team's rules.
-Follow them when you open or suggest merging a pull request:
+GitHub notifies the right people about every change (`.github/CODEOWNERS`).
+The **Team rules** check (`.github/workflows/team-rules.yml`, with
+`.github/guard/people.json` listing who is who) runs on every pull request and
+blocks it from merging if it breaks the rules below: team files, someone
+else's sandbox, Student Lounge code by anyone but Keith, program CSS or
+JavaScript while turned off, `<script>`/`<style>` in a page, Canvas loader
+files, or a program's "Colors" and "Program code" sections. Trae and Wes pass
+it. If the check fails, explain its message to the designer in plain words;
+never try to get around it. Follow these rules when you open or suggest
+merging a pull request:
 
 | Change | Who decides |
 | --- | --- |
 | Pages and banners in the designer's **own** program folders | The designer merges it themselves |
-| Any program's `home-page/` or `banners/home-page/` | **Heather** may merge it (she may add or change any program's banner); the program's designer is notified |
-| Any program's `student-lounge/` or `banners/student-lounge/` | **Keith** may merge it; the program's designer is notified |
-| `student-lounges/` (Student Lounge CSS, JavaScript, design examples) | **Keith** merges it himself, no other approval |
+| Any program's `home-page/` or `banners/` | **Heather** may merge it (she may add or change any program's banner); the program's designer is notified |
+| Any program's `student-lounge/` | **Keith** may merge it; the program's designer is notified |
+| `student-lounges/` (Student Lounge CSS, JavaScript, design examples, `banners/`) | **Keith** merges it himself, no other approval |
 | Anything else in **another designer's** program | Wait for that program's designer to approve |
 | A designer's **own** `sandboxes/<name>/` | Only that designer approves and merges |
 | When program code is on: a program's `program.css` / `program.js` | That program's designer |
@@ -117,11 +126,12 @@ page HTML (and maybe a screenshot) so the real links and text carry over.
    `DTC-Main-SALT`. Follow the changes listed at its top.
 3. Course code and name: from the designer (title bar and `data-salt-welcome`).
 4. Banner: `data-salt-banner="<program folder>/<course code>"` (for example
-   `business/tebp-2250`) and the program's banner in the `<img src>`. SALT
-   shows the course's own banner if one is saved, otherwise the program's
-   (see `docs/banners.md`). If the program has no banner saved yet, keep the
-   old page's banner and say so; if that one is on OneDrive or another link
-   that expires, suggest saving it in `banners/home-page/`.
+   `business/tebp-2250`). SALT shows `programs/<program>/banners/tebp-2250.png`
+   if it exists, otherwise the program banner (`business.png`); see
+   `docs/banners.md`. Put the program banner's address in the `<img src>`. If
+   the program has no banner saved yet, keep the old page's banner and say so;
+   if that one is on OneDrive or another link that expires, suggest saving it
+   as the program banner in `programs/<program>/banners/`.
 5. Carry over **from the old page**, exactly: every link URL (Modules,
    Syllabus, Instructors, Student Lounge, ...) and the course description and
    objectives text. Replace every link in Heather's design with the course's
@@ -133,8 +143,8 @@ page HTML (and maybe a screenshot) so the real links and text carry over.
 
 ## Re-creating a Student Lounge (usually Keith)
 
-Keith or a designer names the program and pastes the program's current
-Student Lounge pages (HTML, information, links, and maybe screenshots).
+UDC programs have no Student Lounges. Keith or a designer names the program
+and pastes the program's current Student Lounge pages (HTML, information, links, and maybe screenshots).
 
 1. Read `student-lounges/CLAUDE.md` and the program's `CLAUDE.md` for its
    `salt-program-` class.
@@ -143,8 +153,9 @@ Student Lounge pages (HTML, information, links, and maybe screenshots).
 3. Carry over the program's own content, links, contacts, and tabs from the
    old pages. Keep the design's structure and components. Never invent
    contacts, hours, or policies; use `[PLACEHOLDER]`.
-4. Banner: `data-salt-banner="<program folder>/student-lounge"` with the
-   program's home page banner in the `<img src>`.
+4. Banner: `data-salt-banner="<program folder>/student-lounge"`. SALT shows
+   `student-lounges/banners/<program name>.png` if Keith saved one, otherwise
+   the program banner. Put the program banner's address in the `<img src>`.
 5. Save each page in `programs/<program>/student-lounge/` using the example's
    file names (`student-lounge.html`, `advising-and-support.html`, ...).
 
@@ -204,7 +215,8 @@ it's copied into `DTC-Main-SALT` as a new SALT component (renamed from
 can it be used on program pages.
 
 New designer? Copy `templates/sandbox/` to `sandboxes/<first-name>/`, replace
-the bracketed names, and add the folder to `.github/CODEOWNERS`. See
+the bracketed names, and add the folder to `.github/CODEOWNERS` and
+`.github/guard/people.json`. See
 `docs/sandboxes.md`.
 
 ## Student Lounges (Keith)

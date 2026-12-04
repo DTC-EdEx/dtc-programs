@@ -1,0 +1,21 @@
+{
+    "_how": "Who may change what (read by .github/guard/check.js). GitHub usernames, not names. Only Trae or Wes change this file. When someone joins, leaves, or changes GitHub accounts, update it here and in .github/CODEOWNERS.",
+    "admins": ["DurtschiDTCLSA", "WES-GITHUB-USERNAME"],
+    "keith": "KEITH-GITHUB-USERNAME",
+    "designers": {
+        "Heather Andicochea": "HEATHER-GITHUB-USERNAME",
+        "Ixchel Padilla": "IXCHEL-GITHUB-USERNAME",
+        "Jodie Ward": "JODIE-GITHUB-USERNAME",
+        "Keith Collinwood": "KEITH-GITHUB-USERNAME",
+        "Stacie Gallagher": "STACIE-GITHUB-USERNAME",
+        "Trae Durtschi": "DurtschiDTCLSA"
+    },
+    "sandboxes": {
+        "heather": "HEATHER-GITHUB-USERNAME",
+        "ixchel": "IXCHEL-GITHUB-USERNAME",
+        "jodie": "JODIE-GITHUB-USERNAME",
+        "keith": "KEITH-GITHUB-USERNAME",
+        "stacie": "STACIE-GITHUB-USERNAME",
+        "trae": "DurtschiDTCLSA"
+    }
+}

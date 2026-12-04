@@ -62,8 +62,7 @@ programs/<program>/
     home-page/                (one file per course, e.g. tepl-1120.html)
     student-lounge/           Student Lounge (orientation course) pages
     pages/                    other pages, named by topic (e.g. shop-safety-rules.html)
-    banners/home-page/        banner images for course home pages
-    banners/student-lounge/   banner images for the Student Lounge
+    banners/                  program banner (welding.png) and course banners (tewg-1200.png)
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
 sandboxes/<name>/             each designer's practice space (sandbox.css, sandbox.js, pages/)
 student-lounges/              Keith's Student Lounge CSS, JavaScript and design examples
@@ -136,8 +135,8 @@ Development, UDC - AUTO, UDC - CULA, UDC - DMDC, UDC - IAMT, UDC - TEAM,
 UDC - ITEC, UDC - TEBP, UDC - TECA, UDC - TEIT, UDC - TEMT, UDC - TEWG,
 UDC - WELD**.
 
-When a program changes hands, update its `CLAUDE.md`, this table, and
-`.github/CODEOWNERS`.
+When a program changes hands, update its `CLAUDE.md`, this table,
+`.github/CODEOWNERS`, and `.github/guard/people.json`.
 
 ## Ground rules
 
