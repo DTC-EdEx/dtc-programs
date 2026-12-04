@@ -31,6 +31,13 @@ whoever builds the next page starts already knowing the class.
 You can run another session any time things change. Claude updates the
 profile and adds a dated line under "Decisions and notes."
 
+**You don't have to run a profile session to build the profile.** In every
+session, Claude notices lasting information about the program (from what you
+say or from pages you share) and saves it in the profile on its own. It tells
+you in one line what it saved, and the change is in the same pull request,
+so you can correct it before you merge. A profile session is just the
+fastest way to fill in a new program.
+
 ## Questions Claude asks
 
 **Where and how students learn**
@@ -50,7 +57,6 @@ profile and adds a dated line under "Decisions and notes."
 - What helps them succeed? What trips them up?
 
 **Page preferences**
-- Text size: is SALT's normal size fine, or do they want larger text?
 - Drop-downs, tabs, and flip cards hide content until clicked. Fine, use
   sparingly, or avoid?
 - Short pages or one long page? Checklists? Lots of pictures?
@@ -63,8 +69,10 @@ profile and adds a dated line under "Decisions and notes."
   drop-downs gets pages with everything shown, and a mostly-phone program
   gets short sections with the most important thing first.
 - Uses only SALT's components. If a preference needs something SALT can't do
-  yet (for example, larger text across a whole page), Claude records it,
+  yet (for example, a kind of component SALT doesn't have), Claude records it,
   says so plainly, and suggests asking for it as a SALT change (see
   "Asking for a SALT change" in the team `CLAUDE.md`).
-- Never saves student names, grades, or anything from a student record. This
-  repository is public.
+- Never saves personal information: no student names, a particular
+  student's story, accommodations, grades, or anything from a student
+  record. It turns these into general statements ("some students struggle
+  with logging in") or leaves them out. This repository is public.

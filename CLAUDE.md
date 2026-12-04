@@ -122,7 +122,9 @@ students need to know or do, and their ideas for which SALT components to use.
 
 Each program gets a session just for getting to know it, so Claude can fit
 pages to its students. The designer says **"This is a program profile
-session for <program>."** Follow `docs/program-profiles.md`:
+session for <program>."** It's optional: the profile also grows on its own
+(see "Saving what you learn about a program"). A profile session just fills
+it in faster. Follow `docs/program-profiles.md`:
 
 1. Read the program's `CLAUDE.md`.
 2. Ask the guide's questions a few at a time, in plain language. Don't
@@ -133,10 +135,51 @@ session for <program>."** Follow `docs/program-profiles.md`:
 4. Read the notes back for the designer to correct, then open a pull request
    the designer merges. Don't change other sections or other programs.
 
-If a preference needs something SALT can't do yet (for example, larger text
-on every page), record it, say so plainly, and point to "Asking for a SALT
+If a preference needs something SALT can't do yet (for example, a kind of
+component SALT doesn't have), record it, say so plainly, and point to "Asking for a SALT
 change" below. Never meet it with inline `style=""`, `<style>`, or new
 classes.
+
+## Saving what you learn about a program (every session)
+
+Designers shouldn't have to say "save this." In **any** session about a
+program (building a page, a home page, a lounge, or just talking), watch for
+lasting information about the program and save it in that program's
+`CLAUDE.md` yourself, in the section where it fits:
+
+- How and where students learn, devices, pace, comfort with computers, what
+  helps or trips them up → "Students and how the program works"
+- What instructors or students like or don't want on pages → "Page
+  preferences"
+- Lead instructor, schedule, sub-account, outside tools → "Program basics"
+  or "How this program uses Canvas"
+- Anything else lasting (a decision, a rule, a request) → "Decisions and
+  notes", with the date and who said it (a team member)
+
+Also save what you can tell from material the designer shares, such as an
+old Canvas page that shows the program uses a publisher platform or a
+shop-safety sign-off.
+
+How:
+
+1. Save only what is lasting and true of the program, not a one-time detail
+   about a single page. If you're unsure, it isn't worth saving.
+2. Replace a `[PLACEHOLDER]` or add to the existing text. If new information
+   contradicts what's saved, ask the designer which is right.
+3. Put it in the same pull request as the work, and tell the designer in one
+   short line what you saved (for example: "I also saved in the Welding
+   profile that students mostly use phones in the shop"). They can correct
+   it before merging.
+4. Change only the program being worked on. Never the "Colors" or "Program
+   code" sections (the Team rules check blocks those).
+
+**Never save personal information about anyone**, even if the designer
+mentions it: no student names, a particular student's story, accommodations,
+grades, ID numbers, or contact details, and no instructor phone numbers or
+personal details beyond what's already on the program's public pages.
+Turn it into a general statement or leave it out. "A student in the evening
+cohort struggled with logins" becomes "Some students struggle with logging
+in." This repository is public.
 
 ## Making a course home page (any designer, or Heather)
 
@@ -377,10 +420,8 @@ color.
    `salt-program-` class on the page wrapper. HTML only. Fit pages to how the
    program actually uses Canvas. A program that only uses Canvas for quizzes
    needs very different pages than a fully online one.
-4. **Remember what you learn.** When the designer tells you something lasting
-   about the program (a preference, a rule, a decision), add it to that
-   program's `CLAUDE.md` under "Decisions and notes" with the date. This is
-   how the next designer inherits the knowledge.
+4. **Keep the program profile up to date on your own.** See "Saving what
+   you learn about a program" below. The designer doesn't have to ask.
 5. Work on a branch and open a pull request. Fill in the pull request
    checklist honestly. The designer previews the page in a Canvas sandbox
    course and runs the Canvas accessibility checker and UDOIT before merging.
