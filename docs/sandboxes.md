@@ -62,9 +62,11 @@ Sandboxes today: `heather`, `ixchel`, `jodie`, `keith`, `stacie`, `trae`.
 2. Make it ready Keyboard only (Tab, Enter, Space, Esc), visible focus, screen-reader
                  labels, phone and Canvas app, never color alone. Jodie can help.
 3. Show it       Demo it at a team meeting.
-4. Approve       Trae or Wes decides. Claude copies it into DTC-Main-SALT
-                 (salt-pilot- becomes salt-), adds it to the showcase, and opens a
-                 pull request that Trae or Wes approves.
+4. Ask           Give Claude: the link to the Canvas page where it works, what it
+                 is and does, that Jodie checked its accessibility, and that you
+                 checked it on a phone in the Canvas app. Claude copies it into
+                 DTC-Main-SALT (salt-pilot- becomes salt-), adds it to the
+                 showcase, and opens a pull request. Trae or Wes approves.
 5. Use it        Once it's live in SALT, any designer can use it on program pages.
 ```
 

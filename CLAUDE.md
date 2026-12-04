@@ -52,8 +52,8 @@ run its quick check before opening a pull request.
 - `templates/` — the program `CLAUDE.md` template, the sandbox template, and
   `program-code/` (program CSS/JS starter files, used when code is turned on).
 - `tools/enable-program-code.js` — turns on code for a program (Trae or Wes).
-- `docs/` — how-to guides for people (Canvas setup, sandboxes, the SALT look
-  and feel, Beta, banners).
+- `docs/` — how-to guides for people (program profiles, Canvas setup,
+  sandboxes, the SALT look and feel, Beta, banners).
 
 The approved **examples** that pages are built from:
 - **Course home page** (Heather's design): `examples/home-page-plumbing.html`
@@ -100,7 +100,11 @@ change in one pull request. Changes to SALT itself always need Trae or Wes
 The designer names the program and describes the page: the topic, what
 students need to know or do, and their ideas for which SALT components to use.
 
-1. Read the program's `CLAUDE.md` for its `salt-program-` class and notes.
+1. Read the program's `CLAUDE.md` for its `salt-program-` class and notes,
+   and follow its "Students and how the program works" and "Page
+   preferences" (for example, no drop-downs, or short sections for phones).
+   If the profile is still mostly `[PLACEHOLDER]`, suggest a program profile
+   session (below) after this page.
 2. Read the current `DTC-Main-SALT` component showcase
    (`examples/salt-component-showcase.html`) and README. Use **only**
    components shown there, with their markup copied exactly.
@@ -113,6 +117,26 @@ students need to know or do, and their ideas for which SALT components to use.
 6. Remind the designer: they are responsible for checking the page on a
    phone, in the Canvas app, and with the accessibility checker and UDOIT
    before students see it.
+
+## Program profile session (any designer)
+
+Each program gets a session just for getting to know it, so Claude can fit
+pages to its students. The designer says **"This is a program profile
+session for <program>."** Follow `docs/program-profiles.md`:
+
+1. Read the program's `CLAUDE.md`.
+2. Ask the guide's questions a few at a time, in plain language. Don't
+   guess: anything the designer doesn't know stays `[PLACEHOLDER]`.
+3. Fill in "Students and how the program works" and "Page preferences," and
+   add a dated line under "Decisions and notes." Describe students in
+   general only, never a student's name or record.
+4. Read the notes back for the designer to correct, then open a pull request
+   the designer merges. Don't change other sections or other programs.
+
+If a preference needs something SALT can't do yet (for example, larger text
+on every page), record it, say so plainly, and point to "Asking for a SALT
+change" below. Never meet it with inline `style=""`, `<style>`, or new
+classes.
 
 ## Making a course home page (any designer, or Heather)
 
@@ -211,8 +235,8 @@ Rules for a sandbox session:
 meeting and confirms it works on a phone, in the Canvas app, and with a
 keyboard and screen reader (Jodie Ward can help). If Trae or Wes agree,
 it's copied into `DTC-Main-SALT` as a new SALT component (renamed from
-`salt-pilot-` to `salt-`) through a pull request they approve. Only then
-can it be used on program pages.
+`salt-pilot-` to `salt-`) through a pull request they approve (see "Asking
+for a SALT change"). Only then can it be used on program pages.
 
 New designer? Copy `templates/sandbox/` to `sandboxes/<first-name>/`, replace
 the bracketed names, and add the folder to `.github/CODEOWNERS` and
@@ -250,6 +274,41 @@ The program's designer owns `program.css` / `program.js`. Home page design
 stays in SALT (Heather) and Student Lounge code stays in `student-lounges/`
 (Keith), so there's one place for each. All of it follows
 `docs/salt-look-and-feel.md`.
+
+## Asking for a SALT change (designers)
+
+SALT (`DTC-EdEx/DTC-Main-SALT`) is the college-wide CSS and JavaScript, so
+**Trae or Wes approve every change** (GitHub enforces it). Designers ask for
+two kinds of change. Claude prepares the pull request in `DTC-Main-SALT`
+(the session needs both repositories) and fills in that repository's pull
+request template.
+
+**A new feature from your sandbox.** Before opening the pull request, the
+designer gives Claude all four. If one is missing, say what's needed and
+wait; don't open the pull request without them:
+
+1. A **link to the Canvas page** in their sandbox course where the feature
+   works.
+2. **What it is and what it does**, in plain words, and which programs want
+   it.
+3. Confirmation that **Jodie Ward checked it for accessibility** (keyboard,
+   screen reader, contrast).
+4. Confirmation that it was **checked on a phone, in the Canvas app**.
+
+Then copy the experiment into SALT as a component (`salt-pilot-` becomes
+`salt-`), add it to the showcase and README, and open the pull request.
+
+**An accent color for a program** (optional). The designer gives:
+
+1. The program and the color (a hex code like `#C8102E`, or the brand color's
+   name from the program's palette).
+2. Confirmation that the program's **lead instructor** agreed.
+
+Then add it as `secondary` in `tools/program-colors.json`, run
+`node tools/build-program-colors.js`, and paste its contrast report into the
+pull request. If the color fails contrast, say so plainly and suggest the
+closest darker shade that passes. Until it merges, accents use the primary
+color.
 
 ## Changes to core SALT (DTC-Main-SALT)
 
@@ -308,7 +367,8 @@ stays in SALT (Heather) and Student Lounge code stays in `student-lounges/`
 
 1. Ask which program (or whether it's a sandbox or Student Lounges
    session), if the designer hasn't said.
-2. Read `programs/<program>/CLAUDE.md`. For a UDC program, also read
+2. Read `programs/<program>/CLAUDE.md`, including its student profile and
+   page preferences. For a UDC program, also read
    `programs/udc-programs/CLAUDE.md`. Look at the current `DTC-Main-SALT`
    README and showcase too: SALT changes often.
 3. Build home pages from Heather's SALT example, Student Lounges from

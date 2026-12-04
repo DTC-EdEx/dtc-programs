@@ -44,6 +44,7 @@ Both keep the SALT look and feel, accessibility, and phone support.
 
 Guides:
 
+- [Program profile sessions](docs/program-profiles.md) (teach Claude about each program's students)
 - [Designer sandboxes](docs/sandboxes.md)
 - [Keeping the SALT look and feel](docs/salt-look-and-feel.md) (for any CSS or JavaScript written here)
 - [Canvas sub-account setup](docs/canvas-sub-account-setup.md)
