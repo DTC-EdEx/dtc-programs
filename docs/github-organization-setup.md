@@ -34,7 +34,7 @@ ruleset per repository, targeting the default branch (`main`).
 | Require a pull request before merging | ✅ | ✅ | none |
 | Required approvals | **1** | **0** | none |
 | Require review from Code Owners | ✅ (Trae or Wes) | ❌ (notify only) | none |
-| Require status checks to pass | none | ✅ **Team rules** | none |
+| Require status checks to pass | none | ✅ **Team rules** (source: GitHub Actions) | none |
 | Block force pushes | ✅ | ✅ | none |
 | Restrict deletions | ✅ | ✅ | ✅ |
 | Bypass list | **Repository admin**, "for pull requests only" (Trae and Wes) | **Repository admin**, "for pull requests only" (Trae and Wes) | none |
@@ -52,13 +52,13 @@ ruleset per repository, targeting the default branch (`main`).
 - **dtc-programs** needs a pull request, which keeps a clear history and sends
   notifications, but no approval: designers merge their own work. The
   **Team rules** check (`.github/workflows/team-rules.yml`) runs on every pull
-  request and blocks the merge if it changes something the rules keep for
-  someone else: team instructions and guides, another person's sandbox, the
-  Student Lounge code (Keith only), program CSS or JavaScript while it's
-  turned off, `<script>` or `<style>` in a page, Canvas loader files, or a
-  program's "Colors" and "Program code" settings. Who may do what is listed
-  in `.github/guard/people.json`. The check itself always runs from `main`, so
-  a pull request can't change the check that judges it.
+  request and blocks the merge if it breaks the HTML-only rule or changes
+  something kept for Trae and Wes: any CSS or JavaScript, `<script>`,
+  `<style>`, `<link>`, or `style="..."` in a page, team instructions and
+  guides, the Student Lounge design (Keith only), or a program's "Colors" and
+  "Program code" sections. `.github/guard/people.json` lists the admins (Trae
+  and Wes) and Keith. The check always runs from `main`, so a pull request
+  can't change the check that judges it.
 - **DTC-Main-SALT-Beta** is a test copy that Claude overwrites from production
   before each Beta test, so it has no merge rules.
 
@@ -84,22 +84,42 @@ ruleset per repository, targeting the default branch (`main`).
    Code Owners ✅.
 7. **Create.**
 
-## Setting up the dtc-programs ruleset, step by step
+## Setting up the dtc-programs rules, step by step
 
-1. **Settings** → **Actions** → **General**: Actions permissions **Allow all
-   actions**, and Workflow permissions **Read repository contents**. Save.
-2. Open any pull request after `.github/workflows/team-rules.yml` is on
-   `main`, so GitHub has seen the **Team rules** check once.
-3. **Settings** → **Rules** → **Rulesets** → **New branch ruleset**. Name it
-   `Protect main`, Enforcement status **Active**.
-4. **Bypass list:** Add bypass → **Repository admin** → **For pull requests
-   only**.
-5. **Target branches:** Add target → **Include default branch**.
-6. **Rules:** Restrict deletions ✅, Block force pushes ✅, Require a pull
-   request before merging ✅ (Required approvals **0**), Require status
-   checks to pass ✅ → Add checks → **Team rules**.
-7. **Create.** Members keep the **Write** role; only owners can change
-   rulesets, so a designer can't turn the check off.
+There is **one** ruleset, `Protect main`, already created. The Team rules
+check is one of its rules, not a separate ruleset. Three things make it work:
+
+**1. Allow the check to run (Actions policy).** Since December 2, 2026,
+GitHub blocks checks that use `pull_request_target` on public repositories
+until an owner allows them. Without this, the check ends in "Startup failure."
+
+1. **Settings** → in the left sidebar under **Actions**, click **Policies** →
+   **New policy**.
+2. Name: `Allow Team rules check`. Enforcement status: **Active** (not
+   Evaluate, which only watches).
+3. Target: the **dtc-programs** repository (and, if offered, the workflow
+   `.github/workflows/team-rules.yml`).
+4. **Restrict events:** allow `pull_request_target`. If the screen asks for
+   every allowed event, also allow `push`, `pull_request`, and
+   `workflow_dispatch`, so nothing else gets blocked.
+5. Save. The next pull request should show **Team rules ✅** (or a ❌ with a
+   reason), not "Startup failure."
+
+**2. Make the check required (already done).** `Protect main` →
+**Require status checks to pass** lists **Team rules**.
+
+**3. Lock the check's source to GitHub Actions** (after it has run once).
+The "source" is who may mark the check as passed. "Any source" lets anyone
+with write access mark it passed without the check running. Choosing **GitHub
+Actions** means only the real check can. GitHub only lists GitHub Actions
+after the check has run recently.
+
+1. **Settings** → **Rules** → **Rulesets** → **Protect main**.
+2. Under **Require status checks to pass**, find **Team rules**, and change
+   its source to **GitHub Actions**. Save.
+
+Members keep the **Write** role; only owners can change rulesets and
+policies, so a designer can't turn the check off.
 
 ## Changing someone's GitHub or Claude account
 
@@ -112,8 +132,8 @@ Microsoft sign-in.
 - **If a new GitHub account is made,** invite it to the organization with the
   same role *before* removing the old one (an organization always needs an
   owner). Then replace the old username in `.github/CODEOWNERS` in both
-  `DTC-Main-SALT` and `dtc-programs`, and in `.github/guard/people.json` in
-  `dtc-programs`.
+  `DTC-Main-SALT` and `dtc-programs`, and (for Trae, Wes, or Keith) in
+  `.github/guard/people.json` in `dtc-programs`.
 - **A new Claude account** connects to GitHub at claude.ai/connect-github. The
   Claude GitHub App on the organization stays installed; if the new account
   can't see the repositories, an owner checks the app's repository access.
@@ -135,10 +155,9 @@ Microsoft sign-in.
 ## When someone joins or leaves
 
 - **Joins:** invite them as a Member (and add them to the team), add them to
-  the Claude plan, and replace their placeholder in `.github/CODEOWNERS` and
-  `.github/guard/people.json`.
+  the Claude plan, and replace their placeholder in `.github/CODEOWNERS` (and
+  in `.github/guard/people.json` for Wes or Keith).
 - **Leaves:** remove them from the organization and the Claude plan. In one pull
   request, move their programs to the new designer: each program's
-  `CLAUDE.md`, the README table, `.github/CODEOWNERS`, and
-  `.github/guard/people.json`. Their work and
+  `CLAUDE.md`, the README table, and `.github/CODEOWNERS`. Their work and
   notes stay in the repository.

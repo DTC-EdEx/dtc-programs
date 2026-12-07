@@ -6,19 +6,17 @@
  *
  * It reads the pull request's changes with git (it never runs anything from
  * the pull request) and fails if the author changed something the team rules
- * keep for someone else:
+ * keep for Trae and Wes. For now designers write HTML only:
  *
- *   - Team files (CLAUDE.md, README.md, .github/, docs/, templates/, tools/,
+ *   - No CSS or JavaScript anywhere, and no Canvas loader files.
+ *   - programs/: pages (.html), images, and notes (.md). Pages may not contain
+ *     <script>, <style>, <link>, or style="..." (SALT's classes only). The
+ *     "Colors" and "Program code" sections of a program's CLAUDE.md, and adding
+ *     or removing a program: Trae or Wes only.
+ *   - student-lounges/: Keith's example pages, banners, and notes. Its rules
+ *     (CLAUDE.md above "## Decisions and notes"): Trae or Wes only.
+ *   - Everything else (CLAUDE.md, README.md, .github/, docs/, templates/,
  *     anything at the top level): Trae or Wes only.
- *   - sandboxes/<name>/: only that sandbox's owner. The rules at the top of
- *     its CLAUDE.md (everything before "## Experiments"): Trae or Wes only.
- *   - student-lounges/: Keith only. The rules in its CLAUDE.md (everything
- *     before "## Decisions and notes") and canvas-upload/: Trae or Wes only.
- *   - programs/: pages (.html), images, and CLAUDE.md notes. No CSS or
- *     JavaScript unless the program's CLAUDE.md says "Program code (on)" and
- *     the author is that program's designer. The "Colors" and "Program code"
- *     sections of a program's CLAUDE.md and every canvas-upload/ folder:
- *     Trae or Wes only. Pages may not contain <script> or <style>.
  *
  * Trae and Wes (the "admins" in people.json) pass every check.
  */
@@ -98,57 +96,55 @@ function programLockedSections(text) {
         .join("\n");
 }
 
-function programDesigner(claudeText) {
-    var match = claudeText && claudeText.match(/^- \*\*Designer:\*\* (.+)$/m);
-    var name = match ? match[1].trim() : "";
-    return lower((people.designers || {})[name]);
-}
-
 var ASSETS = /\.(html?|png|jpe?g|gif|webp|md)$/i;
+var CODE = /\.(css|scss|less|js|mjs|cjs|ts)$/i;
+var NO_CODE = "designers write HTML only for now. CSS and JavaScript changes go to Trae (see CLAUDE.md, \"Asking for a SALT change\").";
+
+function checkPage(file, text) {
+    if (text === null) return true;
+    if (/<\s*(script|style|link)\b/i.test(text)) {
+        block(file, "pages can't contain <script>, <style>, or <link>. Use SALT components only.");
+        return false;
+    }
+    if (/<[^>]*\sstyle\s*=/i.test(text)) {
+        block(file, "pages can't use style=\"...\". Use SALT's classes only.");
+        return false;
+    }
+    return true;
+}
 
 changed.forEach(function (file) {
     if (isAdmin) return;
     var parts = file.split("/");
+    var name = parts[parts.length - 1];
     var oldText = fileAt(mergeBase, file);
     var newText = fileAt(head, file);
 
-    if (parts.indexOf("canvas-upload") !== -1) {
-        return block(file, "Canvas loader files are changed only by Trae or Wes.");
+    if (parts.indexOf("canvas-upload") !== -1 || CODE.test(name)) {
+        return block(file, NO_CODE);
     }
 
-    /* sandboxes/<name>/... */
-    if (parts[0] === "sandboxes" && parts.length > 2) {
-        var owner = lower((people.sandboxes || {})[parts[1]]);
-        if (!owner || owner !== author) {
-            return block(file, "only the owner of the `" + parts[1] + "` sandbox changes it.");
-        }
-        if (parts.length === 3 && parts[2] === "CLAUDE.md") {
-            if (rulesPart(oldText, ["## Experiments"]) !== rulesPart(newText, ["## Experiments"])) {
-                return block(file, "the sandbox rules (above \"## Experiments\") are changed only by Trae or Wes.");
-            }
-        }
-        return;
-    }
-
-    /* student-lounges/... */
+    /* student-lounges/... (Keith) */
     if (parts[0] === "student-lounges" && parts.length > 1) {
         if (lower(people.keith) !== author) {
-            return block(file, "Student Lounge code and design are changed by Keith.");
+            return block(file, "the Student Lounge design is changed by Keith.");
         }
-        if (parts.length === 2 && parts[1] === "CLAUDE.md") {
+        if (parts.length === 2 && name === "CLAUDE.md") {
             var stop = ["## Decisions and notes"];
             if (rulesPart(oldText, stop) !== rulesPart(newText, stop)) {
                 return block(file, "the Student Lounge rules (above \"## Decisions and notes\") are changed only by Trae or Wes.");
             }
+            return;
         }
+        if (name !== ".gitkeep" && !ASSETS.test(name)) {
+            return block(file, "the Student Lounges folder holds example pages, banners, and notes only.");
+        }
+        if (/\.html?$/i.test(name)) checkPage(file, newText);
         return;
     }
 
     /* programs/... */
     if (parts[0] === "programs" && parts.length > 2) {
-        var name = parts[parts.length - 1];
-        var folder = parts.slice(0, -1).join("/");
-
         if (name === "CLAUDE.md") {
             if (oldText === null || newText === null) {
                 return block(file, "adding or removing a program is done by Trae or Wes.");
@@ -158,24 +154,10 @@ changed.forEach(function (file) {
             }
             return;
         }
-
-        if (name === "program.css" || name === "program.js") {
-            var claude = fileAt(mergeBase, folder + "/CLAUDE.md");
-            if (!claude || claude.indexOf("## Program code (on)") === -1) {
-                return block(file, "this program's CSS and JavaScript are turned off. Program pages are HTML only (see CLAUDE.md). Try the idea in your sandbox.");
-            }
-            if (programDesigner(claude) !== author) {
-                return block(file, "only this program's designer changes its program code.");
-            }
-            return;
-        }
-
         if (name !== ".gitkeep" && !ASSETS.test(name)) {
-            return block(file, "program folders hold pages (.html), images, and notes only. CSS and JavaScript are turned off (see CLAUDE.md).");
+            return block(file, "program folders hold pages (.html), images, and notes only. " + NO_CODE);
         }
-        if (/\.html?$/i.test(name) && newText !== null && /<\s*(script|style)\b/i.test(newText)) {
-            return block(file, "pages can't contain <script> or <style>. Use SALT components only.");
-        }
+        if (/\.html?$/i.test(name)) checkPage(file, newText);
         return;
     }
 
