@@ -1,9 +1,0 @@
-/* =========================================================
-   Student Lounges — styles (Keith Collinwood)
-   Loads ONLY in the "Student Lounges" Canvas sub-account, in browsers and the
-   Canvas app, AFTER the main SALT theme.
-   Keep the SALT look: colors and corners only from var(--salt-...) settings,
-   so every lounge keeps its program's colors (docs/salt-look-and-feel.md).
-   Every selector starts with a SALT class (.salt-home, .salt-page, ...) or
-   .salt-pilot-lounge-. Never restyle Canvas's own menus, buttons, or pages.
-   ========================================================= */

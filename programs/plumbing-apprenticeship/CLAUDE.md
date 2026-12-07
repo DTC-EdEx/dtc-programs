@@ -77,15 +77,11 @@ the page wrapper.
 
 - **SALT program class:** `salt-program-plumbing`
 
-## Program code (paused)
+## Program code
 
-Right now this program has **no CSS or JavaScript of its own**. Its pages use
-only SALT's pre-approved components and examples (see the team `CLAUDE.md`,
-"What designers build right now"). An idea that needs new code is tried in the
-designer's sandbox (`sandboxes/<name>/`) and shown to the team first.
-When the team is ready, Trae or Wes turn program code on with
-`node tools/enable-program-code.js <folder>` (see
-`docs/canvas-sub-account-setup.md`).
+None. Program pages are HTML only, built from SALT's approved CSS and
+JavaScript in `DTC-EdEx/DTC-Main-SALT` (see the team `CLAUDE.md`). A change
+SALT would need goes to Trae as a request ("Asking for a SALT change").
 
 ## Decisions and notes
 
