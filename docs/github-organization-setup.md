@@ -50,15 +50,16 @@ ruleset per repository, targeting the default branch (`main`).
   request, they check **"Merge without waiting for requirements to be met
   (bypass rules)"** under the merge button.
 - **dtc-programs** needs a pull request, which keeps a clear history and sends
-  notifications, but no approval: designers merge their own work. The
-  **Team rules** check (`.github/workflows/team-rules.yml`) runs on every pull
-  request and blocks the merge if it breaks the HTML-only rule or changes
-  something kept for Trae and Wes: any CSS or JavaScript, `<script>`,
-  `<style>`, `<link>`, or `style="..."` in a page, team instructions and
-  guides, the Student Lounge design (Keith only), or a program's "Colors" and
-  "Program code" sections. `.github/guard/people.json` lists the admins (Trae
-  and Wes) and Keith. The check always runs from `main`, so a pull request
-  can't change the check that judges it.
+  notifications. Designers merge their own work once the **Team rules** check
+  (`.github/workflows/team-rules.yml`) passes. It runs on every pull request
+  and after every review, and it waits for the right approvals: the
+  program's designer for a change by someone else, and Jodie for any
+  `program.css` / `program.js` change. It also blocks `<script>`, `<style>`,
+  `<link>`, or `style="..."` in a program page, other people's Development
+  folders, the Student Lounge design (Wes), loader files, team files, and a
+  program's "Colors" and "Program code" sections. `.github/guard/people.json`
+  lists everyone's GitHub username. The check script always runs from `main`,
+  so a pull request can't change the rules that judge it.
 - **DTC-Main-SALT-Beta** is a test copy that Claude overwrites from production
   before each Beta test, so it has no merge rules.
 
@@ -132,8 +133,8 @@ Microsoft sign-in.
 - **If a new GitHub account is made,** invite it to the organization with the
   same role *before* removing the old one (an organization always needs an
   owner). Then replace the old username in `.github/CODEOWNERS` in both
-  `DTC-Main-SALT` and `dtc-programs`, and (for Trae, Wes, or Keith) in
-  `.github/guard/people.json` in `dtc-programs`.
+  `DTC-Main-SALT` and `dtc-programs`, and in `.github/guard/people.json` in
+  `dtc-programs`.
 - **A new Claude account** connects to GitHub at claude.ai/connect-github. The
   Claude GitHub App on the organization stays installed; if the new account
   can't see the repositories, an owner checks the app's repository access.
@@ -155,9 +156,11 @@ Microsoft sign-in.
 ## When someone joins or leaves
 
 - **Joins:** invite them as a Member (and add them to the team), add them to
-  the Claude plan, and replace their placeholder in `.github/CODEOWNERS` (and
-  in `.github/guard/people.json` for Wes or Keith).
+  the Claude plan, and replace their placeholder in `.github/CODEOWNERS` and
+  `.github/guard/people.json`. Until then they can't approve pull requests in
+  GitHub (the Team rules check says so and Trae or Wes merge instead).
 - **Leaves:** remove them from the organization and the Claude plan. In one pull
   request, move their programs to the new designer: each program's
-  `CLAUDE.md`, the README table, and `.github/CODEOWNERS`. Their work and
+  `CLAUDE.md` ("Designer" line, which the Team rules check reads), the README
+  table, and `.github/CODEOWNERS`. Their work and
   notes stay in the repository.

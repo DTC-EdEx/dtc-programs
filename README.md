@@ -10,30 +10,37 @@ playbook, so when someone moves on, the notes stay.
 
 ## How it fits together
 
-**For about the next 6 months, designers create HTML only.** Designers tell
-Claude which program, what the page is about, and which SALT components they'd
-like to use. Claude builds the page from SALT's approved components and
-examples, and the designer pastes it into Canvas. Nobody adds CSS or
-JavaScript here, and no sub-account loads anything but SALT. The goal is to
-get comfortable with Claude Code and GitHub first.
+Designers build pages from SALT's components, and (since December 8, 2026)
+may add CSS and JavaScript for **their own programs**, as long as it keeps
+the SALT look and feel, is accessible, works on phones, and **Jodie** has
+approved it. Everyone also has a free-range **Development** folder for
+trying anything.
 
 ```
-Canvas root account theme ──► SALT (DTC-Main-SALT)     every page, every sub-account
+Canvas root account theme ──► SALT (DTC-Main-SALT)              every page, every sub-account
         │
-        └─ every sub-account ──► nothing extra          pages use SALT only
+        ├─ program sub-account ──► programs/<program>/program.*   that program only (Jodie reviews)
+        ├─ Student Lounges ─────► student-lounges/student-lounges.*   (Wes)
+        └─ Development (each person) ──► development/<name>/development.*   free range
 ```
 
 - **Heather** owns the course home page design, which lives in SALT
   (`DTC-Main-SALT`). She can also add or change the banner in any program.
-- **Keith** owns the Student Lounge design: HTML example pages in
-  `student-lounges/`. He merges his own changes.
-- **Changes to SALT's CSS or JavaScript, and accent colors,** are requests to
-  Trae in Microsoft Teams, with a link to the Canvas page, a description, and
-  a screenshot. Trae or Wes make them.
+- **Wes** owns the Student Lounge design and code in `student-lounges/`.
+  **Keith** builds each program's lounge pages from it.
+- **Jodie** reviews every program CSS and JavaScript change for
+  accessibility ([accessibility-review.md](docs/accessibility-review.md)).
+- **Changes to SALT itself, and accent colors,** are requests to Trae in
+  Microsoft Teams (a link to the Canvas page, a description, and a
+  screenshot), or program code proposed for SALT after Jodie approves it.
+  Trae or Wes make them.
 
 Guides:
 
 - [Program profiles](docs/program-profiles.md) (teach Claude about each program's students)
+- [Accessibility review](docs/accessibility-review.md) (checks to run, and sending code to Jodie)
+- [SALT look and feel](docs/salt-look-and-feel.md) (rules for program and Student Lounge code)
+- [Development folders](docs/development.md) (free-range practice)
 - [Banner images](docs/banners.md) (stored here so links never expire)
 - [Canvas sub-account setup](docs/canvas-sub-account-setup.md)
 - [Testing SALT in Canvas Beta](docs/canvas-beta-testing.md) (Trae or Wes)
@@ -43,7 +50,8 @@ Guides:
 
 ```
 CLAUDE.md                     team rules Claude reads every session
-templates/                    the program CLAUDE.md template
+templates/                    program CLAUDE.md, program code, and Development folder templates
+tools/                        enable-program-code.js (turn on code for a new program)
 docs/                         how-to guides
 programs/<program>/
     CLAUDE.md                 the program's profile: how it uses Canvas, its students, preferences
@@ -51,10 +59,13 @@ programs/<program>/
     student-lounge/           Student Lounge (orientation course) pages
     pages/                    other pages, named by topic (e.g. shop-safety-rules.html)
     banners/                  program banner (welding.png) and course banners (tewg-1200.png)
+    program.css, program.js   the program's own code (loads only in its sub-account)
+    canvas-upload/            loader files uploaded once to the program's sub-account
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
-student-lounges/              Keith's Student Lounge design (HTML examples) and lounge banners
+student-lounges/              Wes's Student Lounge design, code, and lounge banners
+development/<name>/           each person's free-range Development folder
 .github/CODEOWNERS            who is notified about changes to each folder
-.github/guard/                the Team rules check (HTML only; who may change what)
+.github/guard/                the Team rules check (who may change what, and who must approve)
 ```
 
 ## Everyday workflow
@@ -62,15 +73,18 @@ student-lounges/              Keith's Student Lounge design (HTML examples) and 
 1. Open Claude Code on this repository and say which program you're working on,
    what the page is about, and which SALT components you'd like to use.
 2. Claude reads the team `CLAUDE.md` and the program's `CLAUDE.md`, then builds
-   or edits the page on a branch, using only SALT's approved components.
+   or edits the page on a branch from SALT's components (and the program's own
+   code, if it has some).
 3. **Preview:** paste the HTML into a practice course in Canvas. Check it on
-   a computer and in the Canvas mobile app.
+   a computer and a phone, and in the Canvas mobile app as much as the
+   program needs ("Canvas mobile app" in its "Program at a glance").
 4. Run the **Canvas accessibility checker** and **UDOIT**.
 5. Open a pull request and complete its checklist. The program's designer is
    automatically notified.
    - **Your own program:** merge it yourself.
-   - **Home pages and home page banners:** Heather may merge in any program.
-     **Student Lounge pages and `student-lounges/`:** Keith may merge.
+   - **Program CSS or JavaScript:** wait for Jodie's approval first.
+   - **Home pages and banners:** Heather may merge in any program.
+     **Program Student Lounge pages:** Keith may merge.
    - **Someone else's program otherwise:** wait for that designer's approval.
 6. Paste the final HTML into the real course.
 
@@ -119,8 +133,8 @@ Development, UDC - AUTO, UDC - CULA, UDC - DMDC, UDC - IAMT, UDC - TEAM,
 UDC - ITEC, UDC - TEBP, UDC - TECA, UDC - TEIT, UDC - TEMT, UDC - TEWG,
 UDC - WELD**.
 
-When a program changes hands, update its `CLAUDE.md`, this table, and
-`.github/CODEOWNERS`.
+When a program changes hands, update its `CLAUDE.md` (the "Designer" line,
+which the Team rules check reads), this table, and `.github/CODEOWNERS`.
 
 ## Ground rules
 
@@ -129,3 +143,5 @@ When a program changes hands, update its `CLAUDE.md`, this table, and
 - Changes to SALT itself (CSS, JavaScript, colors) are made by Trae or Wes in
   [DTC-Main-SALT](https://github.com/DTC-EdEx/DTC-Main-SALT). Designers send
   requests to Trae in Microsoft Teams.
+- Program and Student Lounge code adds to SALT and never copies it; SALT
+  loads once, from the root account.

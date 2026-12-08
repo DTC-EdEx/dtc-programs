@@ -2,7 +2,10 @@
 
 Each program gets one Claude Code session that's just for getting to know it:
 who the students are, where and how they learn, and what instructors want on
-their pages. Claude saves what it learns in the program's `CLAUDE.md`, under
+their pages. Claude saves what it learns in the program's `CLAUDE.md`: the
+quick checklist **"Program at a glance"** (computer lab or shop, hybrid or
+online, younger or working-adult students, phones or computers, how much the
+Canvas app matters, lab-heavy, lots of images, help memorizing, ...), plus
 **"Students and how the program works"** and **"Page preferences."** Every
 later session, for any designer, reads it first.
 
@@ -56,6 +59,16 @@ fastest way to fill in a new program.
 - How comfortable are they with computers?
 - What helps them succeed? What trips them up?
 
+**How much the Canvas app matters**
+- Do students use the Canvas mobile app daily, sometimes, or rarely (for
+  example, a computer-lab program)? This decides how much mobile testing each
+  page and activity needs.
+
+**What pages need**
+- Is the program very lab or shop heavy?
+- Do pages need lots of images or diagrams? Video?
+- Do students need help memorizing terms, parts, steps, or codes?
+
 **Page preferences**
 - Drop-downs, tabs, and flip cards hide content until clicked. Fine, use
   sparingly, or avoid?
@@ -66,12 +79,17 @@ fastest way to fill in a new program.
 ## What Claude does with it
 
 - Fits every page to the profile. For example, a program that avoids
-  drop-downs gets pages with everything shown, and a mostly-phone program
-  gets short sections with the most important thing first.
-- Uses only SALT's components. If a preference needs something SALT can't do
-  yet (for example, a kind of component SALT doesn't have), Claude records it,
-  says so plainly, and suggests asking for it as a SALT change (see
-  "Asking for a SALT change" in the team `CLAUDE.md`).
+  drop-downs gets pages with everything shown, a mostly-phone program gets
+  short sections with the most important thing first, a program that needs
+  help memorizing gets flip cards, term practice, and sorting games, and a
+  lab-heavy program gets checklists and step-by-step procedures.
+- Sets the mobile testing reminder: "critical" means every page and every
+  bit of program code is checked in the Canvas app; "rarely" means a quick
+  phone check is enough.
+- Uses SALT's components first. If a preference needs something SALT doesn't
+  have, the program's designer can build it as program code (accessible,
+  SALT look, reviewed by Jodie; see `docs/accessibility-review.md`) or ask
+  Trae for a SALT change.
 - Never saves personal information: no student names, a particular
   student's story, accommodations, grades, or anything from a student
   record. It turns these into general statements ("some students struggle

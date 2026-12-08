@@ -42,7 +42,7 @@ So upload a course banner only for a course that should look different.
 
 - **A program's designer:** banners in their own programs.
 - **Heather:** any program's banners.
-- **Keith:** `student-lounges/banners/`.
+- **Wes:** `student-lounges/banners/`.
 
 ## Adding a banner
 
