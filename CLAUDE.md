@@ -102,11 +102,54 @@ students need to know or do, and their ideas for which SALT components to use.
    send Trae a request ("Asking for a SALT change"). Never invent new class
    names, scripts, `<style>`, or `style="..."`.
 4. Wrap the page in `<div class="salt-page salt-program-<key>">`.
-5. Save it as `programs/<program>/pages/<topic>.html` and list anything still
+5. For pictures, follow "Images in pages" (below).
+6. Save it as `programs/<program>/pages/<topic>.html` and list anything still
    `[PLACEHOLDER]`.
-6. Remind the designer: they are responsible for checking the page on a
+7. Remind the designer: they are responsible for checking the page on a
    phone, in the Canvas app, and with the accessibility checker and UDOIT
    before students see it.
+
+
+## Images in pages (every designer)
+
+Designers usually don't know which pictures, or how many, a page needs until
+after it's built. So build pages with image placeholders that are easy to
+swap, and handle the file links for the designer.
+
+**Placing an image.** Use SALT's frame pattern: the settings go on the frame
+`<div>`, not on the picture. Canvas throws away the `<img>` tag (and its class
+and caption) when a picture is replaced in the editor, but it keeps the frame.
+
+```html
+<div class="salt-image-container salt-image-center salt-image-lightbox" data-caption="[PLACEHOLDER: caption shown when the image is enlarged]">
+  <img src="https://dtc-edex.github.io/dtc-programs/images/image-placeholder.png" alt="[PLACEHOLDER: IMAGE 1, what the image should show]" />
+</div>
+```
+
+- Number each placeholder in its alt text (`IMAGE 1`, `IMAGE 2`, ...) with a
+  short idea of what it should show, and list them for the designer.
+- Leave out `salt-image-center` when the image sits in a paragraph
+  (`salt-text-image`), and leave out `salt-image-lightbox` and `data-caption`
+  if the image shouldn't enlarge. Image cards, carousels, and the image game
+  keep the markup shown in the SALT showcase.
+- Never invent an image link or alt text. A real picture's alt text comes
+  from the designer, or from the picture itself if they attach it to the chat
+  (then read the draft back for them to correct).
+
+**Swapping in the real picture: two easy ways.** Tell the designer both.
+
+1. **In Canvas (no HTML).** Paste the page into Canvas, click the placeholder
+   picture, and insert the new picture from **Images** (upload or Course
+   Images). Then type the alt text in Canvas's image options. Click the
+   picture and replace it; don't delete it first, or the editor may remove
+   the frame too.
+2. **With Claude.** Upload the pictures to the course's **Files**, open each
+   one, and copy the address from the browser bar. Paste them in the chat:
+   "Image 1 is <link>, image 2 is <link>." Build each one's `src` as
+   `https://davistech.instructure.com/courses/<course id>/files/<file id>/preview`
+   (both numbers are in the link the designer pasted), keep the frame, class,
+   and caption, and fill in the alt text as above. The designer never has to
+   remember the URL pattern.
 
 
 ## Program profile session (any designer)
