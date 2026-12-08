@@ -1,17 +1,23 @@
 # Team rules check: fails a pull request that changes something the team
-# rules keep for someone else (see .github/guard/check.js and CLAUDE.md).
+# rules keep for someone else, or that still needs a designer's or Jodie's
+# approval (see .github/guard/check.js and CLAUDE.md).
 #
 # pull_request_target runs this file and check.js from main, never from the
-# pull request, so a pull request can't change the check that judges it. The
-# pull request's files are only read with git, never run.
+# pull request, so a pull request can't change the check that judges it. A
+# new review runs the check again (pull_request_review); that run also checks
+# out main and runs check.js from main. The pull request's files are only read
+# with git, never run.
 name: Team rules
 
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   team-rules:
@@ -34,9 +40,18 @@ jobs:
           git fetch --no-tags -q origin "+refs/heads/${BASE_REF}:refs/remotes/origin/base" "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
           git checkout -q --detach "$BASE_SHA"
 
+      - name: Get the pull request's reviews (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          curl -sSf -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPO}/pulls/${PR_NUMBER}/reviews?per_page=100" > reviews.json
+
       - name: Check the changes
         working-directory: repo
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: node .github/guard/check.js "$BASE_SHA" refs/remotes/pr/head "$AUTHOR"
+        run: node .github/guard/check.js "$BASE_SHA" refs/remotes/pr/head "$AUTHOR" ../reviews.json

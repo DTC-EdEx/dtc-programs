@@ -1,5 +1,27 @@
 {
-    "_how": "Who may change what (read by .github/guard/check.js). GitHub usernames, not names. Only Trae or Wes change this file. When someone joins, leaves, or changes GitHub accounts, update it here and in .github/CODEOWNERS.",
+    "_how": "Who may change what (read by .github/guard/check.js). GitHub usernames, not names. Only Trae or Wes change this file. When someone joins, leaves, or changes GitHub accounts, update it here and in .github/CODEOWNERS. A program's designer is read from the \"Designer\" (and \"Backup designer\") line of its CLAUDE.md, so the names there must match the names below.",
     "admins": ["DurtschiDTCLSA", "WES-GITHUB-USERNAME"],
-    "keith": "KEITH-GITHUB-USERNAME"
+    "people": {
+        "Trae Durtschi": "DurtschiDTCLSA",
+        "Wes": "WES-GITHUB-USERNAME",
+        "Heather Andicochea": "HEATHER-GITHUB-USERNAME",
+        "Ixchel Padilla": "IXCHEL-GITHUB-USERNAME",
+        "Jodie Ward": "JODIE-GITHUB-USERNAME",
+        "Keith Collinwood": "KEITH-GITHUB-USERNAME",
+        "Stacie Gallagher": "STACIE-GITHUB-USERNAME"
+    },
+    "roles": {
+        "accessibility": "Jodie Ward",
+        "homePagesAndBanners": "Heather Andicochea",
+        "studentLoungePages": "Keith Collinwood"
+    },
+    "development": {
+        "heather": "Heather Andicochea",
+        "ixchel": "Ixchel Padilla",
+        "jodie": "Jodie Ward",
+        "keith": "Keith Collinwood",
+        "stacie": "Stacie Gallagher",
+        "trae": "Trae Durtschi",
+        "wes": "Wes"
+    }
 }

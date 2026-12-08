@@ -1,0 +1,12 @@
+/* =========================================================
+   Workplace Success and Academic Development — program styles (program.css)
+   Owner: the program's designer. Loads on EVERY Canvas page in this sub-account, in
+   browsers and the Canvas app, AFTER the main SALT theme.
+   Applies to: its own .salt-pilot- activities.
+   Follow docs/salt-look-and-feel.md: colors and corners come only from
+   var(--salt-...) settings, so pages keep the SALT look and each program's
+   colors. Program COLORS themselves live in DTC-Main-SALT.
+   Every change needs Jodie's accessibility approval before it merges
+   (docs/accessibility-review.md).
+   Never restyle Canvas's own menus, buttons, or pages, or SALT's components.
+   ========================================================= */

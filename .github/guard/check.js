@@ -2,23 +2,31 @@
 /*
  * Team rules check for pull requests (run by .github/workflows/team-rules.yml).
  *
- *   node .github/guard/check.js <base-ref> <head-ref> <github-username>
+ *   node .github/guard/check.js <base-ref> <head-ref> <github-username> [reviews.json]
  *
  * It reads the pull request's changes with git (it never runs anything from
- * the pull request) and fails if the author changed something the team rules
- * keep for Trae and Wes. For now designers write HTML only:
+ * the pull request) and the pull request's reviews (reviews.json, from the
+ * GitHub API), and fails when a change breaks the team rules or still needs
+ * someone's approval:
  *
- *   - No CSS or JavaScript anywhere, and no Canvas loader files.
- *   - programs/: pages (.html), images, and notes (.md). Pages may not contain
- *     <script>, <style>, <link>, or style="..." (SALT's classes only). The
- *     "Colors" and "Program code" sections of a program's CLAUDE.md, and adding
- *     or removing a program: Trae or Wes only.
- *   - student-lounges/: Keith's example pages, banners, and notes. Its rules
- *     (CLAUDE.md above "## Decisions and notes"): Trae or Wes only.
+ *   - programs/<program>/: pages (.html), images, notes (.md), and the
+ *     program's own program.css and program.js.
+ *       * Pages may not contain <script>, <style>, <link>, or style="..."
+ *         (styles and scripts go in program.css / program.js).
+ *       * program.css / program.js need Jodie's accessibility approval.
+ *       * A change by anyone but the program's designer (or backup designer)
+ *         needs the designer's approval, except Heather's changes to
+ *         home-page/ and banners/, and Keith's changes to student-lounge/.
+ *       * canvas-upload/ loaders, the "Colors" and "Program code" sections of
+ *         a program's CLAUDE.md, and adding or removing a program: Trae or Wes.
+ *   - development/<name>/: free range, changed only by its owner.
+ *   - student-lounges/ (design, examples, code): Wes (or Trae).
  *   - Everything else (CLAUDE.md, README.md, .github/, docs/, templates/,
- *     anything at the top level): Trae or Wes only.
+ *     tools/, anything at the top level): Trae or Wes only.
  *
  * Trae and Wes (the "admins" in people.json) pass every check.
+ * The program's designer is read from its CLAUDE.md on main, so a pull
+ * request can't change who must approve it.
  */
 "use strict";
 
@@ -29,8 +37,9 @@ var path = require("path");
 var base = process.argv[2];
 var head = process.argv[3];
 var author = String(process.argv[4] || "").toLowerCase();
+var reviewsFile = process.argv[5];
 if (!base || !head || !author) {
-    console.error("Usage: node .github/guard/check.js <base-ref> <head-ref> <github-username>");
+    console.error("Usage: node .github/guard/check.js <base-ref> <head-ref> <github-username> [reviews.json]");
     process.exit(2);
 }
 
@@ -38,8 +47,40 @@ var people = JSON.parse(fs.readFileSync(path.join(__dirname, "people.json"), "ut
 function lower(name) {
     return String(name || "").toLowerCase();
 }
+function usernameOf(person) {
+    return (people.people || {})[person] || "";
+}
+function hasUsername(person) {
+    var u = usernameOf(person);
+    return !!u && !/GITHUB-USERNAME/i.test(u);
+}
+function isPerson(person) {
+    return hasUsername(person) && lower(usernameOf(person)) === author;
+}
 var admins = (people.admins || []).map(lower);
 var isAdmin = admins.indexOf(author) !== -1;
+var roles = people.roles || {};
+
+/* Who has approved: each reviewer's latest approve / changes-requested / dismissed review. */
+var approvedBy = {};
+if (reviewsFile && fs.existsSync(reviewsFile)) {
+    var reviews = [];
+    try {
+        reviews = JSON.parse(fs.readFileSync(reviewsFile, "utf8"));
+    } catch (e) {
+        reviews = [];
+    }
+    if (Array.isArray(reviews)) {
+        reviews.forEach(function (r) {
+            if (!r || !r.user || !r.user.login) return;
+            if (["APPROVED", "CHANGES_REQUESTED", "DISMISSED"].indexOf(r.state) === -1) return;
+            approvedBy[lower(r.user.login)] = r.state === "APPROVED";
+        });
+    }
+}
+function approvedByPerson(person) {
+    return hasUsername(person) && approvedBy[lower(usernameOf(person))] === true;
+}
 
 function git(args, quiet) {
     return execFileSync("git", args, {
@@ -74,43 +115,62 @@ function block(file, why) {
     problems.push("- `" + file + "`: " + why);
 }
 
-/* Text before the first heading in `stops` (the protected rules part). */
-function rulesPart(text, stops) {
-    if (text === null) return null;
-    var at = text.length;
-    stops.forEach(function (heading) {
-        var i = text.indexOf("\n" + heading);
-        if (i !== -1 && i < at) at = i;
-    });
-    return text.slice(0, at);
+/* Approvals still needed: "Person" -> [reasons]. */
+var waiting = {};
+function need(person, why) {
+    if (approvedByPerson(person) || isPerson(person)) return;
+    waiting[person] = waiting[person] || [];
+    if (waiting[person].indexOf(why) === -1) waiting[person].push(why);
 }
 
 /* The "## Colors" and "## Program code ..." sections of a program CLAUDE.md. */
 function programLockedSections(text) {
     if (text === null) return null;
-    var parts = text.split(/\n(?=## )/);
-    return parts
+    return text
+        .split(/\n(?=## )/)
         .filter(function (part) {
             return /^## (Colors|Program code)/.test(part.replace(/^\n+/, ""));
         })
         .join("\n");
 }
 
-var ASSETS = /\.(html?|png|jpe?g|gif|webp|md)$/i;
+/* The program folder a path belongs to ("business", "udc-programs/weld"), from main. */
+var programCache = {};
+function programOf(parts) {
+    var candidates = [];
+    if (parts.length > 3) candidates.push(parts[1] + "/" + parts[2]);
+    candidates.push(parts[1]);
+    for (var i = 0; i < candidates.length; i++) {
+        var folder = candidates[i];
+        if (!(folder in programCache)) programCache[folder] = fileAt(mergeBase, "programs/" + folder + "/CLAUDE.md");
+        if (programCache[folder] !== null) return folder;
+    }
+    return null;
+}
+function designersOf(folder) {
+    var text = programCache[folder] || "";
+    var names = [];
+    [/^- \*\*Designer:\*\*\s*(.+)$/m, /^- \*\*Backup designer:\*\*\s*(.+)$/m].forEach(function (re) {
+        var m = text.match(re);
+        if (m) {
+            var name = m[1].trim();
+            if ((people.people || {})[name] !== undefined) names.push(name);
+        }
+    });
+    return names;
+}
+
+var ASSETS = /\.(html?|png|jpe?g|gif|webp|svg|md)$/i;
 var CODE = /\.(css|scss|less|js|mjs|cjs|ts)$/i;
-var NO_CODE = "designers write HTML only for now. CSS and JavaScript changes go to Trae (see CLAUDE.md, \"Asking for a SALT change\").";
 
 function checkPage(file, text) {
-    if (text === null) return true;
+    if (text === null) return;
     if (/<\s*(script|style|link)\b/i.test(text)) {
-        block(file, "pages can't contain <script>, <style>, or <link>. Use SALT components only.");
-        return false;
+        return block(file, "pages can't contain <script>, <style>, or <link>. Put styles and scripts in the program's program.css / program.js.");
     }
     if (/<[^>]*\sstyle\s*=/i.test(text)) {
-        block(file, "pages can't use style=\"...\". Use SALT's classes only.");
-        return false;
+        return block(file, "pages can't use style=\"...\". Use SALT's classes, or a class styled in program.css.");
     }
-    return true;
 }
 
 changed.forEach(function (file) {
@@ -120,60 +180,92 @@ changed.forEach(function (file) {
     var oldText = fileAt(mergeBase, file);
     var newText = fileAt(head, file);
 
-    if (parts.indexOf("canvas-upload") !== -1 || CODE.test(name)) {
-        return block(file, NO_CODE);
+    if (parts.indexOf("canvas-upload") !== -1) {
+        return block(file, "Canvas loader files are changed only by Trae or Wes.");
     }
 
-    /* student-lounges/... (Keith) */
-    if (parts[0] === "student-lounges" && parts.length > 1) {
-        if (lower(people.keith) !== author) {
-            return block(file, "the Student Lounge design is changed by Keith.");
-        }
-        if (parts.length === 2 && name === "CLAUDE.md") {
-            var stop = ["## Decisions and notes"];
-            if (rulesPart(oldText, stop) !== rulesPart(newText, stop)) {
-                return block(file, "the Student Lounge rules (above \"## Decisions and notes\") are changed only by Trae or Wes.");
-            }
-            return;
-        }
-        if (name !== ".gitkeep" && !ASSETS.test(name)) {
-            return block(file, "the Student Lounges folder holds example pages, banners, and notes only.");
-        }
-        if (/\.html?$/i.test(name)) checkPage(file, newText);
+    /* development/<name>/... : free range, owner only */
+    if (parts[0] === "development" && parts.length > 2) {
+        var owner = (people.development || {})[parts[1]];
+        if (!owner) return block(file, "there's no Development folder named `" + parts[1] + "`. Trae or Wes add new ones.");
+        if (!isPerson(owner)) return block(file, "only " + owner + " changes their own Development folder.");
         return;
+    }
+
+    /* student-lounges/... : Wes */
+    if (parts[0] === "student-lounges") {
+        return block(file, "the Student Lounge design and code are changed by Wes (or Trae).");
     }
 
     /* programs/... */
     if (parts[0] === "programs" && parts.length > 2) {
-        if (name === "CLAUDE.md") {
+        var folder = programOf(parts);
+        if (!folder) return block(file, "adding a program is done by Trae or Wes.");
+        var inProgram = parts.slice(folder.split("/").length + 1);
+        var area = inProgram.length > 1 ? inProgram[0] : "";
+
+        if (inProgram.length === 1 && name === "CLAUDE.md") {
             if (oldText === null || newText === null) {
                 return block(file, "adding or removing a program is done by Trae or Wes.");
             }
             if (programLockedSections(oldText) !== programLockedSections(newText)) {
                 return block(file, "the \"Colors\" and \"Program code\" sections are changed only by Trae or Wes.");
             }
-            return;
+        } else if (inProgram.length === 1 && (name === "program.css" || name === "program.js")) {
+            need(roles.accessibility, "program CSS or JavaScript needs an accessibility review (docs/accessibility-review.md)");
+        } else if (CODE.test(name)) {
+            return block(file, "program code goes only in the program's own program.css and program.js.");
+        } else if (name !== ".gitkeep" && !ASSETS.test(name)) {
+            return block(file, "program folders hold pages (.html), images, notes (.md), program.css, and program.js.");
+        } else if (/\.html?$/i.test(name)) {
+            checkPage(file, newText);
         }
-        if (name !== ".gitkeep" && !ASSETS.test(name)) {
-            return block(file, "program folders hold pages (.html), images, and notes only. " + NO_CODE);
+
+        /* The program's designer approves changes by anyone else. */
+        var designers = designersOf(folder);
+        var mine = designers.some(isPerson);
+        var heatherArea = (area === "home-page" || area === "banners") && isPerson(roles.homePagesAndBanners);
+        var keithArea = area === "student-lounge" && isPerson(roles.studentLoungePages);
+        if (!mine && !heatherArea && !keithArea) {
+            if (!designers.length) {
+                return block(file, "this program's CLAUDE.md doesn't name a designer listed in people.json. Ask Trae or Wes.");
+            }
+            var someoneApproved = designers.some(approvedByPerson);
+            if (!someoneApproved) {
+                need(designers[0], "changes to " + folder + " (" + designers.join(" or ") + " approves)");
+            }
         }
-        if (/\.html?$/i.test(name)) checkPage(file, newText);
         return;
     }
 
     block(file, "team files are changed only by Trae or Wes.");
 });
 
+var waitingLines = Object.keys(waiting).map(function (person) {
+    var line = "- **" + person + "**: " + waiting[person].join("; ") + ".";
+    if (!hasUsername(person)) {
+        line += " (" + person + "'s GitHub username isn't in `.github/guard/people.json` yet, so they can't approve here. Trae or Wes can merge it after " + person + " checks it.)";
+    }
+    return line;
+});
+
 var summary;
-if (problems.length) {
-    summary =
-        "## Team rules check: changes needed\n\n" +
-        "This pull request by @" + author + " changes things the team rules keep for someone else:\n\n" +
-        problems.join("\n") +
-        "\n\nSee `CLAUDE.md` (\"Who can merge what\"). If this change is intended, ask Trae or Wes.\n";
+if (problems.length || waitingLines.length) {
+    summary = "## Team rules check: not ready yet\n\n";
+    if (problems.length) {
+        summary +=
+            "This pull request by @" + author + " changes things the team rules keep for someone else:\n\n" +
+            problems.join("\n") + "\n\n";
+    }
+    if (waitingLines.length) {
+        summary +=
+            "Waiting for approval (approve with **Review changes → Approve**; this check then runs again):\n\n" +
+            waitingLines.join("\n") + "\n\n";
+    }
+    summary += "See `CLAUDE.md` (\"Who can merge what\"). Questions: ask Trae or Wes.\n";
 } else {
     summary = "## Team rules check: passed\n\n" + changed.length + " changed file(s) follow the team rules.\n";
 }
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
-process.exit(problems.length ? 1 : 0);
+process.exit(problems.length || waitingLines.length ? 1 : 0);

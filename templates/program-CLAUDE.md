@@ -13,6 +13,27 @@
 - **Lead instructor(s):** [PLACEHOLDER]
 - **Program length / schedule:** [PLACEHOLDER, e.g. open-entry, 900 hours]
 
+## Program at a glance
+
+A quick checklist Claude uses to fit every page, activity, and test plan to
+this program. Claude checks boxes and fills in lines whenever a designer
+mentions these, in any session. Leave a box empty if nobody knows yet.
+
+- **Where students learn:** [ ] computer lab · [ ] classroom ·
+  [ ] shop, lab, or clinical floor · [ ] online at home · [ ] job site (apprenticeship)
+- **Format:** [ ] on campus · [ ] hybrid · [ ] fully online ·
+  [ ] self-paced / open entry · [ ] cohort on a set schedule
+- **Students:** [ ] mostly high school or younger students ·
+  [ ] mostly older, working adults · [ ] a mix · [ ] many English learners
+- **Devices:** [ ] mostly phones · [ ] mostly computers · [ ] both
+- **Canvas mobile app:** [ ] critical (students use it daily) ·
+  [ ] sometimes · [ ] rarely (students work in a computer lab)
+- **Hands-on:** [ ] very lab or shop heavy · [ ] some labs · [ ] mostly reading and quizzes
+- **Pages need:** [ ] lots of images and diagrams · [ ] video ·
+  [ ] help memorizing (terms, parts, steps, codes) · [ ] step-by-step procedures ·
+  [ ] safety rules · [ ] short pages for small screens
+- **Other notes:** [PLACEHOLDER]
+
 ## How this program uses Canvas
 
 Check the one that fits best, then describe it in your own words below.
@@ -79,9 +100,9 @@ the page wrapper.
 
 ## Program code
 
-None. Program pages are HTML only, built from SALT's approved CSS and
-JavaScript in `DTC-EdEx/DTC-Main-SALT` (see the team `CLAUDE.md`). A change
-SALT would need goes to Trae as a request ("Asking for a SALT change").
+Not turned on yet. Trae or Wes turn it on with
+`node tools/enable-program-code.js <folder>`, which adds `program.css`,
+`program.js`, and the Canvas loader files.
 
 ## Decisions and notes
 

@@ -5,26 +5,28 @@ build Canvas pages for the college's programs. Read this file at the start of
 every session, then read the `CLAUDE.md` inside the program folder you are
 working on before making any change there.
 
-## The most important rule right now: HTML only
+## What each person can change (updated December 8, 2026)
 
-**For about the next 6 months (decided December 2026), designers create HTML
-only.** Every page is built from the approved CSS and JavaScript in
-`DTC-EdEx/DTC-Main-SALT` (SALT): its components, classes, and examples. The
-goal is for the team to get comfortable with Claude Code and GitHub while
-building real pages for their programs.
+The rules changed on December 8, 2026: designers may now write CSS and
+JavaScript for **their own programs' sub-accounts**, and everyone has a
+free-range **Development** folder. Think of SALT as the college's uniform:
+a program can add its own patch, but it's still the same uniform.
 
-- **No CSS or JavaScript anywhere in this repository**, for any program,
-  the Student Lounges, or anything else, and no `<script>`, `<style>`,
-  `<link>`, or `style="..."` in a page. If someone asks for code, explain the
-  rule kindly and help them send Trae a request instead ("Asking for a SALT
-  change" below). Don't create code files even if asked.
-- **No Canvas sub-account loads anything but SALT**: not programs, not the
-  Student Lounges. Only the root account loads SALT.
-- **Only Trae and Wes change SALT's CSS and JavaScript.** Designers ask; they
-  don't open pull requests into `DTC-Main-SALT`.
-- The **Team rules** check blocks pull requests that break this rule.
+| Where | What can go there | Rules |
+| --- | --- | --- |
+| A program's pages (`programs/<program>/...`) | HTML pages, images, notes | Built from SALT components. No `<script>`, `<style>`, `<link>`, or `style="..."` in a page: styles and scripts go in the program's code files. |
+| A program's code (`programs/<program>/program.css` and `program.js`) | CSS and JavaScript that load only in that program's Canvas sub-account | SALT look and feel (`docs/salt-look-and-feel.md`), accessible (WCAG 2.2 AA), works on phones. **Jodie approves every change** (`docs/accessibility-review.md`). |
+| A Development folder (`development/<name>/`) | Anything: any CSS, JavaScript, and look | Free range. Loads only in that person's Development sub-account. Only the owner changes it. |
+| The Student Lounges (`student-lounges/`) | Design, examples, CSS, and JavaScript | **Wes** owns them. They keep the SALT look and feel. |
+| SALT (`DTC-EdEx/DTC-Main-SALT`) | The shared CSS and JavaScript on every Canvas page | **Only Trae and Wes.** Designers send requests in Microsoft Teams, or propose program code that Jodie approved ("Moving program code into SALT" below). |
 
-The team may open this up later. Until then, treat it as firm.
+- **SALT loads once, from the root account.** Never copy `salt.css` or
+  `salt.js` into a program, the Student Lounges, or a Development folder.
+- **Program code adds to SALT; it never replaces it.** It uses SALT's
+  `var(--salt-...)` colors so every program's colors still work, and it never
+  restyles Canvas's own menus, buttons, Gradebook, Quizzes, or Modules.
+- The **Team rules** check enforces this table and waits for the right
+  approvals ("Who can merge what" below).
 
 ## What this repository is
 
@@ -41,18 +43,27 @@ The team may open this up later. Until then, treat it as firm.
   - `banners/` — the program banner (named after the program, for example
     `welding.png`) and any course banners (named after the course, for
     example `tewg-1200.png`), served from GitHub Pages. See `docs/banners.md`.
+  - `program.css` and `program.js` — the program's own CSS and JavaScript,
+    loaded only in its Canvas sub-account, after SALT.
+  - `canvas-upload/` — two small loader files uploaded once to the program's
+    Canvas sub-account theme. Only Trae or Wes change them.
 - `programs/udc-programs/` — the UDC (Utah Department of Corrections)
   sub-account, with its 13 sub-accounts as folders inside it.
-- `student-lounges/` — Keith's Student Lounge design (HTML example pages)
-  and Student Lounge banners.
-- `templates/` — the program `CLAUDE.md` template.
+- `student-lounges/` — Wes's Student Lounge design (HTML example pages),
+  its CSS and JavaScript, and Student Lounge banners.
+- `development/<name>/` — each person's free-range Development folder,
+  loaded only in their Development sub-account in Canvas.
+- `templates/` — the program `CLAUDE.md`, program code, and Development
+  folder templates.
+- `tools/enable-program-code.js` — turns on program code for a new program
+  (Trae or Wes).
 - `docs/` — how-to guides for people (program profiles, banners, Canvas
   setup, Beta, GitHub settings).
 
 The approved **examples** that pages are built from:
 - **Course home page** (Heather's design): `examples/home-page-plumbing.html`
   in `DTC-EdEx/DTC-Main-SALT`.
-- **Student Lounge** (Keith's design): `student-lounges/examples/` in this
+- **Student Lounge** (Wes's design): `student-lounges/examples/` in this
   repository (the lounge home page `student-lounge-electrical.html` plus
   Advising and Support, Peer Mentorship, Faculty Contact Info, and Course
   Completion Instructions).
@@ -63,23 +74,29 @@ The approved **examples** that pages are built from:
 
 GitHub notifies the right people about every change (`.github/CODEOWNERS`).
 The **Team rules** check (`.github/workflows/team-rules.yml`, with
-`.github/guard/people.json` listing who is who) runs on every pull request and
-blocks it from merging if it adds CSS or JavaScript, puts `<script>`,
-`<style>`, `<link>`, or `style="..."` in a page, changes team files, changes
-the Student Lounge design (anyone but Keith), or changes a program's "Colors"
-or "Program code" section. Trae and Wes pass it. If the check fails, explain
-its message to the designer in plain words; never try to get around it.
-Follow these rules when you open or suggest merging a pull request:
+`.github/guard/people.json` listing who is who) runs on every pull request
+and again after every review. It blocks merging until the rules below are
+met. Trae and Wes pass it. If the check fails, explain its message to the
+designer in plain words; never try to get around it.
 
 | Change | Who decides |
 | --- | --- |
-| Pages, banners, and profile notes in the designer's **own** program folders | The designer merges it themselves |
+| Pages, banners, and profile notes in the designer's **own** program | The designer merges it themselves |
+| The designer's **own** program's `program.css` / `program.js` | **Jodie** approves (accessibility), then the designer merges |
+| Anything in **another designer's** program | That program's **designer** approves (plus Jodie for code) |
 | Any program's `home-page/` or `banners/` | **Heather** may merge it (she may add or change any program's banner); the program's designer is notified |
-| Any program's `student-lounge/` | **Keith** may merge it; the program's designer is notified |
-| `student-lounges/` (Keith's design examples and lounge banners) | **Keith** merges it himself |
-| Anything else in **another designer's** program | Wait for that program's designer to approve |
-| Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`) | Trae or Wes |
+| Any program's `student-lounge/` pages | **Keith** may merge them (built from Wes's design); the program's designer is notified |
+| `student-lounges/` (design, examples, code, lounge banners) | **Wes** (or Trae) |
+| `development/<name>/` | Only its **owner** (or Trae or Wes) |
+| Loader files (`canvas-upload/`), a program's "Colors" and "Program code" sections, adding a program | Trae or Wes |
+| Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`, `tools/`) | Trae or Wes |
 | Anything in `DTC-Main-SALT` (CSS, JavaScript, examples, colors) | Trae or Wes; designers send requests |
+
+A program's designer (and backup designer) comes from the "Designer" lines in
+its `CLAUDE.md`. Approvals need the person's GitHub username in
+`.github/guard/people.json`. **Until someone has a GitHub username there,
+they can't approve in GitHub:** they check the change and tell Trae or Wes in
+Microsoft Teams, and Trae or Wes merge it.
 
 If a pull request would touch more than one program, say so plainly in it
 and list each program's designer.
@@ -90,24 +107,28 @@ The designer names the program and describes the page: the topic, what
 students need to know or do, and their ideas for which SALT components to use.
 
 1. Read the program's `CLAUDE.md` for its `salt-program-` class and notes,
-   and follow its "Students and how the program works" and "Page
-   preferences" (for example, no drop-downs, or short sections for phones).
+   and follow its "Program at a glance", "Students and how the program
+   works", and "Page preferences" (for example, no drop-downs, or short sections for phones).
    If the profile is still mostly `[PLACEHOLDER]`, suggest a program profile
    session (below) after this page.
 2. Read the current `DTC-Main-SALT` component showcase
    (`examples/salt-component-showcase.html`) and README. Use **only**
    components shown there, with their markup copied exactly.
 3. If the designer's idea needs something SALT doesn't have, say so plainly
-   and offer the closest existing component. If they still want it, help them
-   send Trae a request ("Asking for a SALT change"). Never invent new class
-   names, scripts, `<style>`, or `style="..."`.
+   and offer the closest existing component. If they still want it, offer two
+   ways: build it as **program code** for their own program ("Writing program
+   code" below), or send Trae a request for SALT ("Asking for a SALT
+   change"). Never put `<script>`, `<style>`, or `style="..."` in a page.
 4. Wrap the page in `<div class="salt-page salt-program-<key>">`.
 5. For pictures, follow "Images in pages" (below).
 6. Save it as `programs/<program>/pages/<topic>.html` and list anything still
    `[PLACEHOLDER]`.
-7. Remind the designer: they are responsible for checking the page on a
-   phone, in the Canvas app, and with the accessibility checker and UDOIT
-   before students see it.
+7. Remind the designer: they are responsible for checking the page with the
+   accessibility checker and UDOIT, and on a phone, before students see it.
+   How much Canvas app testing it needs depends on the program's "Canvas
+   mobile app" line in "Program at a glance": **critical** means test every
+   page in the app; **rarely** (for example, a computer-lab program) means a
+   quick phone check is enough.
 
 
 ## Images in pages (every designer)
@@ -152,6 +173,56 @@ and caption) when a picture is replaced in the editor, but it keeps the frame.
    remember the URL pattern.
 
 
+## Writing program code (the program's designer)
+
+Each program's Canvas sub-account loads its own `program.css` and
+`program.js` from its folder, after SALT. The program's designer owns them.
+
+1. Read the program's `CLAUDE.md` ("Program at a glance" and "Program code")
+   and `docs/salt-look-and-feel.md`. Follow both.
+2. **Try it first in the designer's Development folder** (below), so it can be
+   tested in Canvas before it reaches students. Their Development sub-account
+   is the test kitchen; the program is the restaurant.
+3. Build it to the program rules:
+   - SALT look and feel: colors and corners only from `var(--salt-...)`, so it
+     works in every program's colors.
+   - Every new class, `data-` attribute, and saved browser data starts with
+     `salt-pilot-`, and code acts only on pages that use its class.
+   - Accessible: keyboard only (Tab, Enter, Space, Esc), visible focus,
+     screen-reader labels, never color alone, reduced motion respected.
+   - Works on a phone; checked in the Canvas app as the program's "Canvas
+     mobile app" line says.
+   - Canvas removes `<button>`, `<input>`, and `<script>` from pages, so
+     author with `<div>`/`<span>` and let `program.js` make real controls,
+     like SALT does.
+   - Loads once, never copies SALT, never restyles Canvas or SALT's own
+     components.
+   - Run `node --check` on any JavaScript.
+4. Open a pull request that changes `program.css` / `program.js` (and any
+   pages that use it). Fill in its template, including **the Canvas link
+   where Jodie can test it**. Add the activity under "Program code →
+   Activities" in the program's `CLAUDE.md`.
+5. **Jodie reviews it** (`docs/accessibility-review.md`). The check waits for
+   her approval. Then the designer merges, and it's live in that program's
+   sub-account in about 10 minutes.
+
+
+## Development folders (everyone)
+
+`development/<name>/` is each person's free-range space: any CSS, any
+JavaScript, any look and feel, loaded only in their own **Development**
+sub-account in Canvas. Folders: `heather`, `ixchel`, `jodie`, `keith`,
+`stacie`, `trae`, `wes`. See `docs/development.md`.
+
+- The designer says "This is a Development session for <name>." Change only
+  that folder.
+- SALT's look isn't required, and pages there may use `<style>` and
+  `style="..."`. Still: public repository (no student information), and never
+  copy `salt.css` or `salt.js`.
+- Nothing moves from a Development folder into a program or SALT as-is: it's
+  rebuilt to the program rules and reviewed by Jodie first.
+
+
 ## Program profile session (any designer)
 
 Each program gets a session just for getting to know it, so Claude can fit
@@ -163,7 +234,8 @@ it in faster. Follow `docs/program-profiles.md`:
 1. Read the program's `CLAUDE.md`.
 2. Ask the guide's questions a few at a time, in plain language. Don't
    guess: anything the designer doesn't know stays `[PLACEHOLDER]`.
-3. Fill in "Students and how the program works" and "Page preferences," and
+3. Fill in "Program at a glance," "Students and how the program works," and
+   "Page preferences," and
    add a dated line under "Decisions and notes." Describe students in
    general only, never a student's name or record.
 4. Read the notes back for the designer to correct, then open a pull request
@@ -182,6 +254,10 @@ program (building a page, a home page, a lounge, or just talking), watch for
 lasting information about the program and save it in that program's
 `CLAUDE.md` yourself, in the section where it fits:
 
+- The quick checklist → "Program at a glance": computer lab, classroom, or
+  shop; hybrid or online; younger or older working students; mostly phones
+  or computers; how much the Canvas app matters; very lab heavy; needs lots
+  of images; needs help memorizing; and so on. Check the boxes that fit.
 - How and where students learn, devices, pace, comfort with computers, what
   helps or trips them up → "Students and how the program works"
 - What instructors or students like or don't want on pages → "Page
@@ -247,32 +323,36 @@ page HTML (and maybe a screenshot) so the real links and text carry over.
 
 ## Re-creating a Student Lounge (usually Keith)
 
+Wes owns the Student Lounge design and code (`student-lounges/`). Keith (or
+a program's designer) builds each program's lounge pages from it.
+
 UDC programs have no Student Lounges. Keith or a designer names the program
 and pastes the program's current Student Lounge pages (HTML, information, links, and maybe screenshots).
 
 1. Read `student-lounges/CLAUDE.md` and the program's `CLAUDE.md` for its
    `salt-program-` class.
-2. Start from Keith's current design in `student-lounges/examples/`: the
+2. Start from Wes's current design in `student-lounges/examples/`: the
    lounge home page and each supporting page.
 3. Carry over the program's own content, links, contacts, and tabs from the
    old pages. Keep the design's structure and components. Never invent
    contacts, hours, or policies; use `[PLACEHOLDER]`.
 4. Banner: `data-salt-banner="<program folder>/student-lounge"`. SALT shows
-   `student-lounges/banners/<program name>.png` if Keith saved one, otherwise
+   `student-lounges/banners/<program name>.png` if one was saved, otherwise
    the program banner. Put the program banner's address in the `<img src>`.
 5. Save each page in `programs/<program>/student-lounge/` using the example's
    file names (`student-lounge.html`, `advising-and-support.html`, ...).
 
 
-## Updating a design everywhere (Heather or Keith)
+## Updating a design everywhere (Heather or Wes)
 
 - **Home pages (Heather):** Heather's design is
   `examples/home-page-plumbing.html` in `DTC-Main-SALT`, styled by SALT. A
   change to its look or behavior is a SALT change: Heather sends Trae a
   request ("Asking for a SALT change"), and Trae or Wes make it.
-- **Student Lounges (Keith):** Keith's design is the HTML in
-  `student-lounges/examples/`, built from SALT components. Keith changes it
-  and merges it himself. Anything it needs beyond SALT is a request to Trae.
+- **Student Lounges (Wes):** Wes's design is the HTML in
+  `student-lounges/examples/` plus the Student Lounge CSS and JavaScript,
+  which load only in the Student Lounges sub-account. Wes changes it and
+  merges it himself, keeping the SALT look and feel.
 
 After a design change merges, update the saved pages in every program's
 `home-page/` or `student-lounge/` folder to match, keeping each page's own
@@ -304,6 +384,15 @@ Draft the message for the designer to copy, and remind them to attach the
 screenshot. Saving the request in the program's "Decisions and notes" (with
 the date) is fine; it isn't done until Trae says so.
 
+## Moving program code into SALT
+
+When program code works well and other programs could use it, the designer
+can propose it for SALT: check **"Propose for SALT"** in the pull request
+(after Jodie approves), or send Trae the pull request link in Teams. Trae or
+Wes decide. If they adopt it, they copy it into `DTC-Main-SALT` (`salt-pilot-`
+becomes `salt-`), add it to the showcase, and open a SALT pull request. Until
+then, it stays in the designer's program only.
+
 ## Changes to core SALT (Trae or Wes)
 
 - **Default: production.** Open a pull request into `DTC-Main-SALT`.
@@ -319,8 +408,10 @@ the date) is fine; it isn't done until Trae says so.
    their markup exactly; the class names are what make them work. Follow the
    "Authoring rules" in that repository's README (for example, Canvas removes
    `<button>` and `<input>`, so components use `<div>` and `<span>`).
-2. **No `<script>`, `<style>`, `<link>`, or `style="..."`.** Pages use SALT's
-   classes only. (The Team rules check blocks these.)
+2. **No `<script>`, `<style>`, `<link>`, or `style="..."` in a program
+   page.** Pages use SALT's classes and the program's own `salt-pilot-`
+   classes; styles and scripts go in `program.css` / `program.js`. (The Team
+   rules check blocks these. Development pages are the exception.)
 3. **Headings start at `<h2>`.** Canvas uses `<h1>` for the page title. Never
    skip a level (h2 → h4).
 4. **Every image needs meaningful `alt` text**, or `alt=""` if it is purely
@@ -333,7 +424,9 @@ the date) is fine; it isn't done until Trae says so.
 7. **Plain language.** Many students read on a phone in a shop, lab, or
    clinical setting. Short sentences, common words, and the most important
    thing first.
-8. **Pages must work in the Canvas mobile app**, not just a computer browser.
+8. **Pages must work on phones.** How much Canvas app testing a page needs
+   depends on the program's "Canvas mobile app" line; the designer is
+   responsible for it.
 9. **Never put student information in this repository**: no names, grades,
    ID numbers, or anything from a student record. The repository is public.
 10. Leave `[PLACEHOLDER]` text in brackets when you don't know something,
@@ -361,16 +454,16 @@ the date) is fine; it isn't done until Trae says so.
 
 ## How to work
 
-1. Ask which program (or whether it's the Student Lounge design), if the
-   designer hasn't said.
+1. Ask which program (or whether it's the Student Lounge design or a
+   Development folder), if the designer hasn't said.
 2. Read `programs/<program>/CLAUDE.md`, including its student profile and
    page preferences. For a UDC program, also read
    `programs/udc-programs/CLAUDE.md`. Look at the current `DTC-Main-SALT`
    README and showcase too: SALT changes often.
 3. Build home pages from Heather's SALT example, Student Lounges from
-   Keith's `student-lounges/examples/`, and other
+   Wes's `student-lounges/examples/`, and other
    pages from the SALT showcase components (see above), with the program's
-   `salt-program-` class on the page wrapper. HTML only, always. Fit pages to how the
+   `salt-program-` class on the page wrapper. Fit pages to how the
    program actually uses Canvas. A program that only uses Canvas for quizzes
    needs very different pages than a fully online one.
 4. **Keep the program profile up to date on your own.** See "Saving what
@@ -378,6 +471,7 @@ the date) is fine; it isn't done until Trae says so.
 5. Work on a branch and open a pull request. Fill in the pull request
    checklist honestly. The designer previews the page in a Canvas practice
    course and runs the Canvas accessibility checker and UDOIT before merging.
+   Program code also goes to Jodie for review.
    Follow "Who can merge what" above.
 
 
@@ -385,12 +479,12 @@ the date) is fine; it isn't done until Trae says so.
 
 | Person | Focus |
 | --- | --- |
-| Wes | Team lead |
+| Wes | Team lead; Student Lounge design and code; core SALT code |
 | Trae Durtschi | LMS administrator, Inclusive Access; core SALT code |
 | Heather Andicochea | UX research and design; home page design for all programs |
 | Ixchel Padilla | Canvas support |
-| Jodie Ward | UDL and accessibility; the team's go-to for accessibility questions |
-| Keith Collinwood | Hybrid, Canvas support, Inclusive Access; Student Lounges for all programs |
+| Jodie Ward | UDL and accessibility; reviews and approves all program code |
+| Keith Collinwood | Hybrid, Canvas support, Inclusive Access; builds each program's Student Lounge pages |
 | Stacie Gallagher | Faculty development |
 
 Anyone on the team may help with any program. The program's designer is

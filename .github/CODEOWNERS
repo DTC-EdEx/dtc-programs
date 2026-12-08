@@ -1,11 +1,13 @@
 # CODEOWNERS: who is NOTIFIED about changes to each folder.
-# Nothing here blocks a merge ("Require review from Code Owners" stays OFF).
-# Team rule (also in CLAUDE.md): designers merge changes to their own programs
-# themselves. A change that touches someone else's program waits for that
-# designer's approval, except Heather's home page work and Keith's Student
-# Lounge work, which they may merge in any program.
-# GitHub uses the LAST line that matches a file, so the home-page,
-# student-lounge and banners/ lines list the program's designer again.
+# "Require review from Code Owners" stays OFF. The Team rules check
+# (.github/guard/check.js) decides who must approve:
+#   - a change to a program by anyone but its designer waits for the
+#     designer's approval (except Heather's home page and banner work, and
+#     Keith's Student Lounge pages, which they may merge in any program);
+#   - any program CSS or JavaScript (program.css / program.js) also waits for
+#     Jodie's accessibility approval.
+# GitHub uses the LAST line that matches a file, so the more specific lines
+# list the program's designer again.
 #
 # TODO: replace each @NAME-GITHUB-USERNAME with the person's real username.
 
@@ -200,5 +202,191 @@
 /programs/hvacr-technician/banners/                           @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
 /programs/hvacr-technician/student-lounge/                    @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
 
-# Student Lounge design (HTML examples and banners): Keith merges his own changes.
-/student-lounges/                                             @KEITH-GITHUB-USERNAME
+# Student Lounge design and code (Wes).
+/student-lounges/                                             @WES-GITHUB-USERNAME
+
+# Development folders: free range, loaded only in each person's Development
+# sub-account. Only the owner (or Trae or Wes) changes their own.
+/development/heather/                                         @HEATHER-GITHUB-USERNAME
+/development/ixchel/                                          @IXCHEL-GITHUB-USERNAME
+/development/jodie/                                           @JODIE-GITHUB-USERNAME
+/development/keith/                                           @KEITH-GITHUB-USERNAME
+/development/stacie/                                          @STACIE-GITHUB-USERNAME
+/development/trae/                                            @DurtschiDTCLSA
+/development/wes/                                             @WES-GITHUB-USERNAME
+
+# Automation Technology / Control Systems and Robotics: program code (turned on 2026-12-08)
+/programs/automation-control-systems-robotics/program.*       @KEITH-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/automation-control-systems-robotics/canvas-upload/  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Automotive / Advanced Automotive: program code (turned on 2026-12-08)
+/programs/automotive-advanced-automotive/program.*            @KEITH-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/automotive-advanced-automotive/canvas-upload/       @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Business: program code (turned on 2026-12-08)
+/programs/business/program.*                                  @HEATHER-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/business/canvas-upload/                             @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Commercial Driver's License Class A: program code (turned on 2026-12-08)
+/programs/cdl-class-a/program.*                               @STACIE-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/cdl-class-a/canvas-upload/                          @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Composite Technology: program code (turned on 2026-12-08)
+/programs/composite-technology/program.*                      @STACIE-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/composite-technology/canvas-upload/                 @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Cosmetology: program code (turned on 2026-12-08)
+/programs/cosmetology/program.*                               @JODIE-GITHUB-USERNAME
+/programs/cosmetology/canvas-upload/                          @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Culinary Arts: program code (turned on 2026-12-08)
+/programs/culinary-arts/program.*                             @JODIE-GITHUB-USERNAME
+/programs/culinary-arts/canvas-upload/                        @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Data Technician / Software Development: program code (turned on 2026-12-08)
+/programs/data-technician-software-development/program.*      @STACIE-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/data-technician-software-development/canvas-upload/ @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Dental Assisting: program code (turned on 2026-12-08)
+/programs/dental-assisting/program.*                          @HEATHER-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/dental-assisting/canvas-upload/                     @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Diesel Technology: program code (turned on 2026-12-08)
+/programs/diesel-technology/program.*                         @KEITH-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/diesel-technology/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Drafting and Design: program code (turned on 2026-12-08)
+/programs/drafting-and-design/program.*                       @HEATHER-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/drafting-and-design/canvas-upload/                  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Electrical Apprenticeship: program code (turned on 2026-12-08)
+/programs/electrical-apprenticeship/program.*                 @DurtschiDTCLSA @JODIE-GITHUB-USERNAME
+/programs/electrical-apprenticeship/canvas-upload/            @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Esthetician / Brow and Lash: program code (turned on 2026-12-08)
+/programs/esthetician-brow-and-lash/program.*                 @JODIE-GITHUB-USERNAME
+/programs/esthetician-brow-and-lash/canvas-upload/            @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Firefighter / EMT / Advanced EMT: program code (turned on 2026-12-08)
+/programs/firefighter-emt-advanced-emt/program.*              @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/canvas-upload/         @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# HVACR Technician: program code (turned on 2026-12-08)
+/programs/hvacr-technician/program.*                          @DurtschiDTCLSA @JODIE-GITHUB-USERNAME
+/programs/hvacr-technician/canvas-upload/                     @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Information Technology / Networking and Cybersecurity: program code (turned on 2026-12-08)
+/programs/it-networking-and-cybersecurity/program.*           @KEITH-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/it-networking-and-cybersecurity/canvas-upload/      @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Machining Technology: program code (turned on 2026-12-08)
+/programs/machining-technology/program.*                      @JODIE-GITHUB-USERNAME
+/programs/machining-technology/canvas-upload/                 @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Manufacturing Technology: program code (turned on 2026-12-08)
+/programs/manufacturing-technology/program.*                  @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/manufacturing-technology/canvas-upload/             @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Medical Assistant: program code (turned on 2026-12-08)
+/programs/medical-assistant/program.*                         @KEITH-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/medical-assistant/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Medical Coding and Billing: program code (turned on 2026-12-08)
+/programs/medical-coding-and-billing/program.*                @KEITH-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/medical-coding-and-billing/canvas-upload/           @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Nail Technician: program code (turned on 2026-12-08)
+/programs/nail-technician/program.*                           @JODIE-GITHUB-USERNAME
+/programs/nail-technician/canvas-upload/                      @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Nurse Assistant / Home Health Aide: program code (turned on 2026-12-08)
+/programs/nurse-assistant-home-health-aide/program.*          @HEATHER-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/nurse-assistant-home-health-aide/canvas-upload/     @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Pharmacy Technician: program code (turned on 2026-12-08)
+/programs/pharmacy-technician/program.*                       @JODIE-GITHUB-USERNAME
+/programs/pharmacy-technician/canvas-upload/                  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Phlebotomy: program code (turned on 2026-12-08)
+/programs/phlebotomy/program.*                                @HEATHER-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/phlebotomy/canvas-upload/                           @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Plumbing Apprenticeship: program code (turned on 2026-12-08)
+/programs/plumbing-apprenticeship/program.*                   @DurtschiDTCLSA @JODIE-GITHUB-USERNAME
+/programs/plumbing-apprenticeship/canvas-upload/              @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Practical Nursing: program code (turned on 2026-12-08)
+/programs/practical-nursing/program.*                         @STACIE-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/practical-nursing/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Surgical Technology: program code (turned on 2026-12-08)
+/programs/surgical-technology/program.*                       @HEATHER-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/surgical-technology/canvas-upload/                  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC (parent sub-account): program code (turned on 2026-12-08)
+/programs/udc-programs/program.*                              @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/canvas-upload/                         @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - Academic Development: program code (turned on 2026-12-08)
+/programs/udc-programs/academic-development/program.*         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/academic-development/canvas-upload/    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - AUTO: program code (turned on 2026-12-08)
+/programs/udc-programs/auto/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/auto/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - CULA: program code (turned on 2026-12-08)
+/programs/udc-programs/cula/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/cula/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - DMDC: program code (turned on 2026-12-08)
+/programs/udc-programs/dmdc/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/dmdc/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - IAMT: program code (turned on 2026-12-08)
+/programs/udc-programs/iamt/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/iamt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - ITEC: program code (turned on 2026-12-08)
+/programs/udc-programs/itec/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/itec/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - TEAM: program code (turned on 2026-12-08)
+/programs/udc-programs/team/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/team/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - TEBP: program code (turned on 2026-12-08)
+/programs/udc-programs/tebp/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/tebp/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - TECA: program code (turned on 2026-12-08)
+/programs/udc-programs/teca/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/teca/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - TEIT: program code (turned on 2026-12-08)
+/programs/udc-programs/teit/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/teit/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - TEMT: program code (turned on 2026-12-08)
+/programs/udc-programs/temt/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/temt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - TEWG: program code (turned on 2026-12-08)
+/programs/udc-programs/tewg/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/tewg/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# UDC - WELD: program code (turned on 2026-12-08)
+/programs/udc-programs/weld/program.*                         @IXCHEL-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/udc-programs/weld/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Web and Graphic Design: program code (turned on 2026-12-08)
+/programs/web-and-graphic-design/program.*                    @KEITH-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/web-and-graphic-design/canvas-upload/               @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Welding Technology: program code (turned on 2026-12-08)
+/programs/welding-technology/program.*                        @STACIE-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/welding-technology/canvas-upload/                   @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# Workplace Success and Academic Development: program code (turned on 2026-12-08)
+/programs/workplace-success-academic-development/program.*    @STACIE-GITHUB-USERNAME @JODIE-GITHUB-USERNAME
+/programs/workplace-success-academic-development/canvas-upload/ @DurtschiDTCLSA @WES-GITHUB-USERNAME

@@ -1,34 +1,64 @@
 # Canvas sub-account setup
 
-## Every sub-account: nothing to upload
+The **root account** theme loads SALT on every Canvas page. Program, Student
+Lounges, and Development sub-accounts each add **two small loader files** on
+top of it, uploaded **once**. A loader points Canvas at that sub-account's
+CSS or JavaScript file on GitHub, so after that, changes happen in GitHub and
+Canvas picks them up about 10 minutes after a merge.
 
-For about the next 6 months, pages are HTML only. They use SALT, which the
-**root account** theme already loads in every sub-account. So **no
-sub-account uploads any CSS or JavaScript**: not program sub-accounts, not
-the Student Lounges sub-account, and not designers' practice (sandbox)
-sub-accounts. Program colors come from each page's `salt-program-` class, not
-from Canvas.
+Canvas loads every account's files from the top down: root (SALT) first, then
+the sub-account's own. A UDC sub-account (for example UDC - WELD) loads SALT,
+then `udc-programs/program.*`, then its own `udc-programs/weld/program.*`.
 
 > ⚠️ **Never upload the SALT files themselves in a sub-account.** SALT would
 > load twice. `salt.js` resets itself when it starts, so a second copy attaches
 > every button twice, and reveals and flip cards open and instantly close.
 
-## If loader files were already uploaded somewhere
+## Which files go where
 
-Earlier plans had small "loader" files for designer sandbox sub-accounts and
-the Student Lounges sub-account. Those files have been removed from GitHub. If
-any were uploaded in Canvas, take them out:
+| Sub-account | Theme Editor → Upload: **CSS file** and **Mobile app CSS file** | **JavaScript file** and **Mobile app JavaScript file** |
+| --- | --- | --- |
+| Root account (done) | SALT browser / mobile styles | SALT browser / mobile code |
+| Each program (and each UDC sub-account) | `programs/<program>/canvas-upload/program-theme.css` | `programs/<program>/canvas-upload/program-theme.js` |
+| Student Lounges | `student-lounges/canvas-upload/student-lounges-theme.css` | `student-lounges/canvas-upload/student-lounges-theme.js` |
+| Each person's Development sub-account | `development/<name>/canvas-upload/development-theme.css` | `development/<name>/canvas-upload/development-theme.js` |
 
-1. Open the sub-account → **Themes** → open its theme in the **Theme Editor**.
-2. On the **Upload** tab, remove the CSS file, JavaScript file, Mobile app CSS
-   file, and Mobile app JavaScript file.
+Use the **same file** for the browser slot and the Mobile app slot.
+
+## One-time setup (root account admin)
+
+1. GitHub Pages is on for `DTC-EdEx/dtc-programs` (Settings → Pages → Deploy
+   from branch → `main` → `/ (root)`). Check that
+   `https://dtc-edex.github.io/dtc-programs/programs/business/program.js`
+   shows code.
+2. In Canvas, root account → **Settings** → check **"Let sub-accounts use the
+   Theme Editor to customize their own branding."** Save. If a sub-account's
+   Theme Editor has no **Upload** tab afterward, custom JavaScript/CSS for
+   sub-accounts also has to be allowed for your Canvas instance. Check the
+   root account settings, or ask your Instructure contact.
+3. Create a **Development** sub-account for each person (Heather, Ixchel,
+   Jodie, Keith, Stacie, Trae, Wes), with practice courses inside it. Record
+   its exact name in `development/<name>/CLAUDE.md`.
+
+## For each sub-account
+
+1. Download the two loader files from GitHub: open the file (table above) →
+   **Download raw file** (the down-arrow button).
+2. In Canvas, open the sub-account → **Themes** → open its theme in the
+   **Theme Editor** → **Upload** tab, and upload the files as in the table.
 3. **Preview Your Changes** → **Save theme** → **Apply theme**.
+4. Check a SALT page in a course in that sub-account:
+   - Interactive pieces (reveals, flip cards, tabs) open and close normally.
+   - Each file loaded once. Open the browser console (F12) and run
+     `[...document.scripts].map(s => s.src).filter(s => s.includes("github.io"))`.
+     You should see SALT and the sub-account's file, each one time.
 
-Designers can keep their practice sub-accounts and courses for previewing
-pages. They just load SALT, like every other course.
+A program whose `program.css` and `program.js` are still empty loads two
+empty files: nothing changes for students until its designer adds code.
 
-## GitHub Pages (banners)
+## Removing code from a sub-account
 
-Banner images are served from this repository through GitHub Pages
-(`https://dtc-edex.github.io/dtc-programs/`). It's turned on under Settings →
-Pages → Deploy from branch → `main` → `/ (root)`. See [banners.md](banners.md).
+Open the sub-account → **Themes** → **Theme Editor** → **Upload**, remove the
+four files, then **Preview Your Changes** → **Save theme** → **Apply theme**.
+Or, to stop a program's code without Canvas, empty its `program.css` /
+`program.js` in GitHub.
