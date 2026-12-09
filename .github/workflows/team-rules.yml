@@ -1,6 +1,6 @@
 # Team rules check: fails a pull request that changes something the team
-# rules keep for someone else, or that still needs a designer's or Jodie's
-# approval (see .github/guard/check.js and CLAUDE.md).
+# rules keep for someone else, or that still needs a designer's approval
+# (see .github/guard/check.js and CLAUDE.md).
 #
 # pull_request_target runs this file and check.js from main, never from the
 # pull request, so a pull request can't change the check that judges it. A

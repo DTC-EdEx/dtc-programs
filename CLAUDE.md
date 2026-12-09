@@ -5,20 +5,24 @@ build Canvas pages for the college's programs. Read this file at the start of
 every session, then read the `CLAUDE.md` inside the program folder you are
 working on before making any change there.
 
-## What each person can change (updated December 8, 2026)
+## What each person can change (updated December 9, 2026)
 
 The rules changed on December 8, 2026: designers may now write CSS and
 JavaScript for **their own programs' sub-accounts**, and everyone has a
-free-range **Development** folder. Think of SALT as the college's uniform:
+free-range **Development** folder. On December 9, 2026, review changed:
+**designers check their own pages and code** for accessibility and phones,
+**another designer approves** every program CSS or JavaScript change, and
+**Jodie** is the accessibility expert designers ask (she also reviews code
+proposed for SALT). Think of SALT as the college's uniform:
 a program can add its own patch, but it's still the same uniform.
 
 | Where | What can go there | Rules |
 | --- | --- | --- |
 | A program's pages (`programs/<program>/...`) | HTML pages, images, notes | Built from SALT components. No `<script>`, `<style>`, `<link>`, or `style="..."` in a page: styles and scripts go in the program's code files. |
-| A program's code (`programs/<program>/program.css` and `program.js`) | CSS and JavaScript that load only in that program's Canvas sub-account | SALT look and feel (`docs/salt-look-and-feel.md`), accessible (WCAG 2.2 AA), works on phones. **Jodie approves every change** (`docs/accessibility-review.md`). |
+| A program's code (`programs/<program>/program.css` and `program.js`) | CSS and JavaScript that load only in that program's Canvas sub-account | **Only the program's designer** (or backup designer) changes them. SALT look and feel (`docs/salt-look-and-feel.md`): SALT's buttons, hover and focus states, intuitive to use; accessible (WCAG 2.2 AA); works on phones. The designer checks it, then **another designer approves every change** (`docs/accessibility-review.md`). |
 | A Development folder (`development/<name>/`) | Anything: any CSS, JavaScript, and look | Free range. Loads only in that person's Development sub-account. Only the owner changes it. |
 | The Student Lounges (`student-lounges/`) | Design, examples, CSS, and JavaScript | **Wes** owns them. They keep the SALT look and feel. |
-| SALT (`DTC-EdEx/DTC-Main-SALT`) | The shared CSS and JavaScript on every Canvas page | **Only Trae and Wes.** Designers send requests in Microsoft Teams, or propose program code that Jodie approved ("Moving program code into SALT" below). |
+| SALT (`DTC-EdEx/DTC-Main-SALT`) | The shared CSS and JavaScript on every Canvas page | **Only Trae and Wes.** Designers send requests in Microsoft Teams, or propose program code, which Jodie reviews ("Moving program code into SALT" below). |
 
 - **SALT loads once, from the root account.** Never copy `salt.css` or
   `salt.js` into a program, the Student Lounges, or a Development folder.
@@ -82,8 +86,9 @@ designer in plain words; never try to get around it.
 | Change | Who decides |
 | --- | --- |
 | Pages, banners, and profile notes in the designer's **own** program | The designer merges it themselves |
-| The designer's **own** program's `program.css` / `program.js` | **Jodie** approves (accessibility), then the designer merges |
-| Anything in **another designer's** program | That program's **designer** approves (plus Jodie for code) |
+| The designer's **own** program's `program.css` / `program.js` | **Another designer** approves (any team member but the author), then the designer merges |
+| Pages in **another designer's** program | That program's **designer** approves |
+| `program.css` / `program.js` in **another designer's** program | Not allowed: only that program's designer changes it. Build it in your Development folder and share it with them. |
 | Any program's `home-page/` or `banners/` | **Heather** may merge it (she may add or change any program's banner); the program's designer is notified |
 | Any program's `student-lounge/` pages | **Keith** may merge them (built from Wes's design); the program's designer is notified |
 | `student-lounges/` (design, examples, code, lounge banners) | **Wes** (or Trae) |
@@ -198,13 +203,24 @@ Each program's Canvas sub-account loads its own `program.css` and
    - Loads once, never copies SALT, never restyles Canvas or SALT's own
      components.
    - Run `node --check` on any JavaScript.
-4. Open a pull request that changes `program.css` / `program.js` (and any
+4. **The designer checks it themselves** with `docs/accessibility-review.md`
+   (Canvas checker, UDOIT, a browser extension such as WAVE, axe DevTools,
+   or Accessibility Insights, keyboard, screen reader, zoom, phone, and the
+   Canvas app as the program needs). If they're unsure about anything, or
+   it's interactive in a way SALT isn't yet, suggest asking Jodie first.
+5. Open a pull request that changes `program.css` / `program.js` (and any
    pages that use it). Fill in its template, including **the Canvas link
-   where Jodie can test it**. Add the activity under "Program code →
+   where the reviewer can test it**. Add the activity under "Program code →
    Activities" in the program's `CLAUDE.md`.
-5. **Jodie reviews it** (`docs/accessibility-review.md`). The check waits for
-   her approval. Then the designer merges, and it's live in that program's
+6. **Another designer reviews it** (any team member but the author): they
+   try it by keyboard and on a phone, then approve. The check waits for that
+   approval. Then the designer merges, and it's live in that program's
    sub-account in about 10 minutes.
+
+Only a program's designer (or backup designer) changes its `program.css` /
+`program.js`. If someone else wants code in a program that isn't theirs,
+they build it in their Development folder and share it with that program's
+designer.
 
 
 ## Development folders (everyone)
@@ -220,7 +236,8 @@ sub-account in Canvas. Folders: `heather`, `ixchel`, `jodie`, `keith`,
   `style="..."`. Still: public repository (no student information), and never
   copy `salt.css` or `salt.js`.
 - Nothing moves from a Development folder into a program or SALT as-is: it's
-  rebuilt to the program rules and reviewed by Jodie first.
+  rebuilt to the program rules, checked by the designer, and approved by
+  another designer first.
 
 
 ## Program profile session (any designer)
@@ -387,9 +404,10 @@ the date) is fine; it isn't done until Trae says so.
 ## Moving program code into SALT
 
 When program code works well and other programs could use it, the designer
-can propose it for SALT: check **"Propose for SALT"** in the pull request
-(after Jodie approves), or send Trae the pull request link in Teams. Trae or
-Wes decide. If they adopt it, they copy it into `DTC-Main-SALT` (`salt-pilot-`
+can propose it for SALT: check **"Propose for SALT"** in the pull request,
+or send Trae the pull request link in Teams. **Jodie reviews every SALT
+proposal for accessibility** (SALT runs on every page at the college), then
+Trae or Wes decide. If they adopt it, they copy it into `DTC-Main-SALT` (`salt-pilot-`
 becomes `salt-`), add it to the showcase, and open a SALT pull request. Until
 then, it stays in the designer's program only.
 
@@ -471,7 +489,7 @@ then, it stays in the designer's program only.
 5. Work on a branch and open a pull request. Fill in the pull request
    checklist honestly. The designer previews the page in a Canvas practice
    course and runs the Canvas accessibility checker and UDOIT before merging.
-   Program code also goes to Jodie for review.
+   Program code also needs another designer's approval.
    Follow "Who can merge what" above.
 
 
@@ -483,7 +501,7 @@ then, it stays in the designer's program only.
 | Trae Durtschi | LMS administrator, Inclusive Access; core SALT code |
 | Heather Andicochea | UX research and design; home page design for all programs |
 | Ixchel Padilla | Canvas support |
-| Jodie Ward | UDL and accessibility; reviews and approves all program code |
+| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions and reviews code proposed for SALT |
 | Keith Collinwood | Hybrid, Canvas support, Inclusive Access; builds each program's Student Lounge pages |
 | Stacie Gallagher | Faculty development |
 

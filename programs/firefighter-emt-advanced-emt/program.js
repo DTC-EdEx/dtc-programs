@@ -3,8 +3,9 @@
    Owner: the program's designer. Loads on EVERY Canvas page in this sub-account, in
    browsers and the Canvas app, after the main SALT theme.
    Applies to: its own .salt-pilot- activities.
-   Follow docs/salt-look-and-feel.md. Every change needs Jodie's
-   accessibility approval before it merges (docs/accessibility-review.md).
+   Follow docs/salt-look-and-feel.md. Only the program's designer changes
+   this file. They check accessibility and phones first, and another
+   designer approves every change (docs/accessibility-review.md).
    Never copy salt.js into this file, and never change Canvas's own menus,
    buttons, Gradebook, or Quizzes.
    ========================================================= */

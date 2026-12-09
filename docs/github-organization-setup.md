@@ -53,8 +53,9 @@ ruleset per repository, targeting the default branch (`main`).
   notifications. Designers merge their own work once the **Team rules** check
   (`.github/workflows/team-rules.yml`) passes. It runs on every pull request
   and after every review, and it waits for the right approvals: the
-  program's designer for a change by someone else, and Jodie for any
-  `program.css` / `program.js` change. It also blocks `<script>`, `<style>`,
+  program's designer for a page change by someone else, and another
+  designer for any `program.css` / `program.js` change (which only the
+  program's designer may make). It also blocks `<script>`, `<style>`,
   `<link>`, or `style="..."` in a program page, other people's Development
   folders, the Student Lounge design (Wes), loader files, team files, and a
   program's "Colors" and "Program code" sections. `.github/guard/people.json`

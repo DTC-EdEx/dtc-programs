@@ -1,75 +1,138 @@
-# Accessibility review (Jodie)
+# Accessibility checks (every designer)
 
-Every change to a program's CSS or JavaScript (`program.css` / `program.js`)
-gets an accessibility review from **Jodie Ward** before it reaches students.
-Pages built only from SALT components don't need her review: SALT's
-components were already checked, so the designer's own checks are enough.
+*Updated December 9, 2026.*
 
-Think of it like a building inspection: the designer builds, then the
-inspector walks through before anyone moves in.
+**Designers check their own pages and code for accessibility and phones.
+Another designer approves every program CSS or JavaScript change. Jodie
+Ward is the team's accessibility expert: ask her whenever you're unsure.**
+
+Think of it like a kitchen: each cook tastes their own dish, a second cook
+tastes it before it goes out, and Jodie is the chef you call over when
+something seems off. She teaches and helps; she doesn't have to taste every
+plate.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| **The program's designer** | Builds the pages and the program's `program.css` / `program.js` (only their own programs). Runs every check below before asking for a review. |
+| **Another designer** (any team member except the author) | Reviews and approves program code changes. Opens the Canvas link and tries it, by keyboard and on a phone. |
+| **Jodie Ward** | Answers questions. Reviews code **proposed for SALT**, because SALT runs on every page at the college. May spot-check a few merged changes each month. |
+| **Trae or Wes** | Decide whether to adopt a SALT proposal, after Jodie's review. |
+
+Pages built only from SALT components need no reviewer: SALT's components
+were already checked, so the designer's own checks are enough.
+
+## When to ask Jodie
+
+Ask her (in Teams, or tag her in the pull request) when:
+
+- you're building something **interactive that SALT doesn't already have**
+  (a game, a tab set, a pop-up, anything that moves or changes);
+- you **aren't sure** whether something passes;
+- you and your reviewer **disagree**;
+- you **propose code for SALT** (she reviews every proposal).
+
+Asking is never a bother. That's what her role is for now.
 
 ## The path a code change takes
 
 ```
-1. Build it     in your Development folder (development/<name>/). Merge it
-                yourself; it loads only in your Development sub-account.
-2. Check it     yourself (checklist below), in a Development course.
-3. Ask Jodie    Open a pull request that copies it into your program's
-                program.css / program.js. The template asks for the Canvas
-                link where Jodie can try it. GitHub notifies Jodie.
-4. Jodie tests  She opens the link, tries it with a keyboard, a screen
-                reader, and on a phone, then approves or asks for changes
-                in the pull request.
-5. Merge        After her approval the Team rules check passes. Merge it
-                (your program) and it's live in that program's sub-account
-                in about 10 minutes.
-6. SALT? (opt.) Check "Propose for SALT" if other programs could use it.
-                Trae and Wes decide whether to adopt it into DTC-Main-SALT.
-                Otherwise it stays in your program only.
+1. Build it      in your Development folder (development/<name>/). It loads
+                 only in your Development sub-account.
+2. Check it      yourself, with the checklist below, in a Development course.
+3. Pull request  Copy it into your program's program.css / program.js. Fill
+                 in the template, with the Canvas link where a reviewer can
+                 try it. Under "Reviewers", pick another designer.
+4. Review        The other designer opens the link, tries it by keyboard and
+                 on a phone, and approves or asks for changes.
+5. Merge         After their approval the Team rules check passes. Merge it,
+                 and it's live in your program's sub-account in about 10
+                 minutes.
+6. SALT? (opt.)  Check "Propose for SALT" if other programs could use it.
+                 Jodie reviews it, then Trae and Wes decide.
 ```
 
-**Until Jodie has a GitHub username** in `.github/guard/people.json`, she
-can't approve in GitHub. Send her the pull request link and the Canvas link
-in Microsoft Teams. When she's happy, she tells Trae or Wes, and they merge.
+Only a program's designer (or backup designer) can change its
+`program.css` / `program.js`. The Team rules check blocks anyone else.
 
-## Checks the designer does first
+**Until people have GitHub usernames** in `.github/guard/people.json`, they
+can't approve in GitHub. The reviewer checks the change and tells Trae or
+Wes in Microsoft Teams, and Trae or Wes merge it.
 
-Before asking Jodie, run these. Most problems are caught here.
+## Tools (all free)
 
-**Automatic checkers (a few minutes)**
+The Canvas accessibility checker and UDOIT only look at what's saved in the
+page's HTML. They can't see what `program.js` adds after the page loads, like
+a button made from a `<div>`. A browser extension checks the page as students
+actually get it. Use **one** of these on the real Canvas page:
+
+| Tool | What it's best at |
+| --- | --- |
+| **WAVE** (WebAIM; Chrome, Edge, Firefox) | The easiest to start with. Puts icons right on the page where each problem is. Good for missing alt text, headings out of order, and contrast. |
+| **axe DevTools** (Deque; Chrome, Edge, Firefox) | Few false alarms. Opens inside the browser's developer tools (right-click → Inspect → "axe DevTools" tab) and explains how to fix each issue. Best for code-made controls. |
+| **Accessibility Insights for Web** (Microsoft; Chrome, Edge) | **FastPass** runs an automatic check, and **Tab stops** draws the keyboard path on the page with numbered circles, so you can see whether focus skips or gets stuck. |
+
+Also useful:
+
+- **Screen readers:** NVDA (Windows), VoiceOver (built into Mac and iPhone),
+  and TalkBack (built into Android).
+- **Contrast:** the WebAIM Contrast Checker website, or the free Colour
+  Contrast Analyser app, which has an eyedropper for any color on screen.
+- **Lighthouse**, built into Chrome (right-click → Inspect → Lighthouse), runs
+  a quick accessibility score. It uses the same rules as axe.
+
+**Tip for Canvas:** these tools check the whole Canvas screen, including
+Canvas's own menus. Only fix issues inside the page content. Report problems
+in Canvas itself to Trae.
+
+Automatic tools find only about a third of problems. The checks by hand
+below find the rest.
+
+## The designer's checks
+
+**Automatic (a few minutes)**
 - [ ] **Canvas accessibility checker** on every page that uses the code.
 - [ ] **UDOIT** on the course.
-- [ ] A browser checker on the Canvas page: **WAVE** or **axe DevTools**
-      (free browser extensions). They catch things the Canvas checker can't
-      see, like buttons with no name or code-made controls.
+- [ ] **WAVE, axe DevTools, or Accessibility Insights** on the Canvas page.
 
-**By hand (10 minutes; automatic checkers find only about a third of problems)**
-- [ ] **Keyboard only.** Unplug the mouse (or don't touch it). Tab to every
-      control, use it with Enter and Space, close pop-ups with Esc. You can
-      always see where you are (a visible focus outline), and focus never
-      gets stuck.
-- [ ] **Screen reader.** Turn on VoiceOver (iPhone or Mac) or NVDA (free, on
-      Windows). Every control says what it is and what it does ("Reveal
-      answer, button").
+**By hand (about 10 minutes)**
+- [ ] **Keyboard only.** Don't touch the mouse. Tab to every control, use it
+      with Enter and Space, close pop-ups with Esc. You can always see where
+      you are (a visible focus outline), and focus never gets stuck.
+- [ ] **Screen reader.** Every control says what it is and what it does
+      ("Reveal answer, button").
 - [ ] **Zoom to 200%** and narrow the window to phone width. Nothing is cut
       off or overlaps, and there's no sideways scrolling.
 - [ ] **Never color alone.** Right or wrong, required or optional: there's
       also a word, an icon, or a shape.
 - [ ] **Contrast.** Only SALT's `var(--salt-...)` colors, which already pass.
-      Anything else, check with the WebAIM contrast checker (4.5:1 for text,
-      3:1 for large text and icons).
+      Anything else: 4.5:1 for text, 3:1 for large text and icons.
 - [ ] **Motion.** Animations stop when "Reduce motion" is turned on.
 - [ ] **Phone and Canvas app**, as the program's "Canvas mobile app" line in
       "Program at a glance" says: *critical* means test it in the app;
       *rarely* (a computer-lab program) means a quick phone check is enough.
+- [ ] **SALT look and feel** (`docs/salt-look-and-feel.md`): buttons, hover
+      and focus states, corners, and colors match SALT's, and it's clear how
+      to use it without instructions.
 
-## What Jodie looks for
+## What the reviewing designer checks
 
-The same list, plus WCAG 2.2 AA (the accessibility standard the college
-follows): headings in order, labels and instructions, error messages that
-say how to fix the problem, enough time, and nothing that flashes. She may
-ask for changes in the pull request; Claude can make them in a new session
-("Jodie asked for these changes in pull request #...").
+Reviewing should take about 15 minutes. Don't just read the code: try it.
+
+1. Open the **Canvas link** in the pull request.
+2. Use it **by keyboard only**. Can you reach and use everything, and see
+   where you are?
+3. Open it **on your phone** (and in the Canvas app if the program says
+   *critical*).
+4. Run **one browser extension** (above) on the page.
+5. Does it **look and act like SALT**? Would a student know what to do?
+6. Are the template's checkboxes **really done**? Only the program's own
+   files changed?
+
+Then **Approve**, or **Request changes** with what you found. Unsure? Ask
+Jodie before approving. Claude can make requested changes in a new session
+("the reviewer asked for these changes in pull request #...").
 
 ## Tips that make every design more accessible
 

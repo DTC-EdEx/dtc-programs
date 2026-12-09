@@ -88,7 +88,7 @@ fastest way to fill in a new program.
   phone check is enough.
 - Uses SALT's components first. If a preference needs something SALT doesn't
   have, the program's designer can build it as program code (accessible,
-  SALT look, reviewed by Jodie; see `docs/accessibility-review.md`) or ask
+  SALT look, approved by another designer; see `docs/accessibility-review.md`) or ask
   Trae for a SALT change.
 - Never saves personal information: no student names, a particular
   student's story, accommodations, grades, or anything from a student

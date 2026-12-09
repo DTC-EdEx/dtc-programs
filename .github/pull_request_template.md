@@ -3,25 +3,29 @@
 <!-- Which program, which page(s) or code, and why. -->
 
 **Program:** <!-- If the program isn't yours (outside Heather's home pages and
-banners or Keith's Student Lounge pages), its designer must approve. -->
+banners or Keith's Student Lounge pages), its designer must approve. Only a
+program's designer changes its program.css / program.js. -->
 
 **Kind of change:** <!-- Page(s) only / Program CSS or JavaScript / Development folder -->
 
 **How much the Canvas app matters for this program:** <!-- critical / sometimes /
 rarely (from "Program at a glance" in the program's CLAUDE.md) -->
 
-## For program CSS or JavaScript: Jodie's review
+## For program CSS or JavaScript: another designer reviews
 
-<!-- Skip this section for pages only or a Development folder. -->
+<!-- Skip this section for pages only or a Development folder. Pick another
+designer under "Reviewers" on the right. They try it and approve. Questions
+about accessibility: ask Jodie. -->
 
-- **Canvas link where Jodie can try it:** <!-- a page in your Development
-  sub-account (or a practice course) that uses this code -->
+- **Canvas link where the reviewer can try it:** <!-- a page in your
+  Development sub-account (or a practice course) that uses this code -->
 - **What it does and how to use it:** <!-- one or two sentences, including
   how a keyboard user operates it -->
-- [ ] It follows `docs/salt-look-and-feel.md` (only `var(--salt-...)` colors, `salt-pilot-` names)
-- [ ] I ran the checks in `docs/accessibility-review.md` (checker, UDOIT, WAVE or axe, keyboard, screen reader, zoom)
+- [ ] It follows `docs/salt-look-and-feel.md`: SALT's buttons, hover and focus states, only `var(--salt-...)` colors, `salt-pilot-` names
+- [ ] I ran my checks in `docs/accessibility-review.md`: Canvas checker, UDOIT, a browser extension (WAVE, axe DevTools, or Accessibility Insights), keyboard, screen reader, zoom
+- [ ] I tried it on a phone, and in the Canvas app as the program needs
 - [ ] `node --check` passes on `program.js`
-- [ ] **Propose for SALT:** other programs could use this; Trae and Wes, please consider adding it to DTC-Main-SALT
+- [ ] **Propose for SALT:** other programs could use this. Jodie reviews it for accessibility, then Trae and Wes decide
 
 ## Checklist before merging
 

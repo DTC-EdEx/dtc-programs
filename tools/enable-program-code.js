@@ -13,7 +13,7 @@
  *   2. switches the program's CLAUDE.md "Program code" section to
  *      "Program code (on)", with today's date and who owns which files;
  *   3. adds .github/CODEOWNERS lines so the right people are notified
- *      (the designer and Jodie for program.css / program.js).
+ *      (the designer for program.css / program.js).
  *
  * It never overwrites a file that already exists. Then open a pull request,
  * and after it merges upload the program's two canvas-upload/ files in its
@@ -106,15 +106,16 @@ function enable(folder, today) {
         "## Program code (on)\n\n" +
         "Turned on " + today + ". This program's sub-account loads `program.css` and\n" +
         "`program.js` from this folder, after SALT. The program's designer owns them.\n" +
-        "All code follows `docs/salt-look-and-feel.md`, and every change needs\n" +
-        "Jodie's accessibility approval first (`docs/accessibility-review.md`). Home\n" +
+        "All code follows `docs/salt-look-and-feel.md`. Only the designer changes\n" +
+        "them: they check accessibility and phones first, and another designer\n" +
+        "approves every change (`docs/accessibility-review.md`). Home\n" +
         "page design stays in SALT (Heather), and Student Lounge code stays in\n" +
         "`student-lounges/` (Wes).\n\n" +
         "`canvas-upload/` holds the two loader files for the Canvas sub-account\n" +
         "theme. Don't change them.\n\n" +
         "### Activities\n\n" +
-        "List each one: what it does, which pages use it, and the date Jodie\n" +
-        "approved it.\n\n" +
+        "List each one: what it does, which pages use it, the date it merged, and\n" +
+        "who approved it.\n\n" +
         "- (none yet)\n\n";
     claude = claude.slice(0, start) + section + claude.slice(end);
     claude = claude.replace(
@@ -129,8 +130,7 @@ function enable(folder, today) {
         var lines = co.split("\n");
         var top = folder.split("/")[0];
         var designer = ownersOf(lines, "/programs/" + top + "/") || [];
-        var jodie = ownersOf(lines, "/development/jodie/") || [];
-        var codeOwners = designer.concat(jodie.filter(function (o) { return designer.indexOf(o) === -1; }));
+        var codeOwners = designer;
         var admins = ownersOf(lines, "*") || [];
         var base = "/programs/" + folder + "/";
         function row(p, owners) {
