@@ -6,7 +6,8 @@
    Follow docs/salt-look-and-feel.md: colors and corners come only from
    var(--salt-...) settings, so pages keep the SALT look and each program's
    colors. Program COLORS themselves live in DTC-Main-SALT.
-   Every change needs Jodie's accessibility approval before it merges
-   (docs/accessibility-review.md).
+   Only the program's designer changes this file. They check accessibility
+   and phones first, and another designer approves every change
+   (docs/accessibility-review.md). Questions: ask Jodie Ward.
    Never restyle Canvas's own menus, buttons, or pages, or SALT's components.
    ========================================================= */

@@ -12,14 +12,14 @@ playbook, so when someone moves on, the notes stay.
 
 Designers build pages from SALT's components, and (since December 8, 2026)
 may add CSS and JavaScript for **their own programs**, as long as it keeps
-the SALT look and feel, is accessible, works on phones, and **Jodie** has
-approved it. Everyone also has a free-range **Development** folder for
+the SALT look and feel, is accessible, works on phones, and **another
+designer** has approved it. Everyone also has a free-range **Development** folder for
 trying anything.
 
 ```
 Canvas root account theme ──► SALT (DTC-Main-SALT)              every page, every sub-account
         │
-        ├─ program sub-account ──► programs/<program>/program.*   that program only (Jodie reviews)
+        ├─ program sub-account ──► programs/<program>/program.*   that program only (another designer approves)
         ├─ Student Lounges ─────► student-lounges/student-lounges.*   (Wes)
         └─ Development (each person) ──► development/<name>/development.*   free range
 ```
@@ -28,17 +28,19 @@ Canvas root account theme ──► SALT (DTC-Main-SALT)              every page
   (`DTC-Main-SALT`). She can also add or change the banner in any program.
 - **Wes** owns the Student Lounge design and code in `student-lounges/`.
   **Keith** builds each program's lounge pages from it.
-- **Jodie** reviews every program CSS and JavaScript change for
-  accessibility ([accessibility-review.md](docs/accessibility-review.md)).
+- **Designers check their own** pages and code for accessibility and phones,
+  and **another designer** approves every program CSS and JavaScript change.
+  **Jodie** is the accessibility expert to ask, and she reviews code proposed
+  for SALT ([accessibility-review.md](docs/accessibility-review.md)).
 - **Changes to SALT itself, and accent colors,** are requests to Trae in
   Microsoft Teams (a link to the Canvas page, a description, and a
-  screenshot), or program code proposed for SALT after Jodie approves it.
+  screenshot), or program code proposed for SALT, which Jodie reviews.
   Trae or Wes make them.
 
 Guides:
 
 - [Program profiles](docs/program-profiles.md) (teach Claude about each program's students)
-- [Accessibility review](docs/accessibility-review.md) (checks to run, and sending code to Jodie)
+- [Accessibility checks](docs/accessibility-review.md) (checks and free tools, peer review, when to ask Jodie)
 - [SALT look and feel](docs/salt-look-and-feel.md) (rules for program and Student Lounge code)
 - [Development folders](docs/development.md) (free-range practice)
 - [Banner images](docs/banners.md) (stored here so links never expire)
@@ -82,7 +84,8 @@ development/<name>/           each person's free-range Development folder
 5. Open a pull request and complete its checklist. The program's designer is
    automatically notified.
    - **Your own program:** merge it yourself.
-   - **Program CSS or JavaScript:** wait for Jodie's approval first.
+   - **Program CSS or JavaScript (your own program only):** wait for another
+     designer's approval first.
    - **Home pages and banners:** Heather may merge in any program.
      **Program Student Lounge pages:** Keith may merge.
    - **Someone else's program otherwise:** wait for that designer's approval.

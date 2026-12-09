@@ -99,8 +99,9 @@ the page wrapper.
 
 Turned on 2026-12-08. This program's sub-account loads `program.css` and
 `program.js` from this folder, after SALT. The program's designer owns them.
-All code follows `docs/salt-look-and-feel.md`, and every change needs
-Jodie's accessibility approval first (`docs/accessibility-review.md`). Home
+All code follows `docs/salt-look-and-feel.md`. Only the designer changes
+them: they check accessibility and phones first, and another designer
+approves every change (`docs/accessibility-review.md`). Home
 page design stays in SALT (Heather), and Student Lounge code stays in
 `student-lounges/` (Wes).
 
@@ -109,8 +110,8 @@ theme. Don't change them.
 
 ### Activities
 
-List each one: what it does, which pages use it, and the date Jodie
-approved it.
+List each one: what it does, which pages use it, the date it merged, and
+who approved it.
 
 - (none yet)
 

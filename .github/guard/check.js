@@ -13,10 +13,14 @@
  *     program's own program.css and program.js.
  *       * Pages may not contain <script>, <style>, <link>, or style="..."
  *         (styles and scripts go in program.css / program.js).
- *       * program.css / program.js need Jodie's accessibility approval.
- *       * A change by anyone but the program's designer (or backup designer)
- *         needs the designer's approval, except Heather's changes to
- *         home-page/ and banners/, and Keith's changes to student-lounge/.
+ *       * program.css / program.js are changed only by the program's
+ *         designer (or backup designer), and need another designer's
+ *         approval (any team member in people.json other than the author).
+ *         The designer checks accessibility and phones first; Jodie is the
+ *         team's accessibility expert to ask, not a required approver.
+ *       * A page change by anyone but the program's designer (or backup
+ *         designer) needs the designer's approval, except Heather's changes
+ *         to home-page/ and banners/, and Keith's changes to student-lounge/.
  *       * canvas-upload/ loaders, the "Colors" and "Program code" sections of
  *         a program's CLAUDE.md, and adding or removing a program: Trae or Wes.
  *   - development/<name>/: free range, changed only by its owner.
@@ -78,6 +82,18 @@ if (reviewsFile && fs.existsSync(reviewsFile)) {
         });
     }
 }
+/* An approval from any team member (people.json) other than the author. */
+function approvedByAnotherDesigner() {
+    return Object.keys(people.people || {}).some(function (person) {
+        return !isPerson(person) && approvedByPerson(person);
+    });
+}
+function othersWithUsernames() {
+    return Object.keys(people.people || {}).filter(function (person) {
+        return hasUsername(person) && !isPerson(person);
+    });
+}
+var ANOTHER = "Another designer";
 function approvedByPerson(person) {
     return hasUsername(person) && approvedBy[lower(usernameOf(person))] === true;
 }
@@ -118,7 +134,9 @@ function block(file, why) {
 /* Approvals still needed: "Person" -> [reasons]. */
 var waiting = {};
 function need(person, why) {
-    if (approvedByPerson(person) || isPerson(person)) return;
+    if (person === ANOTHER) {
+        if (approvedByAnotherDesigner()) return;
+    } else if (approvedByPerson(person) || isPerson(person)) return;
     waiting[person] = waiting[person] || [];
     if (waiting[person].indexOf(why) === -1) waiting[person].push(why);
 }
@@ -212,7 +230,14 @@ changed.forEach(function (file) {
                 return block(file, "the \"Colors\" and \"Program code\" sections are changed only by Trae or Wes.");
             }
         } else if (inProgram.length === 1 && (name === "program.css" || name === "program.js")) {
-            need(roles.accessibility, "program CSS or JavaScript needs an accessibility review (docs/accessibility-review.md)");
+            var codeDesigners = designersOf(folder);
+            if (!codeDesigners.some(isPerson)) {
+                return block(file, "a program's CSS and JavaScript are changed only by its designer" +
+                    (codeDesigners.length ? " (" + codeDesigners.join(" or ") + ")" : "") +
+                    ". Ask them, or build it in your Development folder.");
+            }
+            need(ANOTHER, "program CSS or JavaScript needs another designer's approval after the designer's own checks (docs/accessibility-review.md)");
+            return;
         } else if (CODE.test(name)) {
             return block(file, "program code goes only in the program's own program.css and program.js.");
         } else if (name !== ".gitkeep" && !ASSETS.test(name)) {
@@ -243,7 +268,11 @@ changed.forEach(function (file) {
 
 var waitingLines = Object.keys(waiting).map(function (person) {
     var line = "- **" + person + "**: " + waiting[person].join("; ") + ".";
-    if (!hasUsername(person)) {
+    if (person === ANOTHER) {
+        if (!othersWithUsernames().length) {
+            line += " (No one else's GitHub username is in `.github/guard/people.json` yet, so no one can approve here. Another designer checks it and tells Trae or Wes in Teams, and they merge it.)";
+        }
+    } else if (!hasUsername(person)) {
         line += " (" + person + "'s GitHub username isn't in `.github/guard/people.json` yet, so they can't approve here. Trae or Wes can merge it after " + person + " checks it.)";
     }
     return line;

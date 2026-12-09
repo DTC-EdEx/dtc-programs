@@ -42,10 +42,10 @@ development/<name>/
 
 Nothing moves from a Development folder as-is. To use an idea in your
 program, rebuild it to the program rules (SALT look and feel, accessible,
-works on phones), put it in the program's `program.css` / `program.js`, and
-send it through Jodie's review. See
+works on phones), put it in the program's `program.css` / `program.js`,
+check it yourself, and have another designer approve it. See
 [accessibility-review.md](accessibility-review.md). If other programs could
-use it, propose it for SALT in that pull request.
+use it, propose it for SALT in that pull request (Jodie reviews proposals).
 
 ## Adding a folder for a new person (Trae or Wes)
 

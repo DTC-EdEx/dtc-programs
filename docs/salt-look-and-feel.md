@@ -72,17 +72,17 @@ add it to SALT rather than inventing a color.
 - [ ] Keyboard only, visible focus, screen reader, reduced motion
 - [ ] Every selector starts with my `salt-pilot-` class (or, in Student Lounge code, a SALT class)
 
-## 6. Get Jodie's review
+## 6. Check it, then get another designer's approval
 
-Every change to a program's code goes to Jodie before it merges. See
-[accessibility-review.md](accessibility-review.md) for the checks to run
-first and how to send it.
+Only the program's designer changes its code. Run the checks in
+[accessibility-review.md](accessibility-review.md) yourself, then ask another
+designer to review the pull request. Questions along the way: ask Jodie.
 
 ## Who writes code where
 
 | Code | Where it lives | Loads in | Who approves |
 | --- | --- | --- | --- |
-| A program's code | `programs/<program>/program.css` and `program.js` | that program's sub-account | **Jodie** (accessibility); the program's designer merges |
+| A program's code | `programs/<program>/program.css` and `program.js` | that program's sub-account | Only its **designer** changes it; **another designer** approves; the designer merges |
 | Student Lounge design and code | `student-lounges/` here | the **Student Lounges** sub-account | **Wes** |
 | Course home page design | `salt.css` / `salt.js` and `examples/home-page-*.html` in `DTC-Main-SALT` | every course | **Heather** designs; **Trae or Wes** approve |
 | SALT itself | `DTC-Main-SALT` | every Canvas page | **Trae or Wes** |

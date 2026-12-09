@@ -37,8 +37,8 @@ you do changes a real game.
    person's folder, a program, or `DTC-Main-SALT`.
 4. **Nothing moves to a program or to SALT as-is.** To use an idea in a
    program, rebuild it to the program rules (SALT look and feel, accessible,
-   works on phones) and send it through Jodie's accessibility review
-   (`docs/accessibility-review.md`).
+   works on phones), check it yourself, and have another designer approve
+   it (`docs/accessibility-review.md`).
 
 Helpful, not required: starting class names with `salt-pilot-` makes an idea
 easier to move into a program or SALT later.
