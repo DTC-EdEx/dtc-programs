@@ -1,5 +1,10 @@
 # Accessibility checks (every designer)
 
+> **Paused for now (December 11, 2026).** Designers build HTML only for the
+> next few months, so no one writes program CSS or JavaScript. This page is
+> kept for when program code comes back (see "Coming later: the approval
+> buddy process" in `CLAUDE.md`). Page checks still apply to every page.
+
 *Updated December 9, 2026.*
 
 **Designers check their own pages and code for accessibility and phones.

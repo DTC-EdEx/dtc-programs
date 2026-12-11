@@ -1,5 +1,10 @@
 {
     "_how": "Who may change what (read by .github/guard/check.js). GitHub usernames, not names. Only Trae or Wes change this file. When someone joins, leaves, or changes GitHub accounts, update it here and in .github/CODEOWNERS. A program's designer is read from the \"Designer\" (and \"Backup designer\") line of its CLAUDE.md, so the names there must match the names below.",
+    "htmlOnlyPhase": {
+        "_how": "Wes's decision, December 11, 2026: for the next few months designers build HTML pages (pasted into Canvas) and use only their own Development folder here. While on is true, only Trae or Wes change anything under programs/. Set on to false when the team turns program code back on.",
+        "on": true,
+        "since": "2026-12-11"
+    },
     "admins": ["DurtschiDTCLSA", "WES-GITHUB-USERNAME"],
     "people": {
         "Trae Durtschi": "DurtschiDTCLSA",

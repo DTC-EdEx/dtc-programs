@@ -95,15 +95,14 @@ the page wrapper.
 
 - **SALT program class:** `salt-program-academic-development` (primary `#163969`) (same colors as the main-campus program)
 
-## Program code (on)
+## Program code (paused)
 
-Turned on 2026-12-08. This program's sub-account loads `program.css` and
-`program.js` from this folder, after SALT. The program's designer owns them.
-All code follows `docs/salt-look-and-feel.md`. Only the designer changes
-them: they check accessibility and phones first, and another designer
-approves every change (`docs/accessibility-review.md`). Home
-page design stays in SALT (Heather), and Student Lounge code stays in
-`student-lounges/` (Wes).
+Turned on 2026-12-08, paused 2026-12-11 (HTML-only phase, Wes's decision).
+This program's sub-account loads `program.css` and `program.js` from this
+folder, after SALT. For now they stay empty and only Trae or Wes change
+them; pages use SALT components only. See "Program code (paused)" in the
+team `CLAUDE.md`. Home page design stays in SALT (Heather), and Student
+Lounge code stays in `student-lounges/` (Wes).
 
 `canvas-upload/` holds the two loader files for the Canvas sub-account
 theme. Don't change them.

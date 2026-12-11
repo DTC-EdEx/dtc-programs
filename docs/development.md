@@ -32,20 +32,32 @@ development/<name>/
 ## The few rules
 
 1. **Public repository.** No student information, passwords, or keys.
-2. **Never copy `salt.css` or `salt.js`.** SALT already loads from the root
+2. **Never put student information or Canvas security at risk.** Your code
+   runs as whoever is signed in, admins included. So it never reads,
+   changes, or sends grades, submissions, enrollments, or other student data
+   through the Canvas API; never sends anything to a website outside Canvas
+   or loads scripts from other websites; and never changes Canvas's own
+   menus, settings, Gradebook, Quizzes, or Modules. When in doubt, ask Trae
+   or Wes first.
+3. **Never copy `salt.css` or `salt.js`.** SALT already loads from the root
    account. A second copy breaks every SALT component on the page.
-3. **Only you change your folder** (Trae and Wes can too). The Team rules
+4. **Only you change your folder** (Trae and Wes can too). The Team rules
    check blocks anyone else.
-4. **Loader files** (`canvas-upload/`) are changed only by Trae or Wes.
+5. **Loader files** (`canvas-upload/`) are changed only by Trae or Wes.
 
 ## From Development to a program (or SALT)
 
-Nothing moves from a Development folder as-is. To use an idea in your
-program, rebuild it to the program rules (SALT look and feel, accessible,
-works on phones), put it in the program's `program.css` / `program.js`,
-check it yourself, and have another designer approve it. See
-[accessibility-review.md](accessibility-review.md). If other programs could
-use it, propose it for SALT in that pull request (Jodie reviews proposals).
+**For now, nothing moves from a Development folder into a program.**
+Designers build HTML only (December 11, 2026). You can show an idea to the
+team, or send Trae a request for SALT in Teams.
+
+Planned for later (not in effect yet): you test the component in your
+Development sub-account for accessibility and phones, your **approval
+buddy** (another designer) signs off, Claude Code checks that it doesn't
+clash with `DTC-Main-SALT`, and you ask for it to be merged into your
+program's folder (Jodie, plus Trae or Wes, approve). If the team thinks
+other programs could use it, Wes or Trae merge it into SALT. See "Coming
+later" in `CLAUDE.md`.
 
 ## Adding a folder for a new person (Trae or Wes)
 

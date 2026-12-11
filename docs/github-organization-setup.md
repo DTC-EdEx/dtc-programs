@@ -10,7 +10,7 @@ plan, because all three repositories are public.
 | Owners | People | **Trae and Wes only** |
 | Everyone else | People | **Member** |
 | Two-factor authentication | Settings → Authentication security | **Require** for everyone |
-| Team (optional) | Teams → New team | `edex-designers` with all members. Makes adding a new hire one step |
+| Team | Teams → New team | `edex-designers` with every designer (not Trae or Wes). Gives them access to the repositories below in one step |
 
 Custom organization roles need GitHub Enterprise. You don't need them.
 
@@ -18,11 +18,43 @@ Custom organization roles need GitHub Enterprise. You don't need them.
 
 | Setting | Choose | Why |
 | --- | --- | --- |
-| Base permissions | **Write** | Members can make branches and pull requests in every repository. The rules below protect `main` where it matters |
+| Base permissions | **Read** | Members can read every repository (Claude reads the SALT showcase and README). Write access is given per repository below |
 | Repository creation | **Off** (owners only) | Keeps everything in the three team repositories |
 | Repository forking | **Off** | Work happens in branches, not personal copies |
 | Pages creation | **Off** for members | Only owners turn on GitHub Pages |
 | Repository visibility change, deletion, transfer | **Off** for members | Nobody can accidentally hide, delete, or move a repository |
+
+## Repository access (HTML-only phase, from December 11, 2026)
+
+Wes decided that for the next few months designers build HTML only. Give
+the `edex-designers` team (each repository → **Settings** →
+**Collaborators and teams** → **Add teams**):
+
+| Repository | `edex-designers` role | Why |
+| --- | --- | --- |
+| `DTC-Main-SALT` | **Read** (from base permissions; nothing to add) | Claude reads the approved components. Only Trae and Wes change SALT |
+| `dtc-programs` | **Write** | So each designer can merge their own **Development folder**. The Team rules check blocks everything else, including every program folder, while `htmlOnlyPhase` is on in `.github/guard/people.json` |
+| `DTC-Main-SALT-Beta` | **Read** | Trae and Wes test SALT changes there |
+
+GitHub can't give access to a single folder, so "only their Development
+folder" is enforced by the Team rules check (a required check on `main`),
+not by the role.
+
+**Adding designers' usernames:**
+
+1. Invite each username to the DTC-EdEx organization as a **Member** and add
+   them to `edex-designers`.
+2. In `dtc-programs`, replace their `NAME-GITHUB-USERNAME` placeholder in
+   `.github/guard/people.json` and `.github/CODEOWNERS`. Without it, the
+   check can't tell it's them, and they can't merge their own Development
+   folder.
+3. Each person connects GitHub to Claude at claude.ai/connect-github and
+   starts sessions with both `DTC-Main-SALT` and `dtc-programs`.
+
+**When the phase ends:** set `htmlOnlyPhase.on` to `false` in
+`.github/guard/people.json`, update the "What each person can change"
+section of `CLAUDE.md` in both repositories, and turn on each program's
+"Program code" section again.
 
 ## Repository rules (each repository → Settings → Rules → Rulesets)
 
@@ -50,7 +82,10 @@ ruleset per repository, targeting the default branch (`main`).
   request, they check **"Merge without waiting for requirements to be met
   (bypass rules)"** under the merge button.
 - **dtc-programs** needs a pull request, which keeps a clear history and sends
-  notifications. Designers merge their own work once the **Team rules** check
+  notifications. **During the HTML-only phase, the check lets designers
+  change only their own Development folder;** everything under `programs/`
+  is Trae's and Wes's. The rest of this paragraph describes the program
+  rules for when the phase ends. Designers merge their own work once the **Team rules** check
   (`.github/workflows/team-rules.yml`) passes. It runs on every pull request
   and after every review, and it waits for the right approvals: the
   program's designer for a page change by someone else, and another
@@ -120,8 +155,8 @@ after the check has run recently.
 2. Under **Require status checks to pass**, find **Team rules**, and change
    its source to **GitHub Actions**. Save.
 
-Members keep the **Write** role; only owners can change rulesets and
-policies, so a designer can't turn the check off.
+Designers have the **Write** role on `dtc-programs` only; only owners can
+change rulesets and policies, so a designer can't turn the check off.
 
 ## Changing someone's GitHub or Claude account
 
@@ -156,7 +191,7 @@ Microsoft sign-in.
 
 ## When someone joins or leaves
 
-- **Joins:** invite them as a Member (and add them to the team), add them to
+- **Joins:** invite them as a Member (and add them to `edex-designers`), add them to
   the Claude plan, and replace their placeholder in `.github/CODEOWNERS` and
   `.github/guard/people.json`. Until then they can't approve pull requests in
   GitHub (the Team rules check says so and Trae or Wes merge instead).
