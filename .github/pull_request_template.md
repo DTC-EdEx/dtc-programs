@@ -18,6 +18,12 @@ program's designer changes its program.css / program.js. -->
 **How much the Canvas app matters for this program:** <!-- critical / sometimes /
 rarely (from "Program at a glance" in the program's CLAUDE.md) -->
 
+## SALT check (Development folder)
+
+<!-- Claude fills this in for components, CSS, or JavaScript: ✅ no clashes
+found, ⚠️ possible clash (what, where, fix), or ℹ️ a similar SALT component
+already exists. Skip for practice pages that only use SALT components. -->
+
 ## For program CSS or JavaScript: another designer reviews (paused)
 
 <!-- Paused during the HTML-only phase. Skip this section for pages only or a Development folder. Pick another

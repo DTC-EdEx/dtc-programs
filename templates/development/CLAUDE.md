@@ -47,6 +47,10 @@ you do changes a real game.
 Helpful, not required: starting class names with `salt-pilot-` makes an idea
 easier to move into a program or SALT later.
 
+**Claude: run the SALT check** (team `CLAUDE.md`, "The SALT check") whenever
+this folder's components, CSS, or JavaScript change, and tell the owner if
+SALT already has something similar or if anything could clash with SALT.
+
 ## Experiments
 
 List each idea: what it does and which practice page shows it.
