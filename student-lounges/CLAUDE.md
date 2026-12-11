@@ -12,8 +12,10 @@
   course lives in it). UDC programs have no Student Lounges; their
   orientation happens in person, outside Canvas.
 - **Folder:** `student-lounges/`
-- **Program lounge pages:** Keith (or a program's designer) builds each
-  program's pages in `programs/<program>/student-lounge/` from Wes's design.
+- **Program lounge pages:** Keith builds each program's pages in
+  `programs/<program>/student-lounge/` from Wes's design, and saves and
+  merges the HTML himself. He doesn't change this folder (the CSS,
+  JavaScript, examples, or loaders); those stay Wes's.
 
 ## What's here
 
