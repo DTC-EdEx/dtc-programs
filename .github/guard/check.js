@@ -12,7 +12,9 @@
  *   - HTML-only phase (people.json "htmlOnlyPhase.on", from December 11,
  *     2026): everything under programs/ is changed only by Trae or Wes.
  *     Designers build HTML pages to paste into Canvas and change only their
- *     own Development folder. The program rules below wait for when it's off.
+ *     own Development folder. One exception: Keith (roles.studentLoungePages)
+ *     may save HTML pages in any program's student-lounge/ folder (no CSS or
+ *     JavaScript). The program rules below wait for when it's off.
  *   - programs/<program>/: pages (.html), images, notes (.md), and the
  *     program's own program.css and program.js.
  *       * Pages may not contain <script>, <style>, <link>, or style="..."
@@ -189,10 +191,10 @@ var CODE = /\.(css|scss|less|js|mjs|cjs|ts)$/i;
 function checkPage(file, text) {
     if (text === null) return;
     if (/<\s*(script|style|link)\b/i.test(text)) {
-        return block(file, "pages can't contain <script>, <style>, or <link>. Put styles and scripts in the program's program.css / program.js.");
+        return block(file, "pages can't contain <script>, <style>, or <link>." + (htmlOnlyPhase ? " Use SALT's components and classes only." : " Put styles and scripts in the program's program.css / program.js."));
     }
     if (/<[^>]*\sstyle\s*=/i.test(text)) {
-        return block(file, "pages can't use style=\"...\". Use SALT's classes, or a class styled in program.css.");
+        return block(file, "pages can't use style=\"...\". Use SALT's classes" + (htmlOnlyPhase ? "." : ", or a class styled in program.css."));
     }
 }
 
@@ -222,6 +224,13 @@ changed.forEach(function (file) {
 
     /* HTML-only phase: program folders are Trae's and Wes's for now. */
     if (parts[0] === "programs" && htmlOnlyPhase) {
+        /* Exception: Keith saves Student Lounge pages (HTML only) in any program. */
+        var phaseFolder = parts.length > 2 ? programOf(parts) : null;
+        var phaseArea = phaseFolder ? parts.slice(phaseFolder.split("/").length + 1) : [];
+        if (phaseArea.length === 2 && phaseArea[0] === "student-lounge" &&
+                /\.html?$/i.test(name) && isPerson(roles.studentLoungePages)) {
+            return checkPage(file, newText);
+        }
         return block(file, "for now (Wes's decision, December 11, 2026), only Trae or Wes change program folders. " +
             "Designers build HTML pages to paste into Canvas, and try code in their own Development folder. " +
             "To save a page or a profile note here, send it to Trae or Wes in Teams.");

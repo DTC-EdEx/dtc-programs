@@ -19,6 +19,7 @@ is ready.
 | --- | --- | --- |
 | A program's Canvas pages | The program's designer | **HTML only**, built from the approved SALT components (the showcase, Heather's home page, Wes's Student Lounge). Claude gives the designer the HTML to paste into Canvas. No `<script>`, `<style>`, `<link>`, or `style="..."`. |
 | A program's folder here (`programs/<program>/`): saved pages, banners, profile notes, `program.css` / `program.js` | **Trae or Wes only, for now** | Designers send what should be saved to Trae or Wes in Microsoft Teams. `program.css` / `program.js` stay empty during this phase. |
+| Any program's Student Lounge pages (`programs/<program>/student-lounge/*.html`) | **Keith** (or Trae or Wes) | **HTML only**, built from SALT and Wes's Student Lounge examples. Keith saves and merges them himself. He doesn't change the Student Lounge CSS or JavaScript, or Wes's examples. |
 | A Development folder (`development/<name>/`) and its Development sub-account | **Its owner** (or Trae or Wes) | Free range: any HTML, CSS, and JavaScript, as long as it never puts student information or Canvas security at risk ("Development folders" below). |
 | Accent colors | Trae or Wes | The designer sends the program and color to Wes or Trae in Teams. They add it in `DTC-Main-SALT`, and it applies to every page in that program. |
 | The Student Lounges (`student-lounges/`) | **Wes** (or Trae) | Design, examples, CSS, and JavaScript. |
@@ -94,13 +95,15 @@ designer in plain words; never try to get around it.
 | Change | Who decides |
 | --- | --- |
 | `development/<name>/` | Only its **owner** merges it (or Trae or Wes) |
-| Anything under `programs/` (pages, home pages, Student Lounge pages, banners, profile notes, `program.css` / `program.js`, loaders) | **Trae or Wes.** Designers send it in Teams |
+| HTML pages in any program's `student-lounge/` folder | **Keith** merges them himself (HTML only; no CSS or JavaScript) |
+| Anything else under `programs/` (pages, home pages, banners, profile notes, `program.css` / `program.js`, loaders) | **Trae or Wes.** Designers send it in Teams |
 | `student-lounges/` (design, examples, code, lounge banners) | **Wes** (or Trae) |
 | Team files (`CLAUDE.md`, `README.md`, `.github/`, `docs/`, `templates/`, `tools/`) | Trae or Wes |
 | Anything in `DTC-Main-SALT` (CSS, JavaScript, examples, colors) | Trae or Wes; designers send requests |
 
 So in a designer's session, Claude opens pull requests here **only for the
-designer's own Development folder.** For program work, Claude gives the
+designer's own Development folder** (and, in Keith's sessions, Student
+Lounge HTML pages in `programs/<program>/student-lounge/`). For program work, Claude gives the
 designer the HTML (and any profile notes) to paste into Canvas or send to
 Trae or Wes, and doesn't open a pull request.
 
@@ -354,9 +357,14 @@ and pastes the program's current Student Lounge pages (HTML, information, links,
    the program banner. Put the program banner's address in the `<img src>`.
 5. Name each page with the example's file names (`student-lounge.html`,
    `advising-and-support.html`, ...) and send them to the person to paste
-   into Canvas. In a designer's or Keith's session, don't save them under
-   `programs/`; they send them to Trae or Wes, who save them in
-   `programs/<program>/student-lounge/`.
+   into Canvas. **In Keith's session**, also save them in
+   `programs/<program>/student-lounge/` on a branch and open a pull request
+   Keith merges himself: HTML only, nothing else in the program folder.
+   In another designer's session, don't save them; they send them to Keith,
+   Trae, or Wes.
+6. Never change `student-lounges/student-lounges.css` / `.js` or Wes's
+   `examples/` in Keith's session. If the design needs something it doesn't
+   have, draft a Teams message to Wes.
 
 
 ## Updating a design everywhere (Heather or Wes)
