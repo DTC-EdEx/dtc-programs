@@ -1,11 +1,10 @@
 /* =========================================================
    Diesel Technology — program JavaScript (program.js)
-   Owner: the program's designer. Loads on EVERY Canvas page in this sub-account, in
+   Owner: Trae or Wes for now (HTML-only phase, 2026-12-11). Loads on EVERY Canvas page in this sub-account, in
    browsers and the Canvas app, after the main SALT theme.
    Applies to: its own .salt-pilot- activities.
-   Follow docs/salt-look-and-feel.md. Only the program's designer changes
-   this file. They check accessibility and phones first, and another
-   designer approves every change (docs/accessibility-review.md).
+   Follow docs/salt-look-and-feel.md. Paused: stays empty while designers
+   build HTML only (see "Program code (paused)" in CLAUDE.md).
    Never copy salt.js into this file, and never change Canvas's own menus,
    buttons, Gradebook, or Quizzes.
    ========================================================= */

@@ -5,32 +5,38 @@ build Canvas pages for the college's programs. Read this file at the start of
 every session, then read the `CLAUDE.md` inside the program folder you are
 working on before making any change there.
 
-## What each person can change (updated December 9, 2026)
+## What each person can change (updated December 11, 2026)
 
-The rules changed on December 8, 2026: designers may now write CSS and
-JavaScript for **their own programs' sub-accounts**, and everyone has a
-free-range **Development** folder. On December 9, 2026, review changed:
-**designers check their own pages and code** for accessibility and phones,
-**another designer approves** every program CSS or JavaScript change, and
-**Jodie** is the accessibility expert designers ask (she also reviews code
-proposed for SALT). Think of SALT as the college's uniform:
-a program can add its own patch, but it's still the same uniform.
+**For the next few months, designers build HTML only** (Wes's decision,
+December 11, 2026). The program CSS and JavaScript that started on
+December 8 is paused until the team is sure everything is connected,
+working, and understood. Think of it like a new crew in a shop: for now
+everyone builds with the approved parts (SALT components), and custom parts
+are made only in the practice bay (Development) until the sign-off process
+is ready.
 
-| Where | What can go there | Rules |
+| Where | Who | What goes there |
 | --- | --- | --- |
-| A program's pages (`programs/<program>/...`) | HTML pages, images, notes | Built from SALT components. No `<script>`, `<style>`, `<link>`, or `style="..."` in a page: styles and scripts go in the program's code files. |
-| A program's code (`programs/<program>/program.css` and `program.js`) | CSS and JavaScript that load only in that program's Canvas sub-account | **Only the program's designer** (or backup designer) changes them. SALT look and feel (`docs/salt-look-and-feel.md`): SALT's buttons, hover and focus states, intuitive to use; accessible (WCAG 2.2 AA); works on phones. The designer checks it, then **another designer approves every change** (`docs/accessibility-review.md`). |
-| A Development folder (`development/<name>/`) | Anything: any CSS, JavaScript, and look | Free range. Loads only in that person's Development sub-account. Only the owner changes it. |
-| The Student Lounges (`student-lounges/`) | Design, examples, CSS, and JavaScript | **Wes** owns them. They keep the SALT look and feel. |
-| SALT (`DTC-EdEx/DTC-Main-SALT`) | The shared CSS and JavaScript on every Canvas page | **Only Trae and Wes.** Designers send requests in Microsoft Teams, or propose program code, which Jodie reviews ("Moving program code into SALT" below). |
+| A program's Canvas pages | The program's designer | **HTML only**, built from the approved SALT components (the showcase, Heather's home page, Wes's Student Lounge). Claude gives the designer the HTML to paste into Canvas. No `<script>`, `<style>`, `<link>`, or `style="..."`. |
+| A program's folder here (`programs/<program>/`): saved pages, banners, profile notes, `program.css` / `program.js` | **Trae or Wes only, for now** | Designers send what should be saved to Trae or Wes in Microsoft Teams. `program.css` / `program.js` stay empty during this phase. |
+| A Development folder (`development/<name>/`) and its Development sub-account | **Its owner** (or Trae or Wes) | Free range: any HTML, CSS, and JavaScript, as long as it never puts student information or Canvas security at risk ("Development folders" below). |
+| Accent colors | Trae or Wes | The designer sends the program and color to Wes or Trae in Teams. They add it in `DTC-Main-SALT`, and it applies to every page in that program. |
+| The Student Lounges (`student-lounges/`) | **Wes** (or Trae) | Design, examples, CSS, and JavaScript. |
+| SALT (`DTC-EdEx/DTC-Main-SALT`) | **Only Trae and Wes** | Designers have read access, so Claude can read the showcase and README. Changes are requests in Teams. |
 
 - **SALT loads once, from the root account.** Never copy `salt.css` or
-  `salt.js` into a program, the Student Lounges, or a Development folder.
-- **Program code adds to SALT; it never replaces it.** It uses SALT's
-  `var(--salt-...)` colors so every program's colors still work, and it never
-  restyles Canvas's own menus, buttons, Gradebook, Quizzes, or Modules.
-- The **Team rules** check enforces this table and waits for the right
-  approvals ("Who can merge what" below).
+  `salt.js` into a program, the Student Lounges, a Development folder, or a
+  Canvas sub-account theme.
+- **No one uploads CSS or JavaScript to a program sub-account in Canvas.**
+  Program sub-accounts load only the two small loader files Trae or Wes put
+  there, which point to this repository.
+- The **Team rules** check enforces this ("Who can merge what" below). The
+  switch is `htmlOnlyPhase` in `.github/guard/people.json`.
+- When a designer asks for program CSS or JavaScript, say plainly that it's
+  paused for now, offer the closest SALT component, and offer to build the
+  idea in their Development folder or draft a request to Trae.
+- The planned next step is in "Coming later: the approval buddy process."
+  It is **not in effect yet**.
 
 ## What this repository is
 
@@ -83,28 +89,27 @@ and again after every review. It blocks merging until the rules below are
 met. Trae and Wes pass it. If the check fails, explain its message to the
 designer in plain words; never try to get around it.
 
+**While the HTML-only phase is on** (from December 11, 2026):
+
 | Change | Who decides |
 | --- | --- |
-| Pages, banners, and profile notes in the designer's **own** program | The designer merges it themselves |
-| The designer's **own** program's `program.css` / `program.js` | **Another designer** approves (any team member but the author), then the designer merges |
-| Pages in **another designer's** program | That program's **designer** approves |
-| `program.css` / `program.js` in **another designer's** program | Not allowed: only that program's designer changes it. Build it in your Development folder and share it with them. |
-| Any program's `home-page/` or `banners/` | **Heather** may merge it (she may add or change any program's banner); the program's designer is notified |
-| Any program's `student-lounge/` pages | **Keith** may merge them (built from Wes's design); the program's designer is notified |
+| `development/<name>/` | Only its **owner** merges it (or Trae or Wes) |
+| Anything under `programs/` (pages, home pages, Student Lounge pages, banners, profile notes, `program.css` / `program.js`, loaders) | **Trae or Wes.** Designers send it in Teams |
 | `student-lounges/` (design, examples, code, lounge banners) | **Wes** (or Trae) |
-| `development/<name>/` | Only its **owner** (or Trae or Wes) |
-| Loader files (`canvas-upload/`), a program's "Colors" and "Program code" sections, adding a program | Trae or Wes |
-| Team files (`CLAUDE.md`, `.github/`, `docs/`, `templates/`, `tools/`) | Trae or Wes |
+| Team files (`CLAUDE.md`, `README.md`, `.github/`, `docs/`, `templates/`, `tools/`) | Trae or Wes |
 | Anything in `DTC-Main-SALT` (CSS, JavaScript, examples, colors) | Trae or Wes; designers send requests |
 
-A program's designer (and backup designer) comes from the "Designer" lines in
-its `CLAUDE.md`. Approvals need the person's GitHub username in
-`.github/guard/people.json`. **Until someone has a GitHub username there,
-they can't approve in GitHub:** they check the change and tell Trae or Wes in
-Microsoft Teams, and Trae or Wes merge it.
+So in a designer's session, Claude opens pull requests here **only for the
+designer's own Development folder.** For program work, Claude gives the
+designer the HTML (and any profile notes) to paste into Canvas or send to
+Trae or Wes, and doesn't open a pull request.
 
-If a pull request would touch more than one program, say so plainly in it
-and list each program's designer.
+The check still holds the program rules for later (designers merging their
+own program's pages, another designer approving program code, Heather's home
+page and banner work, Keith's Student Lounge pages). They come back only when
+Trae or Wes turn `htmlOnlyPhase` off.
+
+Approvals need the person's GitHub username in `.github/guard/people.json`.
 
 ## Building a page on a topic (any designer)
 
@@ -121,13 +126,18 @@ students need to know or do, and their ideas for which SALT components to use.
    components shown there, with their markup copied exactly.
 3. If the designer's idea needs something SALT doesn't have, say so plainly
    and offer the closest existing component. If they still want it, offer two
-   ways: build it as **program code** for their own program ("Writing program
-   code" below), or send Trae a request for SALT ("Asking for a SALT
-   change"). Never put `<script>`, `<style>`, or `style="..."` in a page.
+   ways: try it in their **Development folder** ("Development folders"
+   below), or send Trae a request for SALT ("Asking for a SALT change").
+   Program code is paused, so never add new classes, and never put
+   `<script>`, `<style>`, or `style="..."` in a page.
 4. Wrap the page in `<div class="salt-page salt-program-<key>">`.
 5. For pictures, follow "Images in pages" (below).
-6. Save it as `programs/<program>/pages/<topic>.html` and list anything still
-   `[PLACEHOLDER]`.
+6. Write it to a file named `<topic>.html` (for example
+   `shop-safety-rules.html`) and send it to the designer to paste into the
+   Canvas HTML editor. List anything still `[PLACEHOLDER]`. In a designer's
+   session, don't save it under `programs/`: if it should be kept here, the
+   designer sends it to Trae or Wes. (Trae and Wes may save it as
+   `programs/<program>/pages/<topic>.html`.)
 7. Remind the designer: they are responsible for checking the page with the
    accessibility checker and UDOIT, and on a phone, before students see it.
    How much Canvas app testing it needs depends on the program's "Canvas
@@ -178,50 +188,17 @@ and caption) when a picture is replaced in the editor, but it keeps the frame.
    remember the URL pattern.
 
 
-## Writing program code (the program's designer)
+## Program code (paused)
 
-Each program's Canvas sub-account loads its own `program.css` and
-`program.js` from its folder, after SALT. The program's designer owns them.
+Each program's Canvas sub-account can load its own `program.css` and
+`program.js` from its folder, after SALT. **During the HTML-only phase these
+files stay empty, and only Trae or Wes change them.** No program sub-account
+gets CSS or JavaScript uploaded in Canvas either.
 
-1. Read the program's `CLAUDE.md` ("Program at a glance" and "Program code")
-   and `docs/salt-look-and-feel.md`. Follow both.
-2. **Try it first in the designer's Development folder** (below), so it can be
-   tested in Canvas before it reaches students. Their Development sub-account
-   is the test kitchen; the program is the restaurant.
-3. Build it to the program rules:
-   - SALT look and feel: colors and corners only from `var(--salt-...)`, so it
-     works in every program's colors.
-   - Every new class, `data-` attribute, and saved browser data starts with
-     `salt-pilot-`, and code acts only on pages that use its class.
-   - Accessible: keyboard only (Tab, Enter, Space, Esc), visible focus,
-     screen-reader labels, never color alone, reduced motion respected.
-   - Works on a phone; checked in the Canvas app as the program's "Canvas
-     mobile app" line says.
-   - Canvas removes `<button>`, `<input>`, and `<script>` from pages, so
-     author with `<div>`/`<span>` and let `program.js` make real controls,
-     like SALT does.
-   - Loads once, never copies SALT, never restyles Canvas or SALT's own
-     components.
-   - Run `node --check` on any JavaScript.
-4. **The designer checks it themselves** with `docs/accessibility-review.md`
-   (Canvas checker, UDOIT, a browser extension such as WAVE, axe DevTools,
-   or Accessibility Insights, keyboard, screen reader, zoom, phone, and the
-   Canvas app as the program needs). If they're unsure about anything, or
-   it's interactive in a way SALT isn't yet, suggest asking Jodie first.
-5. Open a pull request that changes `program.css` / `program.js` (and any
-   pages that use it). Fill in its template, including **the Canvas link
-   where the reviewer can test it**. Add the activity under "Program code →
-   Activities" in the program's `CLAUDE.md`.
-6. **Another designer reviews it** (any team member but the author): they
-   try it by keyboard and on a phone, then approve. The check waits for that
-   approval. Then the designer merges, and it's live in that program's
-   sub-account in about 10 minutes.
-
-Only a program's designer (or backup designer) changes its `program.css` /
-`program.js`. If someone else wants code in a program that isn't theirs,
-they build it in their Development folder and share it with that program's
-designer.
-
+If a designer asks for program code, explain that it's paused for now and
+why in one sentence: every program's code runs on every page in that
+program, so the team wants the review process in place first. Then offer the
+closest SALT component, the Development folder, or a SALT request.
 
 ## Development folders (everyone)
 
@@ -235,9 +212,21 @@ sub-account in Canvas. Folders: `heather`, `ixchel`, `jodie`, `keith`,
 - SALT's look isn't required, and pages there may use `<style>` and
   `style="..."`. Still: public repository (no student information), and never
   copy `salt.css` or `salt.js`.
-- Nothing moves from a Development folder into a program or SALT as-is: it's
-  rebuilt to the program rules, checked by the designer, and approved by
-  another designer first.
+- **Never put student information or Canvas security at risk**, even here.
+  Development code runs as whoever is signed in, including admins, so it
+  must not:
+  - read, change, or send anyone's grades, submissions, enrollments, or
+    other student data through the Canvas API (reading the signed-in
+    person's own course list or modules to build a page is fine);
+  - send anything to a website outside Canvas, or load scripts from
+    websites other than `dtc-edex.github.io` and the tools SALT already
+    loads;
+  - save passwords, tokens, or keys, or change Canvas's own menus, settings
+    pages, Gradebook, Quizzes, or Modules.
+  If an idea needs any of these, stop and have the designer ask Trae or Wes.
+- Nothing moves from a Development folder into a program or SALT as-is. For
+  now, the designer can show it to the team or send Trae a request. The
+  planned review is in "Coming later: the approval buddy process."
 
 
 ## Program profile session (any designer)
@@ -255,8 +244,11 @@ it in faster. Follow `docs/program-profiles.md`:
    "Page preferences," and
    add a dated line under "Decisions and notes." Describe students in
    general only, never a student's name or record.
-4. Read the notes back for the designer to correct, then open a pull request
-   the designer merges. Don't change other sections or other programs.
+4. Read the notes back for the designer to correct. During the HTML-only
+   phase, the designer can't save program folders: give them the finished
+   notes as a short message to send to Trae or Wes in Teams (Trae or Wes
+   save them in a pull request). Don't change other sections or other
+   programs.
 
 If a preference needs something SALT can't do yet (for example, a kind of
 component SALT doesn't have), record it, say so plainly, and point to "Asking for a SALT
@@ -294,10 +286,11 @@ How:
    about a single page. If you're unsure, it isn't worth saving.
 2. Replace a `[PLACEHOLDER]` or add to the existing text. If new information
    contradicts what's saved, ask the designer which is right.
-3. Put it in the same pull request as the work, and tell the designer in one
-   short line what you saved (for example: "I also saved in the Welding
-   profile that students mostly use phones in the shop"). They can correct
-   it before merging.
+3. In Trae's or Wes's sessions, put it in the same pull request as the
+   work. In a designer's session (HTML-only phase), don't open a pull
+   request: at the end, list what you'd save in one short message the
+   designer can send to Trae or Wes (for example: "Welding profile: students
+   mostly use phones in the shop").
 4. Change only the program being worked on. Never the "Colors" or "Program
    code" sections (the Team rules check blocks those).
 
@@ -334,8 +327,11 @@ page HTML (and maybe a screenshot) so the real links and text carry over.
    own, and keep each link's `data-salt-course-path` pattern where it applies.
 6. Never invent a link, image, or description. Anything missing stays
    `[PLACEHOLDER]` and is listed for the designer.
-7. Save as `programs/<program>/home-page/<course-code>.html` (for example
-   `tebp-2250.html`) and list what still needs checking.
+7. Write it to `<course-code>.html` (for example `tebp-2250.html`), send it
+   to the designer to paste into the course's Front Page, and list what
+   still needs checking. In a designer's session, don't save it under
+   `programs/`; the designer sends it to Trae or Wes, who save it in
+   `programs/<program>/home-page/`.
 
 
 ## Re-creating a Student Lounge (usually Keith)
@@ -356,8 +352,11 @@ and pastes the program's current Student Lounge pages (HTML, information, links,
 4. Banner: `data-salt-banner="<program folder>/student-lounge"`. SALT shows
    `student-lounges/banners/<program name>.png` if one was saved, otherwise
    the program banner. Put the program banner's address in the `<img src>`.
-5. Save each page in `programs/<program>/student-lounge/` using the example's
-   file names (`student-lounge.html`, `advising-and-support.html`, ...).
+5. Name each page with the example's file names (`student-lounge.html`,
+   `advising-and-support.html`, ...) and send them to the person to paste
+   into Canvas. In a designer's or Keith's session, don't save them under
+   `programs/`; they send them to Trae or Wes, who save them in
+   `programs/<program>/student-lounge/`.
 
 
 ## Updating a design everywhere (Heather or Wes)
@@ -371,9 +370,9 @@ and pastes the program's current Student Lounge pages (HTML, information, links,
   which load only in the Student Lounges sub-account. Wes changes it and
   merges it himself, keeping the SALT look and feel.
 
-After a design change merges, update the saved pages in every program's
-`home-page/` or `student-lounge/` folder to match, keeping each page's own
-links and text. Then the designer pastes the updated HTML into each course in
+After a design change merges, Trae or Wes update the saved pages in every
+program's `home-page/` or `student-lounge/` folder to match, keeping each
+page's own links and text. Then the designer pastes the updated HTML into each course in
 Canvas. Keeping every page saved in this repository is what makes a design
 update a single job instead of hundreds of copy-and-pastes.
 
@@ -393,23 +392,35 @@ write that message. Don't open a pull request into `DTC-Main-SALT` for them.
 2. A **description** of what should change, in plain words.
 3. A **screenshot** showing what needs to change.
 
-**An accent color for their program** (optional). The message includes the
-program, the color (a hex code like `#C8102E`, or the color's name from the
-program's brand palette), and that the program's lead instructor agreed.
+**An accent color for their program** (optional). The designer sends it to
+**Wes or Trae** in Teams. The message includes the program, the color (a hex
+code like `#C8102E`, or the color's name from the program's brand palette),
+and that the program's lead instructor agreed. Once they merge it in
+`DTC-Main-SALT`, it applies to every page in that program.
 
 Draft the message for the designer to copy, and remind them to attach the
 screenshot. Saving the request in the program's "Decisions and notes" (with
 the date) is fine; it isn't done until Trae says so.
 
-## Moving program code into SALT
+## Coming later: the approval buddy process (not in effect yet)
 
-When program code works well and other programs could use it, the designer
-can propose it for SALT: check **"Propose for SALT"** in the pull request,
-or send Trae the pull request link in Teams. **Jodie reviews every SALT
-proposal for accessibility** (SALT runs on every page at the college), then
-Trae or Wes decide. If they adopt it, they copy it into `DTC-Main-SALT` (`salt-pilot-`
-becomes `salt-`), add it to the showcase, and open a SALT pull request. Until
-then, it stays in the designer's program only.
+In a few months, the team **might** let designers add new components with
+the SALT look and feel to their own programs. Nothing here applies until
+Trae or Wes update this file and turn `htmlOnlyPhase` off. If a designer
+asks, describe it as planned, not current. The plan:
+
+1. The designer builds the component in their **Development** sub-account
+   and tests it for accessibility and on phones.
+2. They send the Canvas link to their **approval buddy** (another designer),
+   who checks that it looks and feels like SALT, is accessible, works on
+   phones, and is intuitive to use, then signs off.
+3. **Claude Code checks** that it doesn't clash with anything in
+   `DTC-Main-SALT`.
+4. The designer asks for it to be merged into **their program's folder**.
+   Jodie approves it, along with Trae or Wes.
+5. If the team thinks other programs could use it, it's presented to the
+   team, and **Wes or Trae** merge it into `DTC-Main-SALT`, as long as it
+   doesn't interfere with other code or features.
 
 ## Changes to core SALT (Trae or Wes)
 
@@ -427,9 +438,8 @@ then, it stays in the designer's program only.
    "Authoring rules" in that repository's README (for example, Canvas removes
    `<button>` and `<input>`, so components use `<div>` and `<span>`).
 2. **No `<script>`, `<style>`, `<link>`, or `style="..."` in a program
-   page.** Pages use SALT's classes and the program's own `salt-pilot-`
-   classes; styles and scripts go in `program.css` / `program.js`. (The Team
-   rules check blocks these. Development pages are the exception.)
+   page,** and no new classes: pages use only SALT's classes. (The Team rules
+   check blocks these. Development pages are the exception.)
 3. **Headings start at `<h2>`.** Canvas uses `<h1>` for the page title. Never
    skip a level (h2 → h4).
 4. **Every image needs meaningful `alt` text**, or `alt=""` if it is purely
@@ -486,11 +496,12 @@ then, it stays in the designer's program only.
    needs very different pages than a fully online one.
 4. **Keep the program profile up to date on your own.** See "Saving what
    you learn about a program" below. The designer doesn't have to ask.
-5. Work on a branch and open a pull request. Fill in the pull request
-   checklist honestly. The designer previews the page in a Canvas practice
-   course and runs the Canvas accessibility checker and UDOIT before merging.
-   Program code also needs another designer's approval.
-   Follow "Who can merge what" above.
+5. For program work in a designer's session, send the HTML file to the
+   designer to paste into Canvas (no pull request). They preview it in a
+   Canvas practice course on a computer and a phone and run the Canvas
+   accessibility checker and UDOIT before students see it. For a Development
+   folder, or in Trae's or Wes's sessions, work on a branch and open a pull
+   request. Follow "Who can merge what" above.
 
 
 ## Who does what
@@ -501,7 +512,7 @@ then, it stays in the designer's program only.
 | Trae Durtschi | LMS administrator, Inclusive Access; core SALT code |
 | Heather Andicochea | UX research and design; home page design for all programs |
 | Ixchel Padilla | Canvas support |
-| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions and reviews code proposed for SALT |
+| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions (and, once the approval buddy process starts, approves new program components) |
 | Keith Collinwood | Hybrid, Canvas support, Inclusive Access; builds each program's Student Lounge pages |
 | Stacie Gallagher | Faculty development |
 

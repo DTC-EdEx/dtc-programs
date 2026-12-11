@@ -10,11 +10,12 @@ playbook, so when someone moves on, the notes stay.
 
 ## How it fits together
 
-Designers build pages from SALT's components, and (since December 8, 2026)
-may add CSS and JavaScript for **their own programs**, as long as it keeps
-the SALT look and feel, is accessible, works on phones, and **another
-designer** has approved it. Everyone also has a free-range **Development** folder for
-trying anything.
+**For the next few months (from December 11, 2026), designers build HTML
+only:** pages made from SALT's approved components, pasted into Canvas.
+Program CSS and JavaScript are paused, and only Trae or Wes change program
+folders here. Everyone still has a free-range **Development** folder (and
+Development sub-account) for trying anything that doesn't put student
+information or Canvas security at risk.
 
 ```
 Canvas root account theme ──► SALT (DTC-Main-SALT)              every page, every sub-account
@@ -28,14 +29,13 @@ Canvas root account theme ──► SALT (DTC-Main-SALT)              every page
   (`DTC-Main-SALT`). She can also add or change the banner in any program.
 - **Wes** owns the Student Lounge design and code in `student-lounges/`.
   **Keith** builds each program's lounge pages from it.
-- **Designers check their own** pages and code for accessibility and phones,
-  and **another designer** approves every program CSS and JavaScript change.
-  **Jodie** is the accessibility expert to ask, and she reviews code proposed
-  for SALT ([accessibility-review.md](docs/accessibility-review.md)).
-- **Changes to SALT itself, and accent colors,** are requests to Trae in
-  Microsoft Teams (a link to the Canvas page, a description, and a
-  screenshot), or program code proposed for SALT, which Jodie reviews.
-  Trae or Wes make them.
+- **Designers check their own** pages for accessibility and phones. **Jodie**
+  is the accessibility expert to ask.
+- **Changes to SALT itself** are requests to Trae in Microsoft Teams (a link
+  to the Canvas page, a description, and a screenshot). **Accent colors**
+  go to Wes or Trae in Teams. Trae or Wes make them.
+- **Planned, not yet in effect:** an approval buddy process for new program
+  components (see `CLAUDE.md`).
 
 Guides:
 
@@ -61,7 +61,7 @@ programs/<program>/
     student-lounge/           Student Lounge (orientation course) pages
     pages/                    other pages, named by topic (e.g. shop-safety-rules.html)
     banners/                  program banner (welding.png) and course banners (tewg-1200.png)
-    program.css, program.js   the program's own code (loads only in its sub-account)
+    program.css, program.js   the program's own code (paused: empty for now)
     canvas-upload/            loader files uploaded once to the program's sub-account
 programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
 student-lounges/              Wes's Student Lounge design, code, and lounge banners
@@ -72,24 +72,18 @@ development/<name>/           each person's free-range Development folder
 
 ## Everyday workflow
 
-1. Open Claude Code on this repository and say which program you're working on,
-   what the page is about, and which SALT components you'd like to use.
-2. Claude reads the team `CLAUDE.md` and the program's `CLAUDE.md`, then builds
-   or edits the page on a branch from SALT's components (and the program's own
-   code, if it has some).
+1. Open Claude Code with `DTC-Main-SALT` and this repository, and say which
+   program you're working on, what the page is about, any special
+   instructions, and which SALT components you'd like to use.
+2. Claude reads the team `CLAUDE.md` and the program's `CLAUDE.md`, builds
+   the page from SALT's components only, and gives you the HTML file.
 3. **Preview:** paste the HTML into a practice course in Canvas. Check it on
    a computer and a phone, and in the Canvas mobile app as much as the
    program needs ("Canvas mobile app" in its "Program at a glance").
 4. Run the **Canvas accessibility checker** and **UDOIT**.
-5. Open a pull request and complete its checklist. The program's designer is
-   automatically notified.
-   - **Your own program:** merge it yourself.
-   - **Program CSS or JavaScript (your own program only):** wait for another
-     designer's approval first.
-   - **Home pages and banners:** Heather may merge in any program.
-     **Program Student Lounge pages:** Keith may merge.
-   - **Someone else's program otherwise:** wait for that designer's approval.
-6. Paste the final HTML into the real course.
+5. Paste the final HTML into the real course.
+6. To keep a page, banner, or profile note in this repository, send it to
+   Trae or Wes in Teams. (For now, only they change program folders.)
 
 ## Programs
 

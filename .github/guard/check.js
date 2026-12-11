@@ -9,6 +9,10 @@
  * GitHub API), and fails when a change breaks the team rules or still needs
  * someone's approval:
  *
+ *   - HTML-only phase (people.json "htmlOnlyPhase.on", from December 11,
+ *     2026): everything under programs/ is changed only by Trae or Wes.
+ *     Designers build HTML pages to paste into Canvas and change only their
+ *     own Development folder. The program rules below wait for when it's off.
  *   - programs/<program>/: pages (.html), images, notes (.md), and the
  *     program's own program.css and program.js.
  *       * Pages may not contain <script>, <style>, <link>, or style="..."
@@ -64,6 +68,7 @@ function isPerson(person) {
 var admins = (people.admins || []).map(lower);
 var isAdmin = admins.indexOf(author) !== -1;
 var roles = people.roles || {};
+var htmlOnlyPhase = !!(people.htmlOnlyPhase && people.htmlOnlyPhase.on);
 
 /* Who has approved: each reviewer's latest approve / changes-requested / dismissed review. */
 var approvedBy = {};
@@ -213,6 +218,13 @@ changed.forEach(function (file) {
     /* student-lounges/... : Wes */
     if (parts[0] === "student-lounges") {
         return block(file, "the Student Lounge design and code are changed by Wes (or Trae).");
+    }
+
+    /* HTML-only phase: program folders are Trae's and Wes's for now. */
+    if (parts[0] === "programs" && htmlOnlyPhase) {
+        return block(file, "for now (Wes's decision, December 11, 2026), only Trae or Wes change program folders. " +
+            "Designers build HTML pages to paste into Canvas, and try code in their own Development folder. " +
+            "To save a page or a profile note here, send it to Trae or Wes in Teams.");
     }
 
     /* programs/... */

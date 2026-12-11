@@ -35,10 +35,14 @@ you do changes a real game.
    every SALT component.
 3. **Change only this folder** in a Development session. Never another
    person's folder, a program, or `DTC-Main-SALT`.
-4. **Nothing moves to a program or to SALT as-is.** To use an idea in a
-   program, rebuild it to the program rules (SALT look and feel, accessible,
-   works on phones), check it yourself, and have another designer approve
-   it (`docs/accessibility-review.md`).
+4. **Never put student information or Canvas security at risk.** Code here
+   runs as whoever is signed in, admins included: no reading, changing, or
+   sending student data through the Canvas API, no sending anything outside
+   Canvas, and no changing Canvas's own menus or settings
+   (`docs/development.md`).
+5. **Nothing moves to a program or to SALT as-is.** For now (HTML-only
+   phase, December 11, 2026), ideas stay here; show them to the team or send
+   Trae a request.
 
 Helpful, not required: starting class names with `salt-pilot-` makes an idea
 easier to move into a program or SALT later.

@@ -1,3 +1,10 @@
+<!--
+HTML-only phase (from December 11, 2026): designers open pull requests here
+only for their own Development folder. Program folders (pages, home pages,
+Student Lounge pages, banners, profile notes, program code) are saved by
+Trae or Wes; send them what to save in Teams.
+-->
+
 ## What changed
 
 <!-- Which program, which page(s) or code, and why. -->
@@ -6,14 +13,14 @@
 banners or Keith's Student Lounge pages), its designer must approve. Only a
 program's designer changes its program.css / program.js. -->
 
-**Kind of change:** <!-- Page(s) only / Program CSS or JavaScript / Development folder -->
+**Kind of change:** <!-- Development folder / (Trae or Wes) program pages, notes, or banners -->
 
 **How much the Canvas app matters for this program:** <!-- critical / sometimes /
 rarely (from "Program at a glance" in the program's CLAUDE.md) -->
 
-## For program CSS or JavaScript: another designer reviews
+## For program CSS or JavaScript: another designer reviews (paused)
 
-<!-- Skip this section for pages only or a Development folder. Pick another
+<!-- Paused during the HTML-only phase. Skip this section for pages only or a Development folder. Pick another
 designer under "Reviewers" on the right. They try it and approve. Questions
 about accessibility: ask Jodie. -->
 
@@ -25,7 +32,7 @@ about accessibility: ask Jodie. -->
 - [ ] I ran my checks in `docs/accessibility-review.md`: Canvas checker, UDOIT, a browser extension (WAVE, axe DevTools, or Accessibility Insights), keyboard, screen reader, zoom
 - [ ] I tried it on a phone, and in the Canvas app as the program needs
 - [ ] `node --check` passes on `program.js`
-- [ ] **Propose for SALT:** other programs could use this. Jodie reviews it for accessibility, then Trae and Wes decide
+
 
 ## Checklist before merging
 
