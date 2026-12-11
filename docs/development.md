@@ -21,12 +21,17 @@ development/<name>/
 
 ## Working in your folder with Claude Code
 
-1. Start a Claude Code session on `DTC-EdEx/dtc-programs` and say:
-   "This is a Development session for <name>."
+1. Start a Claude Code session with **both** `DTC-EdEx/dtc-programs` and
+   `DTC-EdEx/DTC-Main-SALT`, and say: "This is a Development session for
+   <name>."
 2. Describe what you want to try. Claude builds it in your folder on a branch
    and opens a pull request.
-3. Merge it yourself. Wait about 10 minutes.
-4. Paste the practice page into a course in your Development sub-account and
+3. **Claude runs the SALT check** and tells you if SALT already has something
+   similar, or if anything you built could clash with SALT (for example, a
+   class name SALT already uses). Fix those before you show the idea to
+   anyone. The results are also in the pull request.
+4. Merge it yourself. Wait about 10 minutes.
+5. Paste the practice page into a course in your Development sub-account and
    try it.
 
 ## The few rules

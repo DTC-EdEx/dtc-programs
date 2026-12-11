@@ -231,6 +231,50 @@ sub-account in Canvas. Folders: `heather`, `ixchel`, `jodie`, `keith`,
   now, the designer can show it to the team or send Trae a request. The
   planned review is in "Coming later: the approval buddy process."
 
+### The SALT check (every Development session)
+
+Whenever a designer builds or changes a component, CSS, or JavaScript in
+their Development folder, check it against the current `DTC-Main-SALT`
+before the pull request, and tell the designer what you found in plain
+words. Think of it like a spell-checker that runs before anyone else reads
+the work. It helps the designer fix problems before showing the idea to
+another designer or the team, and long before Trae or Wes test anything in
+Beta.
+
+1. **Make sure SALT is in the session.** The check needs `DTC-Main-SALT`'s
+   `salt.css`, `salt.js`, `README.md`, and
+   `examples/salt-component-showcase.html`. If the session started without
+   it, say so and ask the designer to start a new session with both
+   repositories (designers have read access).
+2. **Already in SALT?** Compare what they built with the showcase and README.
+   If SALT already has the same or a very similar component, say so first,
+   name it, and show its markup. For example: "SALT already has flip cards
+   (`.salt-flip`), which do this. Want to try those first?" The designer
+   decides; it's a heads-up, not a block.
+3. **Possible clashes.** Look for anything that could break SALT or a SALT
+   page if this code ever loaded next to it:
+   - class names, `data-` attributes, IDs, or saved browser data that start
+     with `salt-` or match a SALT name (suggest `salt-pilot-` instead);
+   - CSS that restyles `.salt-` classes, SALT's `--salt-` color settings, or
+     plain tags (`p`, `h2`, `img`, `button`) for the whole page;
+   - JavaScript that listens on the whole page (`document`, `body`,
+     `window`) for the same keys or clicks SALT handles (Enter, Space, Esc,
+     arrows), or changes elements SALT already sets up;
+   - anything that copies, reloads, or replaces `salt.js` / `salt.css`, or
+     adds global variables SALT uses;
+   - pop-ups or overlays that could sit on top of SALT's lightbox or menus;
+   - the Development rules above (student data, outside websites, Canvas's
+     own pages).
+4. **Report it the same way every time**, at the end of the session and in
+   the pull request under "SALT check":
+   - ✅ **No clashes found**, or
+   - ⚠️ **Possible clash:** what, where (file and line), why it matters, and
+     the fix. Offer to make the fix.
+   - ℹ️ **Similar SALT component:** its name and where it is in the
+     showcase.
+   Be honest about limits: this is a reading of the code, not a test in
+   Canvas. The designer still tries it in their Development sub-account.
+
 
 ## Program profile session (any designer)
 
@@ -423,7 +467,7 @@ asks, describe it as planned, not current. The plan:
    who checks that it looks and feels like SALT, is accessible, works on
    phones, and is intuitive to use, then signs off.
 3. **Claude Code checks** that it doesn't clash with anything in
-   `DTC-Main-SALT`.
+   `DTC-Main-SALT` (the SALT check, run again on the final version).
 4. The designer asks for it to be merged into **their program's folder**.
    Jodie approves it, along with Trae or Wes.
 5. If the team thinks other programs could use it, it's presented to the
