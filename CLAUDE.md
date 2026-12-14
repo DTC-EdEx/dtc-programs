@@ -141,8 +141,21 @@ students need to know or do, and their ideas for which SALT components to use.
    session, don't save it under `programs/`: if it should be kept here, the
    designer sends it to Trae or Wes. (Trae and Wes may save it as
    `programs/<program>/pages/<topic>.html`.)
-7. Remind the designer: they are responsible for checking the page with the
+7. **Check text length.** Compare the text in fixed-size components (flip
+   cards, the image game) with the word guidance in "Text that doesn't fit"
+   in the `DTC-Main-SALT` README. SALT shrinks long text to a 10 pt minimum
+   and then makes it scroll, so nothing breaks, but full-size text reads
+   best. List any card over the "full size" count (for example: "Card 4's
+   definition is 52 words; on a phone it will shrink. About 30 reads
+   best.") and offer a shorter version. Don't shorten it without asking.
+8. Remind the designer: they are responsible for checking the page with the
    accessibility checker and UDOIT, and on a phone, before students see it.
+   **If the page puts one component inside another** (for example, flip
+   cards inside tabs, or a reveal table inside vertical tabs), say so
+   plainly: combined components get much narrower on a phone, so check that
+   page on a phone first. When a teacher or designer is signed in, SALT
+   outlines any text box that still doesn't fit in orange and adds a review
+   note at the top of the page; students never see it.
    How much Canvas app testing it needs depends on the program's "Canvas
    mobile app" line in "Program at a glance": **critical** means test every
    page in the app; **rarely** (for example, a computer-lab program) means a
