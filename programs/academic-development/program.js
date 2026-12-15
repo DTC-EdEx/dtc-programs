@@ -1,5 +1,5 @@
 /* =========================================================
-   Workplace Success and Academic Development — program JavaScript (program.js)
+   Academic Development (WKSK) — program JavaScript (program.js)
    Owner: Trae or Wes for now (HTML-only phase, 2026-12-11). Loads on EVERY Canvas page in this sub-account, in
    browsers and the Canvas app, after the main SALT theme.
    Applies to: its own .salt-pilot- activities.
@@ -11,7 +11,7 @@
 (function () {
     "use strict";
 
-    var KEY = "workplace-success-academic-development:program";
+    var KEY = "academic-development:program";
     window.DTCProgramLoaded = window.DTCProgramLoaded || {};
     if (window.DTCProgramLoaded[KEY]) {
         return; /* already loaded on this page */

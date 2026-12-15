@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** Two palettes: `salt-program-tees` (older name `salt-program-esthetician` still works) for Master Esthetician courses (primary `#617670`) and `salt-program-lash-brow` for Lash and Brow courses (primary `#476F95`).
+- **SALT program class:** Two palettes: `salt-program-tees` (older name `salt-program-esthetician` still works) for Master Esthetician courses (primary `#617670`) and `salt-program-telb` (older name `salt-program-lash-brow` still works) for Lash and Brow courses (primary `#476F95`).
 
 ## Program code (paused)
 

@@ -115,7 +115,7 @@ development/<name>/           each person's free-range Development folder
 | Welding Technology | `welding-technology` | Stacie Gallagher |
 | Commercial Driver's License Class A | `cdl-class-a` | Stacie Gallagher |
 | Practical Nursing | `practical-nursing` | Stacie Gallagher |
-| Workplace Success and Academic Development | `workplace-success-academic-development` | Stacie Gallagher |
+| Academic Development (WKSK) | `academic-development` | Stacie Gallagher |
 | Composite Technology | `composite-technology` | Stacie Gallagher |
 | Electrical Apprenticeship | `electrical-apprenticeship` | Trae Durtschi |
 | Plumbing Apprenticeship | `plumbing-apprenticeship` | Trae Durtschi |

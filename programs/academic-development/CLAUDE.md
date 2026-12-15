@@ -1,4 +1,4 @@
-# Workplace Success and Academic Development
+# Academic Development (WKSK)
 
 > Claude: read this before changing anything in this folder. Whenever you
 > learn something lasting about this program, save it in the section where it
@@ -6,7 +6,7 @@
 
 ## Program basics
 
-- **Program:** Workplace Success and Academic Development
+- **Program:** Academic Development (WKSK)
 - **Canvas sub-account:** [PLACEHOLDER: exact sub-account name]
 - **Designer:** Stacie Gallagher
 - **Backup designer:** [PLACEHOLDER]
@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-academic-development` (primary `#163969`). `salt-program-workplace-success` is the same colors.
+- **SALT program class:** `salt-program-wksk` (primary `#163969`). Older names `salt-program-academic-development` and `salt-program-workplace-success` still work.
 
 ## Program code (paused)
 
