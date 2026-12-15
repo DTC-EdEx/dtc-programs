@@ -173,11 +173,11 @@
 /programs/practical-nursing/banners/                          @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
 /programs/practical-nursing/student-lounge/                   @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
-# Workplace Success and Academic Development
-/programs/workplace-success-academic-development/             @STACIE-GITHUB-USERNAME
-/programs/workplace-success-academic-development/home-page/   @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/workplace-success-academic-development/banners/           @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/workplace-success-academic-development/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+# Academic Development (WKSK)
+/programs/academic-development/             @STACIE-GITHUB-USERNAME
+/programs/academic-development/home-page/   @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/academic-development/banners/           @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/academic-development/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Composite Technology
 /programs/composite-technology/                               @STACIE-GITHUB-USERNAME
@@ -388,6 +388,6 @@
 /programs/welding-technology/program.*                        @STACIE-GITHUB-USERNAME
 /programs/welding-technology/canvas-upload/                   @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
-# Workplace Success and Academic Development: program code (turned on 2026-12-08)
-/programs/workplace-success-academic-development/program.*    @STACIE-GITHUB-USERNAME
-/programs/workplace-success-academic-development/canvas-upload/ @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# Academic Development (WKSK): program code (turned on 2026-12-08)
+/programs/academic-development/program.*    @STACIE-GITHUB-USERNAME
+/programs/academic-development/canvas-upload/ @DurtschiDTCLSA @WES-GITHUB-USERNAME
