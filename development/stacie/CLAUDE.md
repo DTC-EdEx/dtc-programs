@@ -42,7 +42,7 @@ you do changes a real game.
    (`docs/development.md`).
 5. **Nothing moves to a program or to SALT as-is.** For now (HTML-only
    phase, December 11, 2026), ideas stay here; show them to the team or send
-   Trae a request.
+   Wes or Trae a request.
 
 Helpful, not required: starting class names with `salt-pilot-` makes an idea
 easier to move into a program or SALT later.

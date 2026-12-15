@@ -54,14 +54,14 @@ development/<name>/
 
 **For now, nothing moves from a Development folder into a program.**
 Designers build HTML only (December 11, 2026). You can show an idea to the
-team, or send Trae a request for SALT in Teams.
+team, or send Wes or Trae a request for SALT in Teams.
 
 Planned for later (not in effect yet): you test the component in your
 Development sub-account for accessibility and phones, your **approval
 buddy** (another designer) signs off, Claude Code checks that it doesn't
-clash with `DTC-Main-SALT`, and you ask for it to be merged into your
-program's folder (Jodie, plus Trae or Wes, approve). If the team thinks
-other programs could use it, Wes or Trae merge it into SALT. See "Coming
+clash with `DTC-Main-SALT`, and with your buddy's sign-off it's merged into
+your program's folder. If the team thinks other programs could use it, it
+goes into SALT only with Jodie's approval plus Wes's or Trae's. See "Coming
 later" in `CLAUDE.md`.
 
 ## Adding a folder for a new person (Trae or Wes)
