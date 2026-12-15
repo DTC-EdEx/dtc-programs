@@ -31,7 +31,7 @@ Canvas root account theme ──► SALT (DTC-Main-SALT)              every page
   **Keith** builds each program's lounge pages from it.
 - **Designers check their own** pages for accessibility and phones. **Jodie**
   is the accessibility expert to ask.
-- **Changes to SALT itself** are requests to Trae in Microsoft Teams (a link
+- **Changes to SALT itself** are requests to Wes or Trae in Microsoft Teams (a link
   to the Canvas page, a description, and a screenshot). **Accent colors**
   go to Wes or Trae in Teams. Trae or Wes make them.
 - **Planned, not yet in effect:** an approval buddy process for new program
@@ -139,6 +139,6 @@ which the Team rules check reads), this table, and `.github/CODEOWNERS`.
   it). Never add student information.
 - Changes to SALT itself (CSS, JavaScript, colors) are made by Trae or Wes in
   [DTC-Main-SALT](https://github.com/DTC-EdEx/DTC-Main-SALT). Designers send
-  requests to Trae in Microsoft Teams.
+  requests to Wes or Trae in Microsoft Teams.
 - Program and Student Lounge code adds to SALT and never copies it; SALT
   loads once, from the root account.

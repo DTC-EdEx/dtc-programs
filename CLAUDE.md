@@ -35,7 +35,7 @@ is ready.
   switch is `htmlOnlyPhase` in `.github/guard/people.json`.
 - When a designer asks for program CSS or JavaScript, say plainly that it's
   paused for now, offer the closest SALT component, and offer to build the
-  idea in their Development folder or draft a request to Trae.
+  idea in their Development folder or draft a request to Wes or Trae.
 - The planned next step is in "Coming later: the approval buddy process."
   It is **not in effect yet**.
 
@@ -130,7 +130,7 @@ students need to know or do, and their ideas for which SALT components to use.
 3. If the designer's idea needs something SALT doesn't have, say so plainly
    and offer the closest existing component. If they still want it, offer two
    ways: try it in their **Development folder** ("Development folders"
-   below), or send Trae a request for SALT ("Asking for a SALT change").
+   below), or send Wes or Trae a request for SALT ("Asking for a SALT change").
    Program code is paused, so never add new classes, and never put
    `<script>`, `<style>`, or `style="..."` in a page.
 4. Wrap the page in `<div class="salt-page salt-program-<key>">`.
@@ -241,7 +241,7 @@ sub-account in Canvas. Folders: `heather`, `ixchel`, `jodie`, `keith`,
     pages, Gradebook, Quizzes, or Modules.
   If an idea needs any of these, stop and have the designer ask Trae or Wes.
 - Nothing moves from a Development folder into a program or SALT as-is. For
-  now, the designer can show it to the team or send Trae a request. The
+  now, the designer can show it to the team or send Wes or Trae a request. The
   planned review is in "Coming later: the approval buddy process."
 
 ### The SALT check (every Development session)
@@ -446,8 +446,10 @@ SALT already loads on every Canvas page at the college.
 
 ## Asking for a SALT change (designers)
 
-Designers don't change SALT. They send **Trae a message in Microsoft Teams**,
-and Trae (or Wes) makes the change. When a designer asks for something SALT
+Designers don't change SALT. They send **Wes or Trae a message in Microsoft
+Teams**, and Wes or Trae make the change if it proves accessible, works on
+phones, and is useful for other programs. For now, Wes and Trae message
+Jodie in Teams about any accessibility concerns. When a designer asks for something SALT
 doesn't have, or wants to change how something looks or works, help them
 write that message. Don't open a pull request into `DTC-Main-SALT` for them.
 
@@ -465,14 +467,14 @@ and that the program's lead instructor agreed. Once they merge it in
 
 Draft the message for the designer to copy, and remind them to attach the
 screenshot. Saving the request in the program's "Decisions and notes" (with
-the date) is fine; it isn't done until Trae says so.
+the date) is fine; it isn't done until Wes or Trae say so.
 
 ## Coming later: the approval buddy process (not in effect yet)
 
-In a few months, the team **might** let designers add new components with
-the SALT look and feel to their own programs. Nothing here applies until
-Trae or Wes update this file and turn `htmlOnlyPhase` off. If a designer
-asks, describe it as planned, not current. The plan:
+In several months, designers will be able to make small changes to their own
+programs' CSS and JavaScript using SALT's look and feel. Nothing here applies
+until Trae or Wes update this file and turn `htmlOnlyPhase` off. If a
+designer asks, describe it as planned, not current. The plan:
 
 1. The designer builds the component in their **Development** sub-account
    and tests it for accessibility and on phones.
@@ -481,11 +483,17 @@ asks, describe it as planned, not current. The plan:
    phones, and is intuitive to use, then signs off.
 3. **Claude Code checks** that it doesn't clash with anything in
    `DTC-Main-SALT` (the SALT check, run again on the final version).
-4. The designer asks for it to be merged into **their program's folder**.
-   Jodie approves it, along with Trae or Wes.
+4. With the buddy's sign-off, it's merged into **their program's folder**
+   (`program.css` / `program.js`). The buddy's approval is the approval for
+   the designer's own program.
 5. If the team thinks other programs could use it, it's presented to the
-   team, and **Wes or Trae** merge it into `DTC-Main-SALT`, as long as it
-   doesn't interfere with other code or features.
+   team. Going into `DTC-Main-SALT` always needs **Jodie** plus **Wes or
+   Trae**, as long as it doesn't interfere with other code or features.
+
+When this starts, Jodie also becomes a required approver for **every** change
+to `DTC-Main-SALT`, including Wes's and Trae's. Until then, Wes and Trae
+merge SALT changes themselves and message Jodie in Teams about
+accessibility concerns.
 
 ## Changes to core SALT (Trae or Wes)
 
@@ -577,7 +585,7 @@ asks, describe it as planned, not current. The plan:
 | Trae Durtschi | LMS administrator, Inclusive Access; core SALT code |
 | Heather Andicochea | UX research and design; home page design for all programs |
 | Ixchel Padilla | Canvas support |
-| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions (and, once the approval buddy process starts, approves new program components) |
+| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions. Wes and Trae message her in Teams about SALT accessibility concerns. Once the approval buddy process starts, she approves every change to main SALT, along with Wes or Trae |
 | Keith Collinwood | Hybrid, Canvas support, Inclusive Access; builds each program's Student Lounge pages |
 | Stacie Gallagher | Faculty development |
 
