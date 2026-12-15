@@ -133,7 +133,11 @@ students need to know or do, and their ideas for which SALT components to use.
    below), or send Wes or Trae a request for SALT ("Asking for a SALT change").
    Program code is paused, so never add new classes, and never put
    `<script>`, `<style>`, or `style="..."` in a page.
-4. Wrap the page in `<div class="salt-page salt-program-<key>">`.
+4. Wrap the page in `<div class="salt-page salt-program-<code>">`, using the
+   class in the program's `CLAUDE.md`. Most programs use their course code
+   (for example `salt-program-tepl` for Plumbing, `salt-program-tewt` for
+   Welding). Older names like `salt-program-plumbing` still work on existing
+   pages, but new pages use the course code.
 5. For pictures, follow "Images in pages" (below).
 6. Write it to a file named `<topic>.html` (for example
    `shop-safety-rules.html`) and send it to the designer to paste into the

@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-nursing-assistant` (Nursing Assistant) or `salt-program-home-health` (Home Health Aide). Both use the same colors (primary `#5B72B3`).
+- **SALT program class:** `salt-program-tena` (older name `salt-program-nursing-assistant` still works) (Nursing Assistant) or `salt-program-tehh` (older name `salt-program-home-health` still works) (Home Health Aide). Both use the same colors (primary `#5B72B3`).
 
 ## Program code (paused)
 

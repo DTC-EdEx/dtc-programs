@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-composites` (primary `#45605F`)
+- **SALT program class:** `salt-program-tecm` (older name `salt-program-composites` still works) (primary `#45605F`)
 
 ## Program code (paused)
 

@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-practical-nursing` (primary `#104296`)
+- **SALT program class:** `salt-program-tepn` (older name `salt-program-practical-nursing` still works) (primary `#104296`)
 
 ## Program code (paused)
 

@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-plumbing`
+- **SALT program class:** `salt-program-tepl` (older name `salt-program-plumbing` still works)
 
 ## Program code (paused)
 

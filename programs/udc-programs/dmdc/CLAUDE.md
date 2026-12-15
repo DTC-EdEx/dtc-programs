@@ -93,7 +93,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-web-design` (primary `#113740`) (same colors as main-campus Web and Graphic Design)
+- **SALT program class:** `salt-program-tewg` (older name `salt-program-web-design` still works) (primary `#113740`) (same colors as main-campus Web and Graphic Design)
 
 ## Program code (paused)
 

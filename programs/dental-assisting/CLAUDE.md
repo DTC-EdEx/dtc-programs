@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-dental` (primary `#006D8F`)
+- **SALT program class:** `salt-program-tede` (older name `salt-program-dental` still works) (primary `#006D8F`)
 
 ## Program code (paused)
 

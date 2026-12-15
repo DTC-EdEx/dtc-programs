@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-emt` (EMT and Advanced EMT) or `salt-program-firefighter` (Firefighter). Both use the same colors (primary `#8B0000`).
+- **SALT program class:** `salt-program-teem` (older name `salt-program-emt` still works) (EMT and Advanced EMT) or `salt-program-teff` (older name `salt-program-firefighter` still works) (Firefighter). Both use the same colors (primary `#8B0000`).
 
 ## Program code (paused)
 

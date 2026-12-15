@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-information-technology` (Information Technology) or `salt-program-cybersecurity` (Networking and Cybersecurity). Both use the same colors (primary `#052E52`).
+- **SALT program class:** `salt-program-teit` for Information Technology and Networking and Cybersecurity (one sub-account, one set of colors, primary `#052E52`). Older names `salt-program-information-technology` and `salt-program-cybersecurity` still work.
 
 ## Program code (paused)
 
