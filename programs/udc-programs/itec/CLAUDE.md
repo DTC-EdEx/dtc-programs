@@ -93,7 +93,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-information-technology` (primary `#052E52`) (same colors as the main-campus program)
+- **SALT program class:** `salt-program-teit` (older name `salt-program-information-technology` still works) (primary `#052E52`) (same colors as the main-campus program)
 
 ## Program code (paused)
 

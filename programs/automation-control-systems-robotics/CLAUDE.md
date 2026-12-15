@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-automation` (Automation) or `salt-program-robotics` (Control System and Robotics). Both use the same colors (primary `#980000`).
+- **SALT program class:** `salt-program-team` (older name `salt-program-automation` still works) (Automation) or `salt-program-tece` (older name `salt-program-robotics` still works) (Control System and Robotics). Both use the same colors (primary `#980000`).
 
 ## Program code (paused)
 

@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-phlebotomy` (primary `#7D0614`)
+- **SALT program class:** `salt-program-teph` (older name `salt-program-phlebotomy` still works) (primary `#7D0614`)
 
 ## Program code (paused)
 

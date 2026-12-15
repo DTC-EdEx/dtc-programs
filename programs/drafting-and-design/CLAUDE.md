@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-drafting` (primary `#0072B2`)
+- **SALT program class:** `salt-program-tedr` (older name `salt-program-drafting` still works) (primary `#0072B2`)
 
 ## Program code (paused)
 

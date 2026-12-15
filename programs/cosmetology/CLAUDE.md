@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-cosmetology` (primary `#574C78`)
+- **SALT program class:** `salt-program-tecs` (older name `salt-program-cosmetology` still works) (primary `#574C78`)
 
 ## Program code (paused)
 

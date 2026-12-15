@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-diesel` (primary `#19413E`)
+- **SALT program class:** `salt-program-tedt` (older name `salt-program-diesel` still works) (primary `#19413E`)
 
 ## Program code (paused)
 

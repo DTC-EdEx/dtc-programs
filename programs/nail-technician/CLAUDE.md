@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-nail` (primary `#134F59`)
+- **SALT program class:** `salt-program-tent` (older name `salt-program-nail` still works) (primary `#134F59`)
 
 ## Program code (paused)
 

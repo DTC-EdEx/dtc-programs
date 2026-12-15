@@ -93,7 +93,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-culinary` (primary `#305C30`) (same colors as main-campus Culinary Arts)
+- **SALT program class:** `salt-program-teca` (older name `salt-program-culinary` still works) (primary `#305C30`) (same colors as main-campus Culinary Arts)
 
 ## Program code (paused)
 

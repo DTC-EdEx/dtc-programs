@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** Two palettes: `salt-program-data-technology` for Data Technology courses (primary `#172554`) and `salt-program-software` for Software Development courses (primary `#033666`, orange accent `#E66912`, shown as `#B1510E` so text stays readable).
+- **SALT program class:** Two palettes: `salt-program-data-technology` for Data Technology courses (primary `#172554`) and `salt-program-tesd` (older name `salt-program-software` still works) for Software Development courses (primary `#033666`, orange accent `#E66912`, shown as `#B1510E` so text stays readable).
 
 ## Program code (paused)
 

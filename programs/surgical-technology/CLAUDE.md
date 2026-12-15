@@ -96,7 +96,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-surgical` (primary `#5C74AB`)
+- **SALT program class:** `salt-program-tesu` (older name `salt-program-surgical` still works) (primary `#5C74AB`)
 
 ## Program code (paused)
 

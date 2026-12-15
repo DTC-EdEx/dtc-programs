@@ -93,7 +93,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-welding` (primary `#005DAA`) (same colors as the main-campus program)
+- **SALT program class:** `salt-program-tewt` (older name `salt-program-welding` still works) (primary `#005DAA`) (same colors as the main-campus program)
 
 ## Program code (paused)
 

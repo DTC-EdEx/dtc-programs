@@ -93,7 +93,7 @@ Program colors live in the main SALT repository, not here:
 program, with automatic contrast checks). Pages use them through a class on
 the page wrapper.
 
-- **SALT program class:** `salt-program-automotive` (primary `#5D232F`) (same colors as the main-campus program)
+- **SALT program class:** `salt-program-teau` (older name `salt-program-automotive` still works) (primary `#5D232F`) (same colors as the main-campus program)
 
 ## Program code (paused)
 
