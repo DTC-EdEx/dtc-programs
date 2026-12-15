@@ -53,23 +53,23 @@
 /programs/business/student-lounge/                            @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Manufacturing Technology
-/programs/manufacturing-technology/                           @IXCHEL-GITHUB-USERNAME
-/programs/manufacturing-technology/home-page/                 @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/manufacturing-technology/banners/                   @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/manufacturing-technology/student-lounge/            @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/manufacturing-technology/                           @ixchelpadilla
+/programs/manufacturing-technology/home-page/                 @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/manufacturing-technology/banners/                   @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/manufacturing-technology/student-lounge/            @ixchelpadilla @KEITH-GITHUB-USERNAME
 
 # Firefighter / EMT / Advanced EMT
-/programs/firefighter-emt-advanced-emt/                       @IXCHEL-GITHUB-USERNAME
-/programs/firefighter-emt-advanced-emt/home-page/             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/firefighter-emt-advanced-emt/banners/               @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/firefighter-emt-advanced-emt/student-lounge/        @IXCHEL-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/                       @ixchelpadilla
+/programs/firefighter-emt-advanced-emt/home-page/             @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/banners/               @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/student-lounge/        @ixchelpadilla @KEITH-GITHUB-USERNAME
 
 # UDC Programs
-/programs/udc-programs/                                       @IXCHEL-GITHUB-USERNAME
-/programs/udc-programs/home-page/                             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/banners/                               @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/*/home-page/                           @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/*/banners/                             @IXCHEL-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
+/programs/udc-programs/                                       @ixchelpadilla
+/programs/udc-programs/home-page/                             @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/udc-programs/banners/                               @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/udc-programs/*/home-page/                           @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/udc-programs/*/banners/                             @ixchelpadilla @HEATHER-GITHUB-USERNAME
 
 # Pharmacy Technician
 /programs/pharmacy-technician/                                @JODIE-GITHUB-USERNAME
@@ -209,7 +209,7 @@
 # Development folders: free range, loaded only in each person's Development
 # sub-account. Only the owner (or Trae or Wes) changes their own.
 /development/heather/                                         @HEATHER-GITHUB-USERNAME
-/development/ixchel/                                          @IXCHEL-GITHUB-USERNAME
+/development/ixchel/                                          @ixchelpadilla
 /development/jodie/                                           @JODIE-GITHUB-USERNAME
 /development/keith/                                           @KEITH-GITHUB-USERNAME
 /development/stacie/                                          @STACIE-GITHUB-USERNAME
@@ -269,7 +269,7 @@
 /programs/esthetician-brow-and-lash/canvas-upload/            @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # Firefighter / EMT / Advanced EMT: program code (turned on 2026-12-08)
-/programs/firefighter-emt-advanced-emt/program.*              @IXCHEL-GITHUB-USERNAME
+/programs/firefighter-emt-advanced-emt/program.*              @ixchelpadilla
 /programs/firefighter-emt-advanced-emt/canvas-upload/         @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # HVACR Technician: program code (turned on 2026-12-08)
@@ -285,7 +285,7 @@
 /programs/machining-technology/canvas-upload/                 @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # Manufacturing Technology: program code (turned on 2026-12-08)
-/programs/manufacturing-technology/program.*                  @IXCHEL-GITHUB-USERNAME
+/programs/manufacturing-technology/program.*                  @ixchelpadilla
 /programs/manufacturing-technology/canvas-upload/             @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # Medical Assistant: program code (turned on 2026-12-08)
@@ -325,59 +325,59 @@
 /programs/surgical-technology/canvas-upload/                  @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC (parent sub-account): program code (turned on 2026-12-08)
-/programs/udc-programs/program.*                              @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/program.*                              @ixchelpadilla
 /programs/udc-programs/canvas-upload/                         @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - Academic Development: program code (turned on 2026-12-08)
-/programs/udc-programs/academic-development/program.*         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/academic-development/program.*         @ixchelpadilla
 /programs/udc-programs/academic-development/canvas-upload/    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - AUTO: program code (turned on 2026-12-08)
-/programs/udc-programs/auto/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/auto/program.*                         @ixchelpadilla
 /programs/udc-programs/auto/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - CULA: program code (turned on 2026-12-08)
-/programs/udc-programs/cula/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/cula/program.*                         @ixchelpadilla
 /programs/udc-programs/cula/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - DMDC: program code (turned on 2026-12-08)
-/programs/udc-programs/dmdc/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/dmdc/program.*                         @ixchelpadilla
 /programs/udc-programs/dmdc/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - IAMT: program code (turned on 2026-12-08)
-/programs/udc-programs/iamt/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/iamt/program.*                         @ixchelpadilla
 /programs/udc-programs/iamt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - ITEC: program code (turned on 2026-12-08)
-/programs/udc-programs/itec/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/itec/program.*                         @ixchelpadilla
 /programs/udc-programs/itec/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - TEAM: program code (turned on 2026-12-08)
-/programs/udc-programs/team/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/team/program.*                         @ixchelpadilla
 /programs/udc-programs/team/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - TEBP: program code (turned on 2026-12-08)
-/programs/udc-programs/tebp/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/tebp/program.*                         @ixchelpadilla
 /programs/udc-programs/tebp/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - TECA: program code (turned on 2026-12-08)
-/programs/udc-programs/teca/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/teca/program.*                         @ixchelpadilla
 /programs/udc-programs/teca/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - TEIT: program code (turned on 2026-12-08)
-/programs/udc-programs/teit/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/teit/program.*                         @ixchelpadilla
 /programs/udc-programs/teit/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - TEMT: program code (turned on 2026-12-08)
-/programs/udc-programs/temt/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/temt/program.*                         @ixchelpadilla
 /programs/udc-programs/temt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - TEWG: program code (turned on 2026-12-08)
-/programs/udc-programs/tewg/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/tewg/program.*                         @ixchelpadilla
 /programs/udc-programs/tewg/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - WELD: program code (turned on 2026-12-08)
-/programs/udc-programs/weld/program.*                         @IXCHEL-GITHUB-USERNAME
+/programs/udc-programs/weld/program.*                         @ixchelpadilla
 /programs/udc-programs/weld/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # Web and Graphic Design: program code (turned on 2026-12-08)
