@@ -1,22 +1,44 @@
 <!--
 HTML-only phase (from December 11, 2026): designers open pull requests here
-only for their own Development folder. Program folders (pages, home pages,
-Student Lounge pages, banners, profile notes, program code) are saved by
-Trae or Wes; send them what to save in Teams.
+for their own Development folder and for program profile notes (a program's
+CLAUDE.md). Keith also saves Student Lounge pages. Other program pages,
+banners, and program code are saved by Trae or Wes; send them what to save
+in Teams.
+
+The Team rules check reads this description. For any change under
+programs/, fill in "About this change." For a page, also fill in the Canvas
+link and tick the testing boxes. Only the person who did the testing ticks
+them (Claude never ticks them for you). Editing this description runs the
+check again.
 -->
 
-## What changed
+## About this change
 
-<!-- Which program, which page(s) or code, and why. -->
+**Proposed by:** <!-- the designer who built or asked for this (their name) -->
 
-**Program:** <!-- If the program isn't yours (outside Heather's home pages and
-banners or Keith's Student Lounge pages), its designer must approve. Only a
-program's designer changes its program.css / program.js. -->
+**Program:** <!-- for example Cosmetology. For a Development folder, write "Development" -->
 
-**Kind of change:** <!-- Development folder / (Trae or Wes) program pages, notes, or banners -->
+**Kind of change:** <!-- page / home page / Student Lounge page / program notes / banner / Development folder -->
 
-**How much the Canvas app matters for this program:** <!-- critical / sometimes /
-rarely (from "Program at a glance" in the program's CLAUDE.md) -->
+**Canvas page link:** <!-- pages only: the link to the page in Canvas where it was built and tested, for example https://davistech.instructure.com/courses/12345/pages/shop-safety-rules -->
+
+**What changed and why:** <!-- one or two sentences -->
+
+## Testing (required for pages)
+
+<!-- How much the Canvas app matters comes from the program's "Canvas mobile
+app" line in "Program at a glance" (its CLAUDE.md). -->
+
+- [ ] Accessibility: the Canvas accessibility checker shows no issues
+- [ ] Accessibility: UDOIT shows no errors
+- [ ] Accessibility: it works with keyboard only (Tab, Enter, Space, Esc)
+- [ ] Mobile: I checked it on a phone
+- [ ] Mobile: I checked it in the Canvas app (or the program's app line says rarely)
+
+## Every change under programs/
+
+- [ ] No student information or personal details are in this change (no student names or stories, accommodations, grades, ID numbers, or instructor contact details beyond the program's public pages)
+- [ ] Pages use SALT components and classes only (no `<script>`, `<style>`, `<link>`, or `style="..."`)
 
 ## SALT check (Development folder)
 
@@ -26,26 +48,12 @@ already exists. Skip for practice pages that only use SALT components. -->
 
 ## For program CSS or JavaScript: another designer reviews (paused)
 
-<!-- Paused during the HTML-only phase. Skip this section for pages only or a Development folder. Pick another
-designer under "Reviewers" on the right. They try it and approve. Questions
-about accessibility: ask Jodie. -->
+<!-- Paused during the HTML-only phase. Skip this section for pages, notes,
+or a Development folder. Pick another designer under "Reviewers" on the
+right. They try it and approve. Questions about accessibility: ask Jodie. -->
 
-- **Canvas link where the reviewer can try it:** <!-- a page in your
-  Development sub-account (or a practice course) that uses this code -->
 - **What it does and how to use it:** <!-- one or two sentences, including
   how a keyboard user operates it -->
 - [ ] It follows `docs/salt-look-and-feel.md`: SALT's buttons, hover and focus states, only `var(--salt-...)` colors, `salt-pilot-` names
-- [ ] I ran my checks in `docs/accessibility-review.md`: Canvas checker, UDOIT, a browser extension (WAVE, axe DevTools, or Accessibility Insights), keyboard, screen reader, zoom
-- [ ] I tried it on a phone, and in the Canvas app as the program needs
+- [ ] I ran my checks in `docs/accessibility-review.md`: a browser extension (WAVE, axe DevTools, or Accessibility Insights), screen reader, zoom
 - [ ] `node --check` passes on `program.js`
-
-
-## Checklist before merging
-
-- [ ] Pages use SALT components and classes (no `<script>`, `<style>`, `<link>`, or `style="..."` in program pages)
-- [ ] I previewed it in a Canvas course on a computer and a phone
-- [ ] I checked it in the Canvas mobile app (required when the app is critical for this program)
-- [ ] It works with keyboard only (Tab, Enter, Space, Esc)
-- [ ] The Canvas accessibility checker shows no issues
-- [ ] UDOIT shows no errors
-- [ ] No student information is in this change

@@ -82,8 +82,14 @@ development/<name>/           each person's free-range Development folder
    program needs ("Canvas mobile app" in its "Program at a glance").
 4. Run the **Canvas accessibility checker** and **UDOIT**.
 5. Paste the final HTML into the real course.
-6. To keep a page, banner, or profile note in this repository, send it to
-   Trae or Wes in Teams. (For now, only they change program folders.)
+6. To keep a page or banner in this repository, send it to Trae or Wes in
+   Teams. (For now, only they save program pages.) **Program profile notes
+   are different:** Claude saves what it learns about a program in a pull
+   request you can merge for your own program (see
+   `docs/program-profiles.md`).
+7. Every pull request under `programs/` records who proposed it and which
+   program. A page also gives its Canvas link and the accessibility and
+   mobile testing boxes, ticked by the person who tested it.
 
 ## Programs
 

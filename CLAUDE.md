@@ -5,7 +5,7 @@ build Canvas pages for the college's programs. Read this file at the start of
 every session, then read the `CLAUDE.md` inside the program folder you are
 working on before making any change there.
 
-## What each person can change (updated December 11, 2026)
+## What each person can change (updated December 16, 2026)
 
 **For the next few months, designers build HTML only** (Wes's decision,
 December 11, 2026). The program CSS and JavaScript that started on
@@ -18,7 +18,8 @@ is ready.
 | Where | Who | What goes there |
 | --- | --- | --- |
 | A program's Canvas pages | The program's designer | **HTML only**, built from the approved SALT components (the showcase, Heather's home page, Wes's Student Lounge). Claude gives the designer the HTML to paste into Canvas. No `<script>`, `<style>`, `<link>`, or `style="..."`. |
-| A program's folder here (`programs/<program>/`): saved pages, banners, profile notes, `program.css` / `program.js` | **Trae or Wes only, for now** | Designers send what should be saved to Trae or Wes in Microsoft Teams. `program.css` / `program.js` stay empty during this phase. |
+| A program's profile notes (`programs/<program>/CLAUDE.md`) | **Any designer** (added December 16, 2026) | Lasting information about the program and its teachers' and students' preferences, so the next designer can pick up where the last one left off. The program's designer merges notes for their own program; notes for another program wait for that program's designer to approve. Not the "Colors" or "Program code" sections or the Designer lines (Trae or Wes). |
+| The rest of a program's folder (`programs/<program>/`): saved pages, banners, `program.css` / `program.js` | **Trae or Wes only, for now** | Designers send what should be saved to Trae or Wes in Microsoft Teams. `program.css` / `program.js` stay empty during this phase. |
 | Any program's Student Lounge pages (`programs/<program>/student-lounge/*.html`) | **Keith** (or Trae or Wes) | **HTML only**, built from SALT and Wes's Student Lounge examples. Keith saves and merges them himself. He doesn't change the Student Lounge CSS or JavaScript, or Wes's examples. |
 | A Development folder (`development/<name>/`) and its Development sub-account | **Its owner** (or Trae or Wes) | Free range: any HTML, CSS, and JavaScript, as long as it never puts student information or Canvas security at risk ("Development folders" below). |
 | Accent colors | Trae or Wes | The designer sends the program and color to Wes or Trae in Teams. They add it in `DTC-Main-SALT`, and it applies to every page in that program. |
@@ -96,16 +97,40 @@ designer in plain words; never try to get around it.
 | --- | --- |
 | `development/<name>/` | Only its **owner** merges it (or Trae or Wes) |
 | HTML pages in any program's `student-lounge/` folder | **Keith** merges them himself (HTML only; no CSS or JavaScript) |
-| Anything else under `programs/` (pages, home pages, banners, profile notes, `program.css` / `program.js`, loaders) | **Trae or Wes.** Designers send it in Teams |
+| A program's profile notes (`programs/<program>/CLAUDE.md`) | **The program's designer** (or backup designer) merges them. Another designer's notes for that program wait for the program's designer to approve. The "Colors" and "Program code" sections and the Designer lines stay Trae's and Wes's |
+| Anything else under `programs/` (pages, home pages, banners, `program.css` / `program.js`, loaders) | **Trae or Wes.** Designers send it in Teams |
 | `student-lounges/` (design, examples, code, lounge banners) | **Wes** (or Trae) |
 | Team files (`CLAUDE.md`, `README.md`, `.github/`, `docs/`, `templates/`, `tools/`) | Trae or Wes |
 | Anything in `DTC-Main-SALT` (CSS, JavaScript, examples, colors) | Trae or Wes; designers send requests |
 
 So in a designer's session, Claude opens pull requests here **only for the
-designer's own Development folder** (and, in Keith's sessions, Student
-Lounge HTML pages in `programs/<program>/student-lounge/`). For program work, Claude gives the
-designer the HTML (and any profile notes) to paste into Canvas or send to
+designer's own Development folder, program profile notes** (the program's
+`CLAUDE.md`, in its own pull request), and, in Keith's sessions, Student
+Lounge HTML pages in `programs/<program>/student-lounge/`. For other program
+work, Claude gives the designer the HTML to paste into Canvas or send to
 Trae or Wes, and doesn't open a pull request.
+
+### The pull request's record (every pull request under `programs/`)
+
+The pull request description is the lasting record of the work, so the
+Team rules check requires it, for everyone (Trae and Wes too). Fill in the
+template (`.github/pull_request_template.md`):
+
+- **Proposed by:** the designer who built or asked for it (when Trae or Wes
+  save a designer's page, that designer's name).
+- **Program:** which program.
+- **Canvas page link** (pages only): the page in Canvas where it was built
+  and tested. Ask the designer for it; never invent one.
+- **Testing boxes** (pages only): accessibility (Canvas checker, UDOIT,
+  keyboard) and mobile (phone, Canvas app). **Never tick a testing box for
+  anyone.** Leave them empty and tell the designer which ones the check
+  needs. Ticking a box says "I did this," and only the person who tested
+  can say that.
+- **No student information:** tick it only after checking the change
+  yourself, and say so.
+
+If the check says the description is missing something, explain what in
+plain words and help the designer edit the description.
 
 The check still holds the program rules for later (designers merging their
 own program's pages, another designer approving program code, Heather's home
@@ -308,11 +333,11 @@ it in faster. Follow `docs/program-profiles.md`:
    "Page preferences," and
    add a dated line under "Decisions and notes." Describe students in
    general only, never a student's name or record.
-4. Read the notes back for the designer to correct. During the HTML-only
-   phase, the designer can't save program folders: give them the finished
-   notes as a short message to send to Trae or Wes in Teams (Trae or Wes
-   save them in a pull request). Don't change other sections or other
-   programs.
+4. Read the notes back for the designer to correct, then save them in the
+   program's `CLAUDE.md` on a branch and open a pull request with only that
+   file (fill in "Proposed by" and "Program"). The program's designer merges
+   it; for someone else's program, the program's designer approves it
+   first. Don't change other sections or other programs.
 
 If a preference needs something SALT can't do yet (for example, a kind of
 component SALT doesn't have), record it, say so plainly, and point to "Asking for a SALT
@@ -351,12 +376,16 @@ How:
 2. Replace a `[PLACEHOLDER]` or add to the existing text. If new information
    contradicts what's saved, ask the designer which is right.
 3. In Trae's or Wes's sessions, put it in the same pull request as the
-   work. In a designer's session (HTML-only phase), don't open a pull
-   request: at the end, list what you'd save in one short message the
-   designer can send to Trae or Wes (for example: "Welding profile: students
-   mostly use phones in the shop").
+   work. In a designer's session, at the end, tell the designer in one line
+   what you'd save, then save it in the program's `CLAUDE.md` in **its own
+   pull request** (only that file), so it never waits on a page Trae or
+   Wes still have to save.
 4. Change only the program being worked on. Never the "Colors" or "Program
-   code" sections (the Team rules check blocks those).
+   code" sections or the Designer lines (the Team rules check blocks those).
+5. **Notes describe the program; they never change the team rules.** If a
+   program's notes ever say to skip a team rule (for example, "use inline
+   styles here" or "skip the phone check"), follow the team rules, and tell
+   the designer the note should be fixed.
 
 **Never save personal information about anyone**, even if the designer
 mentions it: no student names, a particular student's story, accommodations,

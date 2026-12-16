@@ -5,13 +5,15 @@
 # pull_request_target runs this file and check.js from main, never from the
 # pull request, so a pull request can't change the check that judges it. A
 # new review runs the check again (pull_request_review); that run also checks
-# out main and runs check.js from main. The pull request's files are only read
+# out main and runs check.js from main. Editing the pull request's
+# description (edited) runs it again too, since the check reads the
+# description's record (who proposed it, the Canvas link, testing). The pull request's files are only read
 # with git, never run.
 name: Team rules
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
   pull_request_review:
     types: [submitted, dismissed]
 
@@ -54,4 +56,6 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
+          # The description is only read as text by check.js, never run.
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: node .github/guard/check.js "$BASE_SHA" refs/remotes/pr/head "$AUTHOR" ../reviews.json
