@@ -2,8 +2,9 @@
 
 > **Paused for now (December 11, 2026).** Designers build HTML only for the
 > next few months, so no one writes program CSS or JavaScript. This page is
-> kept for when program code comes back (see "Coming later: the approval
-> buddy process" in `CLAUDE.md`). Page checks still apply to every page.
+> kept in case program code comes back. Page checks still apply to every
+> page, and designers use these checks to test a new component before
+> proposing it for SALT (see "Proposing a new SALT component" in `CLAUDE.md`).
 
 Any CSS or JavaScript written for Canvas must look and behave like SALT. That
 covers each program's code (`program.css` / `program.js`), Wes's Student

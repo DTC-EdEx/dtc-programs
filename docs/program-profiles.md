@@ -93,9 +93,8 @@ fastest way to fill in a new program.
   bit of program code is checked in the Canvas app; "rarely" means a quick
   phone check is enough.
 - Uses SALT's components first. If a preference needs something SALT doesn't
-  have, the program's designer can build it as program code (accessible,
-  SALT look, approved by another designer; see `docs/accessibility-review.md`) or ask
-  Trae for a SALT change.
+  have, the designer can propose a new SALT component (see "Proposing a new
+  SALT component" in `CLAUDE.md`).
 - Never saves personal information: no student names, a particular
   student's story, accommodations, grades, or anything from a student
   record. It turns these into general statements ("some students struggle
