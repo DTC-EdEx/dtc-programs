@@ -483,8 +483,9 @@ SALT already loads on every Canvas page at the college.
 
 Designers don't change SALT. They send **Wes or Trae a message in Microsoft
 Teams**, and Wes or Trae make the change if it proves accessible, works on
-phones, and is useful for other programs. For now, Wes and Trae message
-Jodie in Teams about any accessibility concerns. A **new component** (not a
+phones, and is useful for other programs. **Every change to SALT needs
+Jodie's approval** plus Trae's or Wes's (December 16, 2026), so a request
+also waits for her review. A **new component** (not a
 fix or tweak) goes through "Proposing a new SALT component" below instead.
 When a designer asks for something SALT
 doesn't have, or wants to change how something looks or works, help them
@@ -546,8 +547,8 @@ something new, it probably helps other programs too, so it goes into
 6. **Trae or Wes merge it into `DTC-Main-SALT`.** Designers have read
    access only, so Trae or Wes bring it over from the Development folder:
    renaming `salt-pilot-` to `salt-`, adding it to the showcase and README,
-   and testing in Beta if needed. Wes and Trae message Jodie in Teams about
-   any accessibility concerns.
+   and testing in Beta if needed. Jodie approves it in that pull request
+   (she approves every SALT change), along with Trae or Wes.
 
 Never open a pull request into `DTC-Main-SALT` for a designer, and never
 move a proposal into a program folder (program code stays paused).
@@ -642,7 +643,7 @@ move a proposal into a program folder (program code stays paused).
 | Trae Durtschi | LMS administrator, Inclusive Access; core SALT code |
 | Heather Andicochea | UX research and design; home page design for all programs |
 | Ixchel Padilla | Canvas support |
-| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions. Wes and Trae message her in Teams about SALT accessibility concerns, including new components proposed at team meetings |
+| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions, and approves every change to `DTC-Main-SALT` (with Trae or Wes) |
 | Keith Collinwood | Hybrid, Canvas support, Inclusive Access; builds each program's Student Lounge pages |
 | Stacie Gallagher | Faculty development |
 

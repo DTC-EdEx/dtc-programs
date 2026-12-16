@@ -23,8 +23,8 @@ plate.
 | --- | --- |
 | **The program's designer** | Builds the pages and the program's `program.css` / `program.js` (only their own programs). Runs every check below before asking for a review. |
 | **Another designer** (any team member except the author) | Reviews and approves program code changes. Opens the Canvas link and tries it, by keyboard and on a phone. |
-| **Jodie Ward** | Answers questions. Reviews code **proposed for SALT**, because SALT runs on every page at the college. May spot-check a few merged changes each month. |
-| **Trae or Wes** | Decide whether to adopt a SALT proposal, after Jodie's review. |
+| **Jodie Ward** | Answers questions. **Approves every change to SALT** (since December 16, 2026), because SALT runs on every page at the college. |
+| **Trae or Wes** | Decide whether to adopt a SALT proposal, and write or approve every SALT change along with Jodie. |
 
 Pages built only from SALT components need no reviewer: SALT's components
 were already checked, so the designer's own checks are enough.
