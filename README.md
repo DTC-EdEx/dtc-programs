@@ -34,8 +34,10 @@ Canvas root account theme ──► SALT (DTC-Main-SALT)              every page
 - **Changes to SALT itself** are requests to Wes or Trae in Microsoft Teams (a link
   to the Canvas page, a description, and a screenshot). **Accent colors**
   go to Wes or Trae in Teams. Trae or Wes make them.
-- **Planned, not yet in effect:** an approval buddy process for new program
-  components (see `CLAUDE.md`).
+- **New components** for SALT (rare): the designer builds and tests it in
+  their Development sub-account, presents it at a team meeting, makes the
+  team's changes, and Trae or Wes merge it into `DTC-Main-SALT` (see
+  "Proposing a new SALT component" in `CLAUDE.md`).
 
 Guides:
 

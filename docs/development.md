@@ -56,13 +56,22 @@ development/<name>/
 Designers build HTML only (December 11, 2026). You can show an idea to the
 team, or send Wes or Trae a request for SALT in Teams.
 
-Planned for later (not in effect yet): you test the component in your
-Development sub-account for accessibility and phones, your **approval
-buddy** (another designer) signs off, Claude Code checks that it doesn't
-clash with `DTC-Main-SALT`, and with your buddy's sign-off it's merged into
-your program's folder. If the team thinks other programs could use it, it
-goes into SALT only with Jodie's approval plus Wes's or Trae's. See "Coming
-later" in `CLAUDE.md`.
+**A new component for SALT** (Wes and Trae, December 16, 2026): if a page
+really needs something SALT doesn't have, it probably helps other programs
+too, so it's proposed for `DTC-Main-SALT`:
+
+1. Claude checks whether SALT already has something that works, and asks
+   what the learner does with it and which programs could use it.
+2. You build it here with `salt-pilot-` names; Claude runs the SALT check.
+3. You test it here for accessibility and phones (`docs/accessibility-review.md`).
+4. You send Wes or Trae the proposal in Teams (Claude drafts it) to put it on
+   the next team meeting agenda.
+5. You present it, the team suggests changes, and you make them here.
+6. Trae or Wes bring it into `DTC-Main-SALT` and merge it.
+
+This should be rare. Small fixes to existing components are just a Teams
+message. There's no approval buddy process for now. See "Proposing a new
+SALT component" in `CLAUDE.md`.
 
 ## Adding a folder for a new person (Trae or Wes)
 

@@ -37,8 +37,10 @@ is ready.
 - When a designer asks for program CSS or JavaScript, say plainly that it's
   paused for now, offer the closest SALT component, and offer to build the
   idea in their Development folder or draft a request to Wes or Trae.
-- The planned next step is in "Coming later: the approval buddy process."
-  It is **not in effect yet**.
+- **New components** a designer wants go through "Proposing a new SALT
+  component": test, present at a team meeting, then Trae or Wes merge them
+  into `DTC-Main-SALT`. There is no approval buddy process (December 16,
+  2026).
 
 ## What this repository is
 
@@ -269,9 +271,9 @@ sub-account in Canvas. Folders: `heather`, `ixchel`, `jodie`, `keith`,
   - save passwords, tokens, or keys, or change Canvas's own menus, settings
     pages, Gradebook, Quizzes, or Modules.
   If an idea needs any of these, stop and have the designer ask Trae or Wes.
-- Nothing moves from a Development folder into a program or SALT as-is. For
-  now, the designer can show it to the team or send Wes or Trae a request. The
-  planned review is in "Coming later: the approval buddy process."
+- Nothing moves from a Development folder into a program or SALT as-is. A
+  new component goes through "Proposing a new SALT component" (team meeting,
+  then Trae or Wes merge it into `DTC-Main-SALT`).
 
 ### The SALT check (every Development session)
 
@@ -280,7 +282,7 @@ their Development folder, check it against the current `DTC-Main-SALT`
 before the pull request, and tell the designer what you found in plain
 words. Think of it like a spell-checker that runs before anyone else reads
 the work. It helps the designer fix problems before showing the idea to
-another designer or the team, and long before Trae or Wes test anything in
+the team, and long before Trae or Wes test anything in
 Beta.
 
 1. **Make sure SALT is in the session.** The check needs `DTC-Main-SALT`'s
@@ -482,7 +484,9 @@ SALT already loads on every Canvas page at the college.
 Designers don't change SALT. They send **Wes or Trae a message in Microsoft
 Teams**, and Wes or Trae make the change if it proves accessible, works on
 phones, and is useful for other programs. For now, Wes and Trae message
-Jodie in Teams about any accessibility concerns. When a designer asks for something SALT
+Jodie in Teams about any accessibility concerns. A **new component** (not a
+fix or tweak) goes through "Proposing a new SALT component" below instead.
+When a designer asks for something SALT
 doesn't have, or wants to change how something looks or works, help them
 write that message. Don't open a pull request into `DTC-Main-SALT` for them.
 
@@ -502,31 +506,51 @@ Draft the message for the designer to copy, and remind them to attach the
 screenshot. Saving the request in the program's "Decisions and notes" (with
 the date) is fine; it isn't done until Wes or Trae say so.
 
-## Coming later: the approval buddy process (not in effect yet)
+## Proposing a new SALT component (designers)
 
-In several months, designers will be able to make small changes to their own
-programs' CSS and JavaScript using SALT's look and feel. Nothing here applies
-until Trae or Wes update this file and turn `htmlOnlyPhase` off. If a
-designer asks, describe it as planned, not current. The plan:
+**Decided by Wes and Trae, December 16, 2026.** There is no approval buddy
+process (it may come back later). When a designer believes a page needs
+something new, it probably helps other programs too, so it goes into
+`DTC-Main-SALT` for everyone, not into one program's code. This should be
+**rare**: SALT stays a small, steady library, not a stream of tweaks.
 
-1. The designer builds the component in their **Development** sub-account
-   and tests it for accessibility and on phones.
-2. They send the Canvas link to their **approval buddy** (another designer),
-   who checks that it looks and feels like SALT, is accessible, works on
-   phones, and is intuitive to use, then signs off.
-3. **Claude Code checks** that it doesn't clash with anything in
-   `DTC-Main-SALT` (the SALT check, run again on the final version).
-4. With the buddy's sign-off, it's merged into **their program's folder**
-   (`program.css` / `program.js`). The buddy's approval is the approval for
-   the designer's own program.
-5. If the team thinks other programs could use it, it's presented to the
-   team. Going into `DTC-Main-SALT` always needs **Jodie** plus **Wes or
-   Trae**, as long as it doesn't interfere with other code or features.
+- **A small fix or tweak to an existing component** (a bug, a size, a
+  wording): use "Asking for a SALT change" above (a Teams message to Wes or
+  Trae). No team meeting needed.
+- **A new component, or a big change to how one works:** follow these steps.
 
-When this starts, Jodie also becomes a required approver for **every** change
-to `DTC-Main-SALT`, including Wes's and Trae's. Until then, Wes and Trae
-merge SALT changes themselves and message Jodie in Teams about
-accessibility concerns.
+1. **Check SALT first.** Run step 2 of the SALT check: if an existing
+   component (or two used together) does the job, say so and show it. Ask
+   the designer two questions and write the answers down:
+   - **What does the learner do with it?** It should make the learner
+     decide something, reveal information step by step, get feedback, or
+     practice a skill, not just look nice or hide text behind a click.
+   - **Which other programs could use it?** Name a few.
+   If neither answer is clear, suggest waiting until more pages need it.
+2. **Build it in the designer's Development folder**, with `salt-pilot-`
+   names, and run the full SALT check before the pull request.
+3. **The designer tests it** in their Development sub-account, using
+   `docs/accessibility-review.md`: the Canvas accessibility checker, UDOIT,
+   keyboard only, a screen reader, zoom to 200% and 400%, a phone, and the
+   Canvas app. Never say a test was done for them.
+4. **Draft the proposal** for the designer to send Wes or Trae in Teams,
+   asking to put it on the next team meeting agenda. It includes:
+   - the **Canvas link** to it in their Development sub-account;
+   - **what it does** and the learner's answer from step 1;
+   - **which programs** could use it;
+   - **what they tested** (from step 3) and the **SALT check** result;
+   - a **screenshot** on a computer and on a phone.
+5. **The team meeting.** The designer presents it, and the team suggests
+   changes. Afterward, help the designer make the changes in their
+   Development folder, run the SALT check again, and retest.
+6. **Trae or Wes merge it into `DTC-Main-SALT`.** Designers have read
+   access only, so Trae or Wes bring it over from the Development folder:
+   renaming `salt-pilot-` to `salt-`, adding it to the showcase and README,
+   and testing in Beta if needed. Wes and Trae message Jodie in Teams about
+   any accessibility concerns.
+
+Never open a pull request into `DTC-Main-SALT` for a designer, and never
+move a proposal into a program folder (program code stays paused).
 
 ## Changes to core SALT (Trae or Wes)
 
@@ -618,7 +642,7 @@ accessibility concerns.
 | Trae Durtschi | LMS administrator, Inclusive Access; core SALT code |
 | Heather Andicochea | UX research and design; home page design for all programs |
 | Ixchel Padilla | Canvas support |
-| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions. Wes and Trae message her in Teams about SALT accessibility concerns. Once the approval buddy process starts, she approves every change to main SALT, along with Wes or Trae |
+| Jodie Ward | UDL and accessibility expert: answers designers' accessibility questions. Wes and Trae message her in Teams about SALT accessibility concerns, including new components proposed at team meetings |
 | Keith Collinwood | Hybrid, Canvas support, Inclusive Access; builds each program's Student Lounge pages |
 | Stacie Gallagher | Faculty development |
 
