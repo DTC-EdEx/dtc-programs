@@ -29,7 +29,13 @@ whoever builds the next page starts already knowing the class.
    `[PLACEHOLDER]`.
 4. Claude reads its notes back to you, fixes anything you correct, saves them
    in the program's `CLAUDE.md`, and opens a pull request. Merge it yourself
-   (it's your program).
+   if it's your program. For someone else's program, that program's designer
+   approves it first. (This works during the HTML-only phase too.)
+
+**Why this matters:** when a designer moves to other programs or leaves the
+college, the next person starts with everything the team learned: how the
+program uses Canvas, who its students are, and what its teachers and
+students prefer. Months of relearning become one read.
 
 You can run another session any time things change. Claude updates the
 profile and adds a dated line under "Decisions and notes."

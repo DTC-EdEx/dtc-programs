@@ -12,9 +12,19 @@
  *   - HTML-only phase (people.json "htmlOnlyPhase.on", from December 11,
  *     2026): everything under programs/ is changed only by Trae or Wes.
  *     Designers build HTML pages to paste into Canvas and change only their
- *     own Development folder. One exception: Keith (roles.studentLoungePages)
+ *     own Development folder. Two exceptions: Keith (roles.studentLoungePages)
  *     may save HTML pages in any program's student-lounge/ folder (no CSS or
- *     JavaScript). The program rules below wait for when it's off.
+ *     JavaScript), and any designer may update a program's profile notes
+ *     (its CLAUDE.md, added December 16, 2026). The program's designer (or
+ *     backup designer) merges notes for their own program; notes for someone
+ *     else's program wait for that designer's approval. The "Colors" and
+ *     "Program code" sections and the Designer lines stay Trae's and Wes's.
+ *     The program rules below wait for when it's off.
+ *   - The pull request's description (from the template): every change under
+ *     programs/ says who proposed it, which program, and that it has no
+ *     student information. A page change also gives the Canvas page link and
+ *     ticks the accessibility and mobile testing boxes. This applies to
+ *     everyone, Trae and Wes included, because it's the record of the work.
  *   - programs/<program>/: pages (.html), images, notes (.md), and the
  *     program's own program.css and program.js.
  *       * Pages may not contain <script>, <style>, <link>, or style="..."
@@ -48,6 +58,8 @@ var base = process.argv[2];
 var head = process.argv[3];
 var author = String(process.argv[4] || "").toLowerCase();
 var reviewsFile = process.argv[5];
+/* The pull request's description, from the workflow (never run, only read). */
+var prBody = String(process.env.PR_BODY || "").replace(/<!--[\s\S]*?-->/g, "");
 if (!base || !head || !author) {
     console.error("Usage: node .github/guard/check.js <base-ref> <head-ref> <github-username> [reviews.json]");
     process.exit(2);
@@ -159,6 +171,29 @@ function programLockedSections(text) {
         .join("\n");
 }
 
+/* The "Designer" and "Backup designer" lines of a program CLAUDE.md. */
+function designerLines(text) {
+    if (text === null) return null;
+    return (text.match(/^- \*\*(Designer|Backup designer):\*\*.*$/gm) || []).join("\n");
+}
+
+/* A program's profile notes (its CLAUDE.md): checks shared by both phases. */
+function checkProgramNotes(file, oldText, newText) {
+    if (oldText === null || newText === null) {
+        block(file, "adding or removing a program is done by Trae or Wes.");
+        return false;
+    }
+    if (programLockedSections(oldText) !== programLockedSections(newText)) {
+        block(file, "the \"Colors\" and \"Program code\" sections are changed only by Trae or Wes.");
+        return false;
+    }
+    if (designerLines(oldText) !== designerLines(newText)) {
+        block(file, "the \"Designer\" and \"Backup designer\" lines decide who approves this program's changes, so only Trae or Wes change them.");
+        return false;
+    }
+    return true;
+}
+
 /* The program folder a path belongs to ("business", "udc-programs/weld"), from main. */
 var programCache = {};
 function programOf(parts) {
@@ -231,9 +266,22 @@ changed.forEach(function (file) {
                 /\.html?$/i.test(name) && isPerson(roles.studentLoungePages)) {
             return checkPage(file, newText);
         }
+        /* Exception: any designer updates a program's profile notes. */
+        if (phaseArea.length === 1 && name === "CLAUDE.md") {
+            if (!checkProgramNotes(file, oldText, newText)) return;
+            var noteDesigners = designersOf(phaseFolder);
+            if (noteDesigners.some(isPerson)) return; /* their own program: they merge it */
+            if (!noteDesigners.length) {
+                return block(file, "this program's CLAUDE.md doesn't name a designer listed in people.json yet, so Trae or Wes save its notes for now. Send them the notes in Teams.");
+            }
+            if (!noteDesigners.some(approvedByPerson)) {
+                need(noteDesigners[0], "notes for " + phaseFolder + " (" + noteDesigners.join(" or ") + " approves)");
+            }
+            return;
+        }
         return block(file, "for now (Wes's decision, December 11, 2026), only Trae or Wes change program folders. " +
             "Designers build HTML pages to paste into Canvas, and try code in their own Development folder. " +
-            "To save a page or a profile note here, send it to Trae or Wes in Teams.");
+            "To save a page here, send it to Trae or Wes in Teams. (Program profile notes, the program's CLAUDE.md, you can save yourself.)");
     }
 
     /* programs/... */
@@ -244,12 +292,7 @@ changed.forEach(function (file) {
         var area = inProgram.length > 1 ? inProgram[0] : "";
 
         if (inProgram.length === 1 && name === "CLAUDE.md") {
-            if (oldText === null || newText === null) {
-                return block(file, "adding or removing a program is done by Trae or Wes.");
-            }
-            if (programLockedSections(oldText) !== programLockedSections(newText)) {
-                return block(file, "the \"Colors\" and \"Program code\" sections are changed only by Trae or Wes.");
-            }
+            if (!checkProgramNotes(file, oldText, newText)) return;
         } else if (inProgram.length === 1 && (name === "program.css" || name === "program.js")) {
             var codeDesigners = designersOf(folder);
             if (!codeDesigners.some(isPerson)) {
@@ -287,6 +330,47 @@ changed.forEach(function (file) {
     block(file, "team files are changed only by Trae or Wes.");
 });
 
+/* The pull request's description: the record of who proposed it and how it
+   was tested. Required for every change under programs/, for everyone. */
+var missing = [];
+function field(label) {
+    var m = prBody.match(new RegExp("\\*\\*" + label + ":\\*\\*[ \\t]*([^\\n]*)", "i"));
+    return m ? m[1].trim() : "";
+}
+function filledIn(value) {
+    return !!value && !/PLACEHOLDER/i.test(value) && /[a-z0-9]/i.test(value);
+}
+function ticked(words) {
+    return prBody.split("\n").some(function (line) {
+        return /^\s*[-*]\s*\[[xX]\]/.test(line) && line.toLowerCase().indexOf(words.toLowerCase()) !== -1;
+    });
+}
+var programChanges = changed.filter(function (f) {
+    return f.split("/")[0] === "programs" && !/(^|\/)\.gitkeep$/.test(f);
+});
+var pageChanges = programChanges.filter(function (f) {
+    return /\.html?$/i.test(f) && fileAt(head, f) !== null;
+});
+if (programChanges.length) {
+    if (!filledIn(field("Proposed by"))) missing.push("**Proposed by:** the name of the designer who built or asked for this.");
+    if (!filledIn(field("Program"))) missing.push("**Program:** which program this is for.");
+    if (!ticked("No student information")) missing.push("Tick \"No student information or personal details are in this change.\"");
+}
+if (pageChanges.length) {
+    if (!/https:\/\/davistech(\.beta)?\.instructure\.com\/courses\/\d+\//i.test(field("Canvas page link"))) {
+        missing.push("**Canvas page link:** the link to the page in Canvas where it was built and tested (it starts with `https://davistech.instructure.com/courses/`).");
+    }
+    [
+        ["Canvas accessibility checker", "Accessibility: the Canvas accessibility checker shows no issues."],
+        ["UDOIT", "Accessibility: UDOIT shows no errors."],
+        ["keyboard only", "Accessibility: it works with keyboard only."],
+        ["on a phone", "Mobile: I checked it on a phone."],
+        ["in the Canvas app", "Mobile: I checked it in the Canvas app (or the program's app line says rarely)."]
+    ].forEach(function (box) {
+        if (!ticked(box[0])) missing.push("Tick \"" + box[1] + "\"");
+    });
+}
+
 var waitingLines = Object.keys(waiting).map(function (person) {
     var line = "- **" + person + "**: " + waiting[person].join("; ") + ".";
     if (person === ANOTHER) {
@@ -300,8 +384,14 @@ var waitingLines = Object.keys(waiting).map(function (person) {
 });
 
 var summary;
-if (problems.length || waitingLines.length) {
+if (problems.length || waitingLines.length || missing.length) {
     summary = "## Team rules check: not ready yet\n\n";
+    if (missing.length) {
+        summary +=
+            "The pull request's description is missing some of the record (edit the description at the top of the pull request; this check then runs again):\n\n" +
+            missing.map(function (m) { return "- " + m; }).join("\n") + "\n\n" +
+            "Only the person who did the testing ticks the testing boxes.\n\n";
+    }
     if (problems.length) {
         summary +=
             "This pull request by @" + author + " changes things the team rules keep for someone else:\n\n" +
@@ -318,4 +408,4 @@ if (problems.length || waitingLines.length) {
 }
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
-process.exit(problems.length || waitingLines.length ? 1 : 0);
+process.exit(problems.length || waitingLines.length || missing.length ? 1 : 0);
