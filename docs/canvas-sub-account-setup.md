@@ -25,6 +25,10 @@ then `udc-programs/program.*`, then its own `udc-programs/tewt/program.*`.
 
 Use the **same file** for the browser slot and the Mobile app slot.
 
+**One exception: UDC - TEMT.** It had its own code before SALT, with different
+CSS for the Canvas app, so it has three loader files. Follow the table in
+`programs/udc-programs/temt/CLAUDE.md`.
+
 ## One-time setup (root account admin)
 
 1. GitHub Pages is on for `DTC-EdEx/dtc-programs` (Settings → Pages → Deploy

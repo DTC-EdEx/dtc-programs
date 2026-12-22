@@ -244,6 +244,11 @@ Each program's Canvas sub-account can load its own `program.css` and
 files stay empty, and only Trae or Wes change them.** No program sub-account
 gets CSS or JavaScript uploaded in Canvas either.
 
+**Exception: code a sub-account already had.** When Trae or Wes switch a
+sub-account to the loaders, its existing CSS and JavaScript move into its
+folder unchanged, so current pages keep working (UDC - TEMT, December 22,
+2026). That code is not a pattern for new pages.
+
 If a designer asks for program code, explain that it's paused for now and
 why in one sentence: every program's code runs on every page in that
 program, so the team wants the review process in place first. Then offer the

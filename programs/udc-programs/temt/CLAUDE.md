@@ -95,24 +95,36 @@ the page wrapper.
 
 - **SALT program class:** `salt-program-temt` (older name `salt-program-machining` still works) (primary `#C44D00`) if ever needed. TEMT uses its own CSS and JavaScript for now, so it does not need SALT program colors yet.
 
-## Program code (paused)
+## Program code (existing code moved here)
 
 Turned on 2026-12-08, paused 2026-12-11 (HTML-only phase, Wes's decision).
 This program's sub-account loads `program.css` and `program.js` from this
-folder, after SALT. For now they stay empty and only Trae or Wes change
-them; pages use SALT components only. See "Program code (paused)" in the
+folder, after SALT. Unlike other programs, they are not empty: on 2026-12-22
+the code already running in the UDC - TEMT sub-account (the "DTC Canvas
+Theme", v45, class names starting with `dtcsg-`) was moved here unchanged, so
+existing pages keep working. Only Trae or Wes change it. New pages use SALT
+components only. See "Program code (paused)" in the
 team `CLAUDE.md`. Home page design stays in SALT (Heather), and Student
 Lounge code stays in `student-lounges/` (Wes).
 
-`canvas-upload/` holds the two loader files for the Canvas sub-account
-theme. Don't change them.
+The Canvas app uses its own CSS here, so `canvas-upload/` holds three loader
+files. Don't change them.
+
+| Canvas Theme Editor slot | Loader file | Code it loads |
+| --- | --- | --- |
+| CSS file | `program-theme.css` | `program.css` |
+| JavaScript file | `program-theme.js` | `program.js` |
+| Mobile app CSS file | `program-theme-mobile.css` | `program-mobile.css` |
+| Mobile app JavaScript file | none: leave as it is | |
 
 ### Activities
 
 List each one: what it does, which pages use it, the date it merged, and
 who approved it.
 
-- (none yet)
+- The DTC Canvas Theme v45: page layout, page navigator, drop-downs, flip
+  cards, image zoom, Quizlet cards, and the micrometer and caliper practice
+  tools. Existing code, moved 2026-12-22.
 
 ## Decisions and notes
 
