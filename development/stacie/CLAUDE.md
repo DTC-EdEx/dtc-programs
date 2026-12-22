@@ -55,7 +55,11 @@ SALT already has something similar or if anything could clash with SALT.
 
 List each idea: what it does and which practice page shows it.
 
-- (none yet)
+- **Faculty Development Program (FDP) components** (moved from Canvas
+  2026-12-22, unchanged): accordion, tabs, carousel, flip cards, knowledge
+  check, scenario, sorting and matching, click to reveal, and a Continue
+  button that shows a page in steps. Pages wrap them in `<div class="fdp">`,
+  and every class starts with `fdp-`, so nothing touches SALT or Canvas.
 
 ## Decisions and notes
 
