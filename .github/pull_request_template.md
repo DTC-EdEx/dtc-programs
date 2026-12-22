@@ -20,7 +20,7 @@ check again.
 
 **Kind of change:** <!-- page / home page / Student Lounge page / program notes / banner / Development folder -->
 
-**Canvas page link:** <!-- pages only: the link to the page in Canvas where it was built and tested, for example https://davistech.instructure.com/courses/12345/pages/shop-safety-rules -->
+**Canvas page link:** <!-- pages and program CSS or JavaScript: the link to the page in Canvas where it was built and tested, for example https://davistech.instructure.com/courses/12345/pages/shop-safety-rules -->
 
 **What changed and why:** <!-- one or two sentences -->
 
@@ -46,14 +46,19 @@ app" line in "Program at a glance" (its CLAUDE.md). -->
 found, ⚠️ possible clash (what, where, fix), or ℹ️ a similar SALT component
 already exists. Skip for practice pages that only use SALT components. -->
 
-## For program CSS or JavaScript: another designer reviews (paused)
+## For program CSS or JavaScript: Jodie approves, then Trae or Wes
 
-<!-- Paused during the HTML-only phase. Skip this section for pages, notes,
-or a Development folder. Pick another designer under "Reviewers" on the
-right. They try it and approve. Questions about accessibility: ask Jodie. -->
+<!-- Skip this section for pages, notes, or a Development folder. During the
+HTML-only phase only Trae or Wes open these. Fill in "Canvas page link" above
+so Jodie can try the component, and ask her under "Reviewers" first. -->
 
 - **What it does and how to use it:** <!-- one or two sentences, including
   how a keyboard user operates it -->
 - [ ] It follows `docs/salt-look-and-feel.md`: SALT's buttons, hover and focus states, only `var(--salt-...)` colors, `salt-pilot-` names
 - [ ] I ran my checks in `docs/accessibility-review.md`: a browser extension (WAVE, axe DevTools, or Accessibility Insights), screen reader, zoom
 - [ ] `node --check` passes on `program.js`
+
+**Only when Trae or Wes move a sub-account's old code into its folder** (no
+Canvas link or Jodie approval needed; leave empty for anything new):
+
+- [ ] Existing Canvas code, moved here unchanged

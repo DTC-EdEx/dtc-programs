@@ -4,384 +4,382 @@
 #   - a change to a program by anyone but its designer waits for the
 #     designer's approval (except Heather's home page and banner work, and
 #     Keith's Student Lounge pages, which they may merge in any program);
-#   - program CSS or JavaScript (program.css / program.js) is changed only by
-#     the program's designer and waits for another designer's approval. The
-#     author asks a reviewer in the pull request ("Reviewers").
+#   - program CSS or JavaScript (program.css / program.js) needs a Canvas link
+#     to the component, Jodie's approval, and then Trae's or Wes's
+#     (December 22, 2026). This covers Trae's and Wes's own program code too.
 # GitHub uses the LAST line that matches a file, so the more specific lines
 # list the program's designer again.
-#
-# TODO: replace each @NAME-GITHUB-USERNAME with the person's real username.
 
-*            @DurtschiDTCLSA @WES-GITHUB-USERNAME
-/CLAUDE.md   @DurtschiDTCLSA @WES-GITHUB-USERNAME
-/.github/    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+*            @DurtschiDTCLSA @Wes-Turner-DTC
+/CLAUDE.md   @DurtschiDTCLSA @Wes-Turner-DTC
+/.github/    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Nurse Assistant / Home Health Aide
-/programs/nurse-assistant-home-health-aide/                   @HEATHER-GITHUB-USERNAME
-/programs/nurse-assistant-home-health-aide/home-page/         @HEATHER-GITHUB-USERNAME
-/programs/nurse-assistant-home-health-aide/banners/           @HEATHER-GITHUB-USERNAME
-/programs/nurse-assistant-home-health-aide/student-lounge/    @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/nurse-assistant-home-health-aide/                   @Handico
+/programs/nurse-assistant-home-health-aide/home-page/         @Handico
+/programs/nurse-assistant-home-health-aide/banners/           @Handico
+/programs/nurse-assistant-home-health-aide/student-lounge/    @Handico @KeithColli-max
 
 # Dental Assisting
-/programs/dental-assisting/                                   @HEATHER-GITHUB-USERNAME
-/programs/dental-assisting/home-page/                         @HEATHER-GITHUB-USERNAME
-/programs/dental-assisting/banners/                           @HEATHER-GITHUB-USERNAME
-/programs/dental-assisting/student-lounge/                    @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/dental-assisting/                                   @Handico
+/programs/dental-assisting/home-page/                         @Handico
+/programs/dental-assisting/banners/                           @Handico
+/programs/dental-assisting/student-lounge/                    @Handico @KeithColli-max
 
 # Drafting and Design
-/programs/drafting-and-design/                                @HEATHER-GITHUB-USERNAME
-/programs/drafting-and-design/home-page/                      @HEATHER-GITHUB-USERNAME
-/programs/drafting-and-design/banners/                        @HEATHER-GITHUB-USERNAME
-/programs/drafting-and-design/student-lounge/                 @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/drafting-and-design/                                @Handico
+/programs/drafting-and-design/home-page/                      @Handico
+/programs/drafting-and-design/banners/                        @Handico
+/programs/drafting-and-design/student-lounge/                 @Handico @KeithColli-max
 
 # Surgical Technology
-/programs/surgical-technology/                                @HEATHER-GITHUB-USERNAME
-/programs/surgical-technology/home-page/                      @HEATHER-GITHUB-USERNAME
-/programs/surgical-technology/banners/                        @HEATHER-GITHUB-USERNAME
-/programs/surgical-technology/student-lounge/                 @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/surgical-technology/                                @Handico
+/programs/surgical-technology/home-page/                      @Handico
+/programs/surgical-technology/banners/                        @Handico
+/programs/surgical-technology/student-lounge/                 @Handico @KeithColli-max
 
 # Phlebotomy
-/programs/phlebotomy/                                         @HEATHER-GITHUB-USERNAME
-/programs/phlebotomy/home-page/                               @HEATHER-GITHUB-USERNAME
-/programs/phlebotomy/banners/                                 @HEATHER-GITHUB-USERNAME
-/programs/phlebotomy/student-lounge/                          @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/phlebotomy/                                         @Handico
+/programs/phlebotomy/home-page/                               @Handico
+/programs/phlebotomy/banners/                                 @Handico
+/programs/phlebotomy/student-lounge/                          @Handico @KeithColli-max
 
 # Business
-/programs/business/                                           @HEATHER-GITHUB-USERNAME
-/programs/business/home-page/                                 @HEATHER-GITHUB-USERNAME
-/programs/business/banners/                                   @HEATHER-GITHUB-USERNAME
-/programs/business/student-lounge/                            @HEATHER-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/business/                                           @Handico
+/programs/business/home-page/                                 @Handico
+/programs/business/banners/                                   @Handico
+/programs/business/student-lounge/                            @Handico @KeithColli-max
 
 # Manufacturing Technology
 /programs/manufacturing-technology/                           @ixchelpadilla
-/programs/manufacturing-technology/home-page/                 @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/manufacturing-technology/banners/                   @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/manufacturing-technology/student-lounge/            @ixchelpadilla @KEITH-GITHUB-USERNAME
+/programs/manufacturing-technology/home-page/                 @ixchelpadilla @Handico
+/programs/manufacturing-technology/banners/                   @ixchelpadilla @Handico
+/programs/manufacturing-technology/student-lounge/            @ixchelpadilla @KeithColli-max
 
 # Firefighter
 /programs/firefighter/                                        @ixchelpadilla
-/programs/firefighter/home-page/                              @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/firefighter/banners/                                @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/firefighter/student-lounge/                         @ixchelpadilla @KEITH-GITHUB-USERNAME
+/programs/firefighter/home-page/                              @ixchelpadilla @Handico
+/programs/firefighter/banners/                                @ixchelpadilla @Handico
+/programs/firefighter/student-lounge/                         @ixchelpadilla @KeithColli-max
 
 # EMT / Advanced EMT
 /programs/emt-advanced-emt/                                   @ixchelpadilla
-/programs/emt-advanced-emt/home-page/                         @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/emt-advanced-emt/banners/                           @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/emt-advanced-emt/student-lounge/                    @ixchelpadilla @KEITH-GITHUB-USERNAME
+/programs/emt-advanced-emt/home-page/                         @ixchelpadilla @Handico
+/programs/emt-advanced-emt/banners/                           @ixchelpadilla @Handico
+/programs/emt-advanced-emt/student-lounge/                    @ixchelpadilla @KeithColli-max
 
 # UDC Programs
 /programs/udc-programs/                                       @ixchelpadilla
-/programs/udc-programs/home-page/                             @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/banners/                               @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/*/home-page/                           @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/udc-programs/*/banners/                             @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/udc-programs/home-page/                             @ixchelpadilla @Handico
+/programs/udc-programs/banners/                               @ixchelpadilla @Handico
+/programs/udc-programs/*/home-page/                           @ixchelpadilla @Handico
+/programs/udc-programs/*/banners/                             @ixchelpadilla @Handico
 
 # Pharmacy Technician
-/programs/pharmacy-technician/                                @JODIE-GITHUB-USERNAME
-/programs/pharmacy-technician/home-page/                      @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/pharmacy-technician/banners/                        @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/pharmacy-technician/student-lounge/                 @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/pharmacy-technician/                                @JodieWard
+/programs/pharmacy-technician/home-page/                      @JodieWard @Handico
+/programs/pharmacy-technician/banners/                        @JodieWard @Handico
+/programs/pharmacy-technician/student-lounge/                 @JodieWard @KeithColli-max
 
 # Machining Technology
 /programs/machining-technology/                               @ixchelpadilla
-/programs/machining-technology/home-page/                     @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/machining-technology/banners/                       @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/machining-technology/student-lounge/                @ixchelpadilla @KEITH-GITHUB-USERNAME
+/programs/machining-technology/home-page/                     @ixchelpadilla @Handico
+/programs/machining-technology/banners/                       @ixchelpadilla @Handico
+/programs/machining-technology/student-lounge/                @ixchelpadilla @KeithColli-max
 
 # Cosmetology
-/programs/cosmetology/                                        @JODIE-GITHUB-USERNAME
-/programs/cosmetology/home-page/                              @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/cosmetology/banners/                                @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/cosmetology/student-lounge/                         @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/cosmetology/                                        @JodieWard
+/programs/cosmetology/home-page/                              @JodieWard @Handico
+/programs/cosmetology/banners/                                @JodieWard @Handico
+/programs/cosmetology/student-lounge/                         @JodieWard @KeithColli-max
 
 # Nail Technician
-/programs/nail-technician/                                    @JODIE-GITHUB-USERNAME
-/programs/nail-technician/home-page/                          @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/nail-technician/banners/                            @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/nail-technician/student-lounge/                     @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/nail-technician/                                    @JodieWard
+/programs/nail-technician/home-page/                          @JodieWard @Handico
+/programs/nail-technician/banners/                            @JodieWard @Handico
+/programs/nail-technician/student-lounge/                     @JodieWard @KeithColli-max
 
 # Culinary Arts
-/programs/culinary-arts/                                      @JODIE-GITHUB-USERNAME
-/programs/culinary-arts/home-page/                            @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/culinary-arts/banners/                              @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/culinary-arts/student-lounge/                       @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/culinary-arts/                                      @JodieWard
+/programs/culinary-arts/home-page/                            @JodieWard @Handico
+/programs/culinary-arts/banners/                              @JodieWard @Handico
+/programs/culinary-arts/student-lounge/                       @JodieWard @KeithColli-max
 
 # Esthetician / Brow and Lash
-/programs/esthetician-brow-and-lash/                          @JODIE-GITHUB-USERNAME
-/programs/esthetician-brow-and-lash/home-page/                @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/esthetician-brow-and-lash/banners/                  @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/esthetician-brow-and-lash/student-lounge/           @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/esthetician-brow-and-lash/                          @JodieWard
+/programs/esthetician-brow-and-lash/home-page/                @JodieWard @Handico
+/programs/esthetician-brow-and-lash/banners/                  @JodieWard @Handico
+/programs/esthetician-brow-and-lash/student-lounge/           @JodieWard @KeithColli-max
 
 # Information Technology / Networking and Cybersecurity
-/programs/it-networking-and-cybersecurity/                    @KEITH-GITHUB-USERNAME
-/programs/it-networking-and-cybersecurity/home-page/          @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/it-networking-and-cybersecurity/banners/            @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/it-networking-and-cybersecurity/student-lounge/     @KEITH-GITHUB-USERNAME
+/programs/it-networking-and-cybersecurity/                    @KeithColli-max
+/programs/it-networking-and-cybersecurity/home-page/          @KeithColli-max @Handico
+/programs/it-networking-and-cybersecurity/banners/            @KeithColli-max @Handico
+/programs/it-networking-and-cybersecurity/student-lounge/     @KeithColli-max
 
 # Automation Technology / Control Systems and Robotics
-/programs/automation-control-systems-robotics/                @KEITH-GITHUB-USERNAME
-/programs/automation-control-systems-robotics/home-page/      @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/automation-control-systems-robotics/banners/           @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/automation-control-systems-robotics/student-lounge/ @KEITH-GITHUB-USERNAME
+/programs/automation-control-systems-robotics/                @KeithColli-max
+/programs/automation-control-systems-robotics/home-page/      @KeithColli-max @Handico
+/programs/automation-control-systems-robotics/banners/           @KeithColli-max @Handico
+/programs/automation-control-systems-robotics/student-lounge/ @KeithColli-max
 
 # Web and Graphic Design
-/programs/web-and-graphic-design/                             @KEITH-GITHUB-USERNAME
-/programs/web-and-graphic-design/home-page/                   @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/web-and-graphic-design/banners/                     @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/web-and-graphic-design/student-lounge/              @KEITH-GITHUB-USERNAME
+/programs/web-and-graphic-design/                             @KeithColli-max
+/programs/web-and-graphic-design/home-page/                   @KeithColli-max @Handico
+/programs/web-and-graphic-design/banners/                     @KeithColli-max @Handico
+/programs/web-and-graphic-design/student-lounge/              @KeithColli-max
 
 # Automotive / Advanced Automotive
-/programs/automotive-advanced-automotive/                     @KEITH-GITHUB-USERNAME
-/programs/automotive-advanced-automotive/home-page/           @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/automotive-advanced-automotive/banners/             @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/automotive-advanced-automotive/student-lounge/      @KEITH-GITHUB-USERNAME
+/programs/automotive-advanced-automotive/                     @KeithColli-max
+/programs/automotive-advanced-automotive/home-page/           @KeithColli-max @Handico
+/programs/automotive-advanced-automotive/banners/             @KeithColli-max @Handico
+/programs/automotive-advanced-automotive/student-lounge/      @KeithColli-max
 
 # Medical Assistant
-/programs/medical-assistant/                                  @KEITH-GITHUB-USERNAME
-/programs/medical-assistant/home-page/                        @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/medical-assistant/banners/                          @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/medical-assistant/student-lounge/                   @KEITH-GITHUB-USERNAME
+/programs/medical-assistant/                                  @KeithColli-max
+/programs/medical-assistant/home-page/                        @KeithColli-max @Handico
+/programs/medical-assistant/banners/                          @KeithColli-max @Handico
+/programs/medical-assistant/student-lounge/                   @KeithColli-max
 
 # Diesel Technology
-/programs/diesel-technology/                                  @KEITH-GITHUB-USERNAME
-/programs/diesel-technology/home-page/                        @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/diesel-technology/banners/                          @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/diesel-technology/student-lounge/                   @KEITH-GITHUB-USERNAME
+/programs/diesel-technology/                                  @KeithColli-max
+/programs/diesel-technology/home-page/                        @KeithColli-max @Handico
+/programs/diesel-technology/banners/                          @KeithColli-max @Handico
+/programs/diesel-technology/student-lounge/                   @KeithColli-max
 
 # Medical Coding and Billing
-/programs/medical-coding-and-billing/                         @KEITH-GITHUB-USERNAME
-/programs/medical-coding-and-billing/home-page/               @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/medical-coding-and-billing/banners/                 @KEITH-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/medical-coding-and-billing/student-lounge/          @KEITH-GITHUB-USERNAME
+/programs/medical-coding-and-billing/                         @KeithColli-max
+/programs/medical-coding-and-billing/home-page/               @KeithColli-max @Handico
+/programs/medical-coding-and-billing/banners/                 @KeithColli-max @Handico
+/programs/medical-coding-and-billing/student-lounge/          @KeithColli-max
 
 # Data Technician / Software Development
-/programs/data-technician-software-development/               @STACIE-GITHUB-USERNAME
-/programs/data-technician-software-development/home-page/     @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/data-technician-software-development/banners/           @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/data-technician-software-development/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/data-technician-software-development/               @Dunner3021
+/programs/data-technician-software-development/home-page/     @Dunner3021 @Handico
+/programs/data-technician-software-development/banners/           @Dunner3021 @Handico
+/programs/data-technician-software-development/student-lounge/ @Dunner3021 @KeithColli-max
 
 # Welding Technology
-/programs/welding-technology/                                 @STACIE-GITHUB-USERNAME
-/programs/welding-technology/home-page/                       @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/welding-technology/banners/                         @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/welding-technology/student-lounge/                  @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/welding-technology/                                 @Dunner3021
+/programs/welding-technology/home-page/                       @Dunner3021 @Handico
+/programs/welding-technology/banners/                         @Dunner3021 @Handico
+/programs/welding-technology/student-lounge/                  @Dunner3021 @KeithColli-max
 
 # Commercial Driver's License Class A
-/programs/cdl-class-a/                                        @STACIE-GITHUB-USERNAME
-/programs/cdl-class-a/home-page/                              @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/cdl-class-a/banners/                                @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/cdl-class-a/student-lounge/                         @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/cdl-class-a/                                        @Dunner3021
+/programs/cdl-class-a/home-page/                              @Dunner3021 @Handico
+/programs/cdl-class-a/banners/                                @Dunner3021 @Handico
+/programs/cdl-class-a/student-lounge/                         @Dunner3021 @KeithColli-max
 
 # Practical Nursing
-/programs/practical-nursing/                                  @STACIE-GITHUB-USERNAME
-/programs/practical-nursing/home-page/                        @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/practical-nursing/banners/                          @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/practical-nursing/student-lounge/                   @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/practical-nursing/                                  @Dunner3021
+/programs/practical-nursing/home-page/                        @Dunner3021 @Handico
+/programs/practical-nursing/banners/                          @Dunner3021 @Handico
+/programs/practical-nursing/student-lounge/                   @Dunner3021 @KeithColli-max
 
 # Academic Development (WKSK)
-/programs/academic-development/             @STACIE-GITHUB-USERNAME
-/programs/academic-development/home-page/   @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/academic-development/banners/           @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/academic-development/student-lounge/ @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/academic-development/             @Dunner3021
+/programs/academic-development/home-page/   @Dunner3021 @Handico
+/programs/academic-development/banners/           @Dunner3021 @Handico
+/programs/academic-development/student-lounge/ @Dunner3021 @KeithColli-max
 
 # Composite Technology
-/programs/composite-technology/                               @STACIE-GITHUB-USERNAME
-/programs/composite-technology/home-page/                     @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/composite-technology/banners/                       @STACIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/composite-technology/student-lounge/                @STACIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/composite-technology/                               @Dunner3021
+/programs/composite-technology/home-page/                     @Dunner3021 @Handico
+/programs/composite-technology/banners/                       @Dunner3021 @Handico
+/programs/composite-technology/student-lounge/                @Dunner3021 @KeithColli-max
 
 # Electrical Apprenticeship
 /programs/electrical-apprenticeship/                          @DurtschiDTCLSA
-/programs/electrical-apprenticeship/home-page/                @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/electrical-apprenticeship/banners/                  @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/electrical-apprenticeship/student-lounge/           @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
+/programs/electrical-apprenticeship/home-page/                @DurtschiDTCLSA @Handico
+/programs/electrical-apprenticeship/banners/                  @DurtschiDTCLSA @Handico
+/programs/electrical-apprenticeship/student-lounge/           @DurtschiDTCLSA @KeithColli-max
 
 # Plumbing Apprenticeship
 /programs/plumbing-apprenticeship/                            @DurtschiDTCLSA
-/programs/plumbing-apprenticeship/home-page/                  @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/plumbing-apprenticeship/banners/                    @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/plumbing-apprenticeship/student-lounge/             @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
+/programs/plumbing-apprenticeship/home-page/                  @DurtschiDTCLSA @Handico
+/programs/plumbing-apprenticeship/banners/                    @DurtschiDTCLSA @Handico
+/programs/plumbing-apprenticeship/student-lounge/             @DurtschiDTCLSA @KeithColli-max
 
 # HVACR Technician
 /programs/hvacr-technician/                                   @DurtschiDTCLSA
-/programs/hvacr-technician/home-page/                         @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/hvacr-technician/banners/                           @DurtschiDTCLSA @HEATHER-GITHUB-USERNAME
-/programs/hvacr-technician/student-lounge/                    @DurtschiDTCLSA @KEITH-GITHUB-USERNAME
+/programs/hvacr-technician/home-page/                         @DurtschiDTCLSA @Handico
+/programs/hvacr-technician/banners/                           @DurtschiDTCLSA @Handico
+/programs/hvacr-technician/student-lounge/                    @DurtschiDTCLSA @KeithColli-max
 
 # Student Lounge design and code (Wes).
-/student-lounges/                                             @WES-GITHUB-USERNAME
+/student-lounges/                                             @Wes-Turner-DTC
 
 # Development folders: free range, loaded only in each person's Development
 # sub-account. Only the owner (or Trae or Wes) changes their own.
-/development/heather/                                         @HEATHER-GITHUB-USERNAME
+/development/heather/                                         @Handico
 /development/ixchel/                                          @ixchelpadilla
-/development/jodie/                                           @JODIE-GITHUB-USERNAME
-/development/keith/                                           @KEITH-GITHUB-USERNAME
-/development/stacie/                                          @STACIE-GITHUB-USERNAME
+/development/jodie/                                           @JodieWard
+/development/keith/                                           @KeithColli-max
+/development/stacie/                                          @Dunner3021
 /development/trae/                                            @DurtschiDTCLSA
-/development/wes/                                             @WES-GITHUB-USERNAME
+/development/wes/                                             @Wes-Turner-DTC
 
 # Automation Technology / Control Systems and Robotics: program code (turned on 2026-12-08)
-/programs/automation-control-systems-robotics/program.*       @KEITH-GITHUB-USERNAME
-/programs/automation-control-systems-robotics/canvas-upload/  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/automation-control-systems-robotics/program.*       @KeithColli-max @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/automation-control-systems-robotics/canvas-upload/  @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Automotive / Advanced Automotive: program code (turned on 2026-12-08)
-/programs/automotive-advanced-automotive/program.*            @KEITH-GITHUB-USERNAME
-/programs/automotive-advanced-automotive/canvas-upload/       @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/automotive-advanced-automotive/program.*            @KeithColli-max @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/automotive-advanced-automotive/canvas-upload/       @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Business: program code (turned on 2026-12-08)
-/programs/business/program.*                                  @HEATHER-GITHUB-USERNAME
-/programs/business/canvas-upload/                             @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/business/program.*                                  @Handico @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/business/canvas-upload/                             @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Commercial Driver's License Class A: program code (turned on 2026-12-08)
-/programs/cdl-class-a/program.*                               @STACIE-GITHUB-USERNAME
-/programs/cdl-class-a/canvas-upload/                          @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/cdl-class-a/program.*                               @Dunner3021 @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/cdl-class-a/canvas-upload/                          @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Composite Technology: program code (turned on 2026-12-08)
-/programs/composite-technology/program.*                      @STACIE-GITHUB-USERNAME
-/programs/composite-technology/canvas-upload/                 @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/composite-technology/program.*                      @Dunner3021 @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/composite-technology/canvas-upload/                 @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Cosmetology: program code (turned on 2026-12-08)
-/programs/cosmetology/program.*                               @JODIE-GITHUB-USERNAME
-/programs/cosmetology/canvas-upload/                          @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/cosmetology/program.*                               @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/cosmetology/canvas-upload/                          @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Culinary Arts: program code (turned on 2026-12-08)
-/programs/culinary-arts/program.*                             @JODIE-GITHUB-USERNAME
-/programs/culinary-arts/canvas-upload/                        @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/culinary-arts/program.*                             @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/culinary-arts/canvas-upload/                        @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Data Technician / Software Development: program code (turned on 2026-12-08)
-/programs/data-technician-software-development/program.*      @STACIE-GITHUB-USERNAME
-/programs/data-technician-software-development/canvas-upload/ @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/data-technician-software-development/program.*      @Dunner3021 @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/data-technician-software-development/canvas-upload/ @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Dental Assisting: program code (turned on 2026-12-08)
-/programs/dental-assisting/program.*                          @HEATHER-GITHUB-USERNAME
-/programs/dental-assisting/canvas-upload/                     @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/dental-assisting/program.*                          @Handico @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/dental-assisting/canvas-upload/                     @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Diesel Technology: program code (turned on 2026-12-08)
-/programs/diesel-technology/program.*                         @KEITH-GITHUB-USERNAME
-/programs/diesel-technology/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/diesel-technology/program.*                         @KeithColli-max @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/diesel-technology/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Drafting and Design: program code (turned on 2026-12-08)
-/programs/drafting-and-design/program.*                       @HEATHER-GITHUB-USERNAME
-/programs/drafting-and-design/canvas-upload/                  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/drafting-and-design/program.*                       @Handico @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/drafting-and-design/canvas-upload/                  @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Electrical Apprenticeship: program code (turned on 2026-12-08)
-/programs/electrical-apprenticeship/program.*                 @DurtschiDTCLSA
-/programs/electrical-apprenticeship/canvas-upload/            @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/electrical-apprenticeship/program.*                 @DurtschiDTCLSA @JodieWard @Wes-Turner-DTC
+/programs/electrical-apprenticeship/canvas-upload/            @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Esthetician / Brow and Lash: program code (turned on 2026-12-08)
-/programs/esthetician-brow-and-lash/program.*                 @JODIE-GITHUB-USERNAME
-/programs/esthetician-brow-and-lash/canvas-upload/            @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/esthetician-brow-and-lash/program.*                 @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/esthetician-brow-and-lash/canvas-upload/            @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Firefighter: program code (turned on 2026-12-08)
-/programs/firefighter/program.*                               @ixchelpadilla
-/programs/firefighter/canvas-upload/                          @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/firefighter/program.*                               @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/firefighter/canvas-upload/                          @DurtschiDTCLSA @Wes-Turner-DTC
 
 # EMT / Advanced EMT: program code (turned on 2026-12-08)
-/programs/emt-advanced-emt/program.*                          @ixchelpadilla
-/programs/emt-advanced-emt/canvas-upload/                     @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/emt-advanced-emt/program.*                          @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/emt-advanced-emt/canvas-upload/                     @DurtschiDTCLSA @Wes-Turner-DTC
 
 # HVACR Technician: program code (turned on 2026-12-08)
-/programs/hvacr-technician/program.*                          @DurtschiDTCLSA
-/programs/hvacr-technician/canvas-upload/                     @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/hvacr-technician/program.*                          @DurtschiDTCLSA @JodieWard @Wes-Turner-DTC
+/programs/hvacr-technician/canvas-upload/                     @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Information Technology / Networking and Cybersecurity: program code (turned on 2026-12-08)
-/programs/it-networking-and-cybersecurity/program.*           @KEITH-GITHUB-USERNAME
-/programs/it-networking-and-cybersecurity/canvas-upload/      @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/it-networking-and-cybersecurity/program.*           @KeithColli-max @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/it-networking-and-cybersecurity/canvas-upload/      @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Machining Technology: program code (turned on 2026-12-08)
-/programs/machining-technology/program.*                      @ixchelpadilla
-/programs/machining-technology/canvas-upload/                 @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/machining-technology/program.*                      @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/machining-technology/canvas-upload/                 @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Manufacturing Technology: program code (turned on 2026-12-08)
-/programs/manufacturing-technology/program.*                  @ixchelpadilla
-/programs/manufacturing-technology/canvas-upload/             @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/manufacturing-technology/program.*                  @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/manufacturing-technology/canvas-upload/             @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Medical Assistant: program code (turned on 2026-12-08)
-/programs/medical-assistant/program.*                         @KEITH-GITHUB-USERNAME
-/programs/medical-assistant/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/medical-assistant/program.*                         @KeithColli-max @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/medical-assistant/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Medical Coding and Billing: program code (turned on 2026-12-08)
-/programs/medical-coding-and-billing/program.*                @KEITH-GITHUB-USERNAME
-/programs/medical-coding-and-billing/canvas-upload/           @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/medical-coding-and-billing/program.*                @KeithColli-max @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/medical-coding-and-billing/canvas-upload/           @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Nail Technician: program code (turned on 2026-12-08)
-/programs/nail-technician/program.*                           @JODIE-GITHUB-USERNAME
-/programs/nail-technician/canvas-upload/                      @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/nail-technician/program.*                           @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/nail-technician/canvas-upload/                      @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Nurse Assistant / Home Health Aide: program code (turned on 2026-12-08)
-/programs/nurse-assistant-home-health-aide/program.*          @HEATHER-GITHUB-USERNAME
-/programs/nurse-assistant-home-health-aide/canvas-upload/     @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/nurse-assistant-home-health-aide/program.*          @Handico @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/nurse-assistant-home-health-aide/canvas-upload/     @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Pharmacy Technician: program code (turned on 2026-12-08)
-/programs/pharmacy-technician/program.*                       @JODIE-GITHUB-USERNAME
-/programs/pharmacy-technician/canvas-upload/                  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/pharmacy-technician/program.*                       @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/pharmacy-technician/canvas-upload/                  @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Phlebotomy: program code (turned on 2026-12-08)
-/programs/phlebotomy/program.*                                @HEATHER-GITHUB-USERNAME
-/programs/phlebotomy/canvas-upload/                           @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/phlebotomy/program.*                                @Handico @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/phlebotomy/canvas-upload/                           @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Plumbing Apprenticeship: program code (turned on 2026-12-08)
-/programs/plumbing-apprenticeship/program.*                   @DurtschiDTCLSA
-/programs/plumbing-apprenticeship/canvas-upload/              @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/plumbing-apprenticeship/program.*                   @DurtschiDTCLSA @JodieWard @Wes-Turner-DTC
+/programs/plumbing-apprenticeship/canvas-upload/              @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Practical Nursing: program code (turned on 2026-12-08)
-/programs/practical-nursing/program.*                         @STACIE-GITHUB-USERNAME
-/programs/practical-nursing/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/practical-nursing/program.*                         @Dunner3021 @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/practical-nursing/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Surgical Technology: program code (turned on 2026-12-08)
-/programs/surgical-technology/program.*                       @HEATHER-GITHUB-USERNAME
-/programs/surgical-technology/canvas-upload/                  @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/surgical-technology/program.*                       @Handico @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/surgical-technology/canvas-upload/                  @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC (parent sub-account): program code (turned on 2026-12-08)
-/programs/udc-programs/program.*                              @ixchelpadilla
-/programs/udc-programs/canvas-upload/                         @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/program.*                              @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/canvas-upload/                         @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - WKSK: program code (turned on 2026-12-08)
-/programs/udc-programs/wksk/program.*                         @ixchelpadilla
-/programs/udc-programs/wksk/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/wksk/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/wksk/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TEAU: program code (turned on 2026-12-08)
-/programs/udc-programs/teau/program.*                         @ixchelpadilla
-/programs/udc-programs/teau/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/teau/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/teau/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TEAM: program code (turned on 2026-12-08)
-/programs/udc-programs/team/program.*                         @ixchelpadilla
-/programs/udc-programs/team/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/team/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/team/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TEBP: program code (turned on 2026-12-08)
-/programs/udc-programs/tebp/program.*                         @ixchelpadilla
-/programs/udc-programs/tebp/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/tebp/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/tebp/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TECA: program code (turned on 2026-12-08)
-/programs/udc-programs/teca/program.*                         @ixchelpadilla
-/programs/udc-programs/teca/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/teca/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/teca/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TEIT: program code (turned on 2026-12-08)
-/programs/udc-programs/teit/program.*                         @ixchelpadilla
-/programs/udc-programs/teit/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/teit/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/teit/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TEMT: program code (turned on 2026-12-08)
-/programs/udc-programs/temt/program.*                         @ixchelpadilla
-/programs/udc-programs/temt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/temt/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/temt/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TEWG: program code (turned on 2026-12-08)
-/programs/udc-programs/tewg/program.*                         @ixchelpadilla
-/programs/udc-programs/tewg/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/tewg/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/tewg/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # UDC - TEWT: program code (turned on 2026-12-08)
-/programs/udc-programs/tewt/program.*                         @ixchelpadilla
-/programs/udc-programs/tewt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/udc-programs/tewt/program.*                         @ixchelpadilla @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/udc-programs/tewt/canvas-upload/                    @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Web and Graphic Design: program code (turned on 2026-12-08)
-/programs/web-and-graphic-design/program.*                    @KEITH-GITHUB-USERNAME
-/programs/web-and-graphic-design/canvas-upload/               @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/web-and-graphic-design/program.*                    @KeithColli-max @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/web-and-graphic-design/canvas-upload/               @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Welding Technology: program code (turned on 2026-12-08)
-/programs/welding-technology/program.*                        @STACIE-GITHUB-USERNAME
-/programs/welding-technology/canvas-upload/                   @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/welding-technology/program.*                        @Dunner3021 @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/welding-technology/canvas-upload/                   @DurtschiDTCLSA @Wes-Turner-DTC
 
 # Academic Development (WKSK): program code (turned on 2026-12-08)
-/programs/academic-development/program.*    @STACIE-GITHUB-USERNAME
-/programs/academic-development/canvas-upload/ @DurtschiDTCLSA @WES-GITHUB-USERNAME
+/programs/academic-development/program.*    @Dunner3021 @JodieWard @DurtschiDTCLSA @Wes-Turner-DTC
+/programs/academic-development/canvas-upload/ @DurtschiDTCLSA @Wes-Turner-DTC

@@ -44,8 +44,9 @@ not by the role.
 
 1. Invite each username to the DTC-EdEx organization as a **Member** and add
    them to `edex-designers`.
-2. In `dtc-programs`, replace their `NAME-GITHUB-USERNAME` placeholder in
-   `.github/guard/people.json` and `.github/CODEOWNERS`. Without it, the
+2. In `dtc-programs`, add their username in
+   `.github/guard/people.json` and `.github/CODEOWNERS` (everyone on the team
+   was added December 22, 2026). Without it, the
    check can't tell it's them, and they can't merge their own Development
    folder.
 3. Each person connects GitHub to Claude at claude.ai/connect-github and
@@ -88,9 +89,9 @@ ruleset per repository, targeting the default branch (`main`).
   rules for when the phase ends. Designers merge their own work once the **Team rules** check
   (`.github/workflows/team-rules.yml`) passes. It runs on every pull request
   and after every review, and it waits for the right approvals: the
-  program's designer for a page change by someone else, and another
-  designer for any `program.css` / `program.js` change (which only the
-  program's designer may make). It also blocks `<script>`, `<style>`,
+  program's designer for a page change by someone else, and Jodie plus Trae
+  or Wes for any `program.css` / `program.js` change (Trae's and Wes's own
+  included). It also blocks `<script>`, `<style>`,
   `<link>`, or `style="..."` in a program page, other people's Development
   folders, the Student Lounge design (Wes), loader files, team files, and a
   program's "Colors" and "Program code" sections. `.github/guard/people.json`
@@ -192,7 +193,7 @@ Microsoft sign-in.
 ## When someone joins or leaves
 
 - **Joins:** invite them as a Member (and add them to `edex-designers`), add them to
-  the Claude plan, and replace their placeholder in `.github/CODEOWNERS` and
+  the Claude plan, and add their username in `.github/CODEOWNERS` and
   `.github/guard/people.json`. Until then they can't approve pull requests in
   GitHub (the Team rules check says so and Trae or Wes merge instead).
 - **Leaves:** remove them from the organization and the Claude plan. In one pull

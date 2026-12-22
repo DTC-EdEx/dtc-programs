@@ -20,7 +20,7 @@ information or Canvas security at risk.
 ```
 Canvas root account theme ──► SALT (DTC-Main-SALT)              every page, every sub-account
         │
-        ├─ program sub-account ──► programs/<program>/program.*   that program only (another designer approves)
+        ├─ program sub-account ──► programs/<program>/program.*   that program only (Jodie, then Trae or Wes approve)
         ├─ Student Lounges ─────► student-lounges/student-lounges.*   (Wes)
         └─ Development (each person) ──► development/<name>/development.*   free range
 ```

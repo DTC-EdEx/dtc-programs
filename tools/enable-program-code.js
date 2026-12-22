@@ -13,7 +13,7 @@
  *   2. switches the program's CLAUDE.md "Program code" section to
  *      "Program code (on)", with today's date and who owns which files;
  *   3. adds .github/CODEOWNERS lines so the right people are notified
- *      (the designer for program.css / program.js).
+ *      (the designer, Jodie, Trae, and Wes for program.css / program.js).
  *
  * It never overwrites a file that already exists. Then open a pull request,
  * and after it merges upload the program's two canvas-upload/ files in its
@@ -106,9 +106,9 @@ function enable(folder, today) {
         "## Program code (on)\n\n" +
         "Turned on " + today + ". This program's sub-account loads `program.css` and\n" +
         "`program.js` from this folder, after SALT. The program's designer owns them.\n" +
-        "All code follows `docs/salt-look-and-feel.md`. Only the designer changes\n" +
-        "them: they check accessibility and phones first, and another designer\n" +
-        "approves every change (`docs/accessibility-review.md`). Home\n" +
+        "All code follows `docs/salt-look-and-feel.md`. The designer checks\n" +
+        "accessibility and phones first and links the Canvas page, Jodie approves,\n" +
+        "and then Trae or Wes approves (`docs/accessibility-review.md`). Home\n" +
         "page design stays in SALT (Heather), and Student Lounge code stays in\n" +
         "`student-lounges/` (Wes).\n\n" +
         "`canvas-upload/` holds the two loader files for the Canvas sub-account\n" +
@@ -130,8 +130,10 @@ function enable(folder, today) {
         var lines = co.split("\n");
         var top = folder.split("/")[0];
         var designer = ownersOf(lines, "/programs/" + top + "/") || [];
-        var codeOwners = designer;
         var admins = ownersOf(lines, "*") || [];
+        var codeOwners = designer.concat(["@JodieWard"], admins).filter(function (u, i, all) {
+            return all.indexOf(u) === i;
+        });
         var base = "/programs/" + folder + "/";
         function row(p, owners) {
             var key = base + p;

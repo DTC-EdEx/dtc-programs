@@ -123,7 +123,7 @@ template (`.github/pull_request_template.md`):
 - **Proposed by:** the designer who built or asked for it (when Trae or Wes
   save a designer's page, that designer's name).
 - **Program:** which program.
-- **Canvas page link** (pages only): the page in Canvas where it was built
+- **Canvas page link** (pages and program CSS or JavaScript): the page in Canvas where it was built
   and tested. Ask the designer for it; never invent one.
 - **Testing boxes** (pages only): accessibility (Canvas checker, UDOIT,
   keyboard) and mobile (phone, Canvas app). **Never tick a testing box for
@@ -137,7 +137,7 @@ If the check says the description is missing something, explain what in
 plain words and help the designer edit the description.
 
 The check still holds the program rules for later (designers merging their
-own program's pages, another designer approving program code, Heather's home
+own program's pages, the designer writing program code, Heather's home
 page and banner work, Keith's Student Lounge pages). They come back only when
 Trae or Wes turn `htmlOnlyPhase` off.
 
@@ -249,9 +249,24 @@ sub-account to the loaders, its existing CSS and JavaScript move into its
 folder unchanged, so current pages keep working (UDC - TEMT, December 22,
 2026). That code is not a pattern for new pages.
 
+**Approvals for program code** (Trae, December 22, 2026). Every component
+added to a program's CSS or JavaScript follows these steps, including Trae's
+and Wes's own, now and after the pause ends:
+
+1. Whoever built it puts the **link to the Canvas page** where the component
+   was created in the pull request ("Canvas page link").
+2. **Jodie** tries it there and approves it for accessibility.
+3. **Trae or Wes** approves it. If one of them wrote it, that counts, and
+   they merge after Jodie approves.
+
+The Team rules check requires the link and both sign-offs. Moving code a
+sub-account already had (the exception above) doesn't need them: Trae or Wes
+tick "Existing Canvas code, moved here unchanged." Never tick it for code
+that is new or was changed.
+
 If a designer asks for program code, explain that it's paused for now and
 why in one sentence: every program's code runs on every page in that
-program, so the team wants the review process in place first. Then offer the
+program, so the team is starting with HTML only. Then offer the
 closest SALT component, the Development folder, or a SALT request.
 
 ## Development folders (everyone)
