@@ -55,7 +55,12 @@ SALT already has something similar or if anything could clash with SALT.
 
 List each idea: what it does and which practice page shows it.
 
-- (none yet)
+- **Code already in the sub-account** (moved from Canvas 2026-12-22,
+  unchanged). Two parts:
+  - DesignPLUS, ReadSpeaker, and Davis Tools set-up. The root account loads
+    these too. The only difference is the DesignPLUS template course (631849).
+  - The DTC Canvas Theme v45 (`dtcsg-` classes), the UDC - TEMT teacher's
+    framework. SALT is replacing it, so new pages use SALT components.
 
 ## Decisions and notes
 
