@@ -65,7 +65,7 @@ programs/<program>/
     banners/                  program banner (welding.png) and course banners (tewg-1200.png)
     program.css, program.js   the program's own code (paused: empty for now)
     canvas-upload/            loader files uploaded once to the program's sub-account
-programs/udc-programs/        UDC parent sub-account, with its 13 sub-accounts inside
+programs/udc-programs/        UDC parent sub-account, with a folder for each UDC program inside
 student-lounges/              Wes's Student Lounge design, code, and lounge banners
 development/<name>/           each person's free-range Development folder
 .github/CODEOWNERS            who is notified about changes to each folder
@@ -104,10 +104,11 @@ development/<name>/           each person's free-range Development folder
 | Phlebotomy | `phlebotomy` | Heather Andicochea |
 | Business | `business` | Heather Andicochea |
 | Manufacturing Technology | `manufacturing-technology` | Ixchel Padilla |
-| Firefighter / EMT / Advanced EMT | `firefighter-emt-advanced-emt` | Ixchel Padilla |
+| Firefighter | `firefighter` | Ixchel Padilla |
+| EMT / Advanced EMT | `emt-advanced-emt` | Ixchel Padilla |
 | UDC Programs | `udc-programs` | Ixchel Padilla |
 | Pharmacy Technician | `pharmacy-technician` | Jodie Ward |
-| Machining Technology | `machining-technology` | Jodie Ward |
+| Machining Technology | `machining-technology` | Ixchel Padilla |
 | Cosmetology | `cosmetology` | Jodie Ward |
 | Nail Technician | `nail-technician` | Jodie Ward |
 | Culinary Arts | `culinary-arts` | Jodie Ward |
@@ -131,12 +132,22 @@ development/<name>/           each person's free-range Development folder
 
 ### UDC sub-accounts (Ixchel Padilla)
 
-Folders inside `programs/udc-programs/`: `academic-development`, `auto`,
-`cula`, `dmdc`, `iamt`, `team`, `itec`, `tebp`, `teca`, `teit`, `temt`,
-`tewg`, `weld`. These are the Canvas sub-accounts **UDC - Academic
-Development, UDC - AUTO, UDC - CULA, UDC - DMDC, UDC - IAMT, UDC - TEAM,
-UDC - ITEC, UDC - TEBP, UDC - TECA, UDC - TEIT, UDC - TEMT, UDC - TEWG,
-UDC - WELD**.
+UDC names match the main campus course codes (renamed in Canvas December 22,
+2026). Canvas has 13 UDC sub-accounts and this repository has 9 folders,
+because four names are used by two sub-accounts each. Sub-accounts with the
+same name use the same folder and the same loader files.
+
+| Canvas sub-account | Folder in `programs/udc-programs/` | Program | Two sub-accounts? |
+| --- | --- | --- | --- |
+| UDC - TEAM | `team` | Automation | Yes (one was UDC - IAMT) |
+| UDC - TEAU | `teau` | Automotive | No (was UDC - AUTO) |
+| UDC - TEBP | `tebp` | Business | No |
+| UDC - TECA | `teca` | Culinary Arts | Yes (one was UDC - CULA) |
+| UDC - TEIT | `teit` | Information Technology | Yes (one was UDC - ITEC) |
+| UDC - TEMT | `temt` | Machining | No |
+| UDC - TEWG | `tewg` | Web and Graphic Design | Yes (one was UDC - DMDC) |
+| UDC - TEWT | `tewt` | Welding | No (was UDC - WELD) |
+| UDC - WKSK | `wksk` | Academic Development | No (was UDC - Academic Development) |
 
 When a program changes hands, update its `CLAUDE.md` (the "Designer" line,
 which the Team rules check reads), this table, and `.github/CODEOWNERS`.

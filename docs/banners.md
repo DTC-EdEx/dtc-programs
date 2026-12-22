@@ -27,7 +27,7 @@ How SALT chooses:
 So upload a course banner only for a course that should look different.
 
 **UDC programs** use their own folder, for example
-`programs/udc-programs/weld/banners/welding.png`. UDC has no Student Lounges.
+`programs/udc-programs/tewt/banners/welding.png`. UDC has no Student Lounges.
 
 ## Naming rules
 

@@ -7,8 +7,8 @@ CSS or JavaScript file on GitHub, so after that, changes happen in GitHub and
 Canvas picks them up about 10 minutes after a merge.
 
 Canvas loads every account's files from the top down: root (SALT) first, then
-the sub-account's own. A UDC sub-account (for example UDC - WELD) loads SALT,
-then `udc-programs/program.*`, then its own `udc-programs/weld/program.*`.
+the sub-account's own. A UDC sub-account (for example UDC - TEWT) loads SALT,
+then `udc-programs/program.*`, then its own `udc-programs/tewt/program.*`.
 
 > ⚠️ **Never upload the SALT files themselves in a sub-account.** SALT would
 > load twice. `salt.js` resets itself when it starts, so a second copy attaches

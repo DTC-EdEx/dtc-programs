@@ -7,7 +7,7 @@
 ## Program basics
 
 - **Program:** UDC - TEMT
-- **Canvas sub-account:** [PLACEHOLDER: exact sub-account name]
+- **Canvas sub-account:** UDC - TEMT
 - **Designer:** Ixchel Padilla
 - **Backup designer:** [PLACEHOLDER]
 - **Lead instructor(s):** [PLACEHOLDER]

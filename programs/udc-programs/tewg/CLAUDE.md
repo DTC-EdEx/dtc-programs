@@ -7,7 +7,7 @@
 ## Program basics
 
 - **Program:** UDC - TEWG
-- **Canvas sub-account:** [PLACEHOLDER: exact sub-account name]
+- **Canvas sub-account:** UDC - TEWG (two sub-accounts share this name and this folder)
 - **Designer:** Ixchel Padilla
 - **Backup designer:** [PLACEHOLDER]
 - **Lead instructor(s):** [PLACEHOLDER]
@@ -119,6 +119,10 @@ who approved it.
 <!-- Newest first. Example:
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
+
+- 2026-12-22: UDC - DMDC was renamed UDC - TEWG, so Canvas now has two
+  sub-accounts named UDC - TEWG. Both use this folder and its loader files, and
+  the old `dmdc` folder was removed. (Trae)
 
 - 2026-12-08 — Program CSS and JavaScript turned on (tools/enable-program-code.js).
 

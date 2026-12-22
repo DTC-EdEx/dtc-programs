@@ -62,7 +62,9 @@ is ready.
   - `canvas-upload/` — two small loader files uploaded once to the program's
     Canvas sub-account theme. Only Trae or Wes change them.
 - `programs/udc-programs/` — the UDC (Utah Department of Corrections)
-  sub-account, with its 13 sub-accounts as folders inside it.
+  sub-account, with one folder per UDC program inside it. Folders use the
+  main campus course codes (`team`, `teau`, ...). Two Canvas sub-accounts
+  with the same name share one folder.
 - `student-lounges/` — Wes's Student Lounge design (HTML example pages),
   its CSS and JavaScript, and Student Lounge banners.
 - `development/<name>/` — each person's free-range Development folder,

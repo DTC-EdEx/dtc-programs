@@ -58,11 +58,17 @@
 /programs/manufacturing-technology/banners/                   @ixchelpadilla @HEATHER-GITHUB-USERNAME
 /programs/manufacturing-technology/student-lounge/            @ixchelpadilla @KEITH-GITHUB-USERNAME
 
-# Firefighter / EMT / Advanced EMT
-/programs/firefighter-emt-advanced-emt/                       @ixchelpadilla
-/programs/firefighter-emt-advanced-emt/home-page/             @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/firefighter-emt-advanced-emt/banners/               @ixchelpadilla @HEATHER-GITHUB-USERNAME
-/programs/firefighter-emt-advanced-emt/student-lounge/        @ixchelpadilla @KEITH-GITHUB-USERNAME
+# Firefighter
+/programs/firefighter/                                        @ixchelpadilla
+/programs/firefighter/home-page/                              @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/firefighter/banners/                                @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/firefighter/student-lounge/                         @ixchelpadilla @KEITH-GITHUB-USERNAME
+
+# EMT / Advanced EMT
+/programs/emt-advanced-emt/                                   @ixchelpadilla
+/programs/emt-advanced-emt/home-page/                         @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/emt-advanced-emt/banners/                           @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/emt-advanced-emt/student-lounge/                    @ixchelpadilla @KEITH-GITHUB-USERNAME
 
 # UDC Programs
 /programs/udc-programs/                                       @ixchelpadilla
@@ -78,10 +84,10 @@
 /programs/pharmacy-technician/student-lounge/                 @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
 
 # Machining Technology
-/programs/machining-technology/                               @JODIE-GITHUB-USERNAME
-/programs/machining-technology/home-page/                     @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/machining-technology/banners/                       @JODIE-GITHUB-USERNAME @HEATHER-GITHUB-USERNAME
-/programs/machining-technology/student-lounge/                @JODIE-GITHUB-USERNAME @KEITH-GITHUB-USERNAME
+/programs/machining-technology/                               @ixchelpadilla
+/programs/machining-technology/home-page/                     @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/machining-technology/banners/                       @ixchelpadilla @HEATHER-GITHUB-USERNAME
+/programs/machining-technology/student-lounge/                @ixchelpadilla @KEITH-GITHUB-USERNAME
 
 # Cosmetology
 /programs/cosmetology/                                        @JODIE-GITHUB-USERNAME
@@ -268,9 +274,13 @@
 /programs/esthetician-brow-and-lash/program.*                 @JODIE-GITHUB-USERNAME
 /programs/esthetician-brow-and-lash/canvas-upload/            @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
-# Firefighter / EMT / Advanced EMT: program code (turned on 2026-12-08)
-/programs/firefighter-emt-advanced-emt/program.*              @ixchelpadilla
-/programs/firefighter-emt-advanced-emt/canvas-upload/         @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# Firefighter: program code (turned on 2026-12-08)
+/programs/firefighter/program.*                               @ixchelpadilla
+/programs/firefighter/canvas-upload/                          @DurtschiDTCLSA @WES-GITHUB-USERNAME
+
+# EMT / Advanced EMT: program code (turned on 2026-12-08)
+/programs/emt-advanced-emt/program.*                          @ixchelpadilla
+/programs/emt-advanced-emt/canvas-upload/                     @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # HVACR Technician: program code (turned on 2026-12-08)
 /programs/hvacr-technician/program.*                          @DurtschiDTCLSA
@@ -281,7 +291,7 @@
 /programs/it-networking-and-cybersecurity/canvas-upload/      @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # Machining Technology: program code (turned on 2026-12-08)
-/programs/machining-technology/program.*                      @JODIE-GITHUB-USERNAME
+/programs/machining-technology/program.*                      @ixchelpadilla
 /programs/machining-technology/canvas-upload/                 @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # Manufacturing Technology: program code (turned on 2026-12-08)
@@ -328,29 +338,13 @@
 /programs/udc-programs/program.*                              @ixchelpadilla
 /programs/udc-programs/canvas-upload/                         @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
-# UDC - Academic Development: program code (turned on 2026-12-08)
-/programs/udc-programs/academic-development/program.*         @ixchelpadilla
-/programs/udc-programs/academic-development/canvas-upload/    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# UDC - WKSK: program code (turned on 2026-12-08)
+/programs/udc-programs/wksk/program.*                         @ixchelpadilla
+/programs/udc-programs/wksk/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
-# UDC - AUTO: program code (turned on 2026-12-08)
-/programs/udc-programs/auto/program.*                         @ixchelpadilla
-/programs/udc-programs/auto/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
-
-# UDC - CULA: program code (turned on 2026-12-08)
-/programs/udc-programs/cula/program.*                         @ixchelpadilla
-/programs/udc-programs/cula/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
-
-# UDC - DMDC: program code (turned on 2026-12-08)
-/programs/udc-programs/dmdc/program.*                         @ixchelpadilla
-/programs/udc-programs/dmdc/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
-
-# UDC - IAMT: program code (turned on 2026-12-08)
-/programs/udc-programs/iamt/program.*                         @ixchelpadilla
-/programs/udc-programs/iamt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
-
-# UDC - ITEC: program code (turned on 2026-12-08)
-/programs/udc-programs/itec/program.*                         @ixchelpadilla
-/programs/udc-programs/itec/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# UDC - TEAU: program code (turned on 2026-12-08)
+/programs/udc-programs/teau/program.*                         @ixchelpadilla
+/programs/udc-programs/teau/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # UDC - TEAM: program code (turned on 2026-12-08)
 /programs/udc-programs/team/program.*                         @ixchelpadilla
@@ -376,9 +370,9 @@
 /programs/udc-programs/tewg/program.*                         @ixchelpadilla
 /programs/udc-programs/tewg/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
-# UDC - WELD: program code (turned on 2026-12-08)
-/programs/udc-programs/weld/program.*                         @ixchelpadilla
-/programs/udc-programs/weld/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
+# UDC - TEWT: program code (turned on 2026-12-08)
+/programs/udc-programs/tewt/program.*                         @ixchelpadilla
+/programs/udc-programs/tewt/canvas-upload/                    @DurtschiDTCLSA @WES-GITHUB-USERNAME
 
 # Web and Graphic Design: program code (turned on 2026-12-08)
 /programs/web-and-graphic-design/program.*                    @KEITH-GITHUB-USERNAME

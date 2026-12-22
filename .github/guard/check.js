@@ -194,7 +194,7 @@ function checkProgramNotes(file, oldText, newText) {
     return true;
 }
 
-/* The program folder a path belongs to ("business", "udc-programs/weld"), from main. */
+/* The program folder a path belongs to ("business", "udc-programs/tewt"), from main. */
 var programCache = {};
 function programOf(parts) {
     var candidates = [];

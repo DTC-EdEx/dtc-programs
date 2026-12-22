@@ -8,7 +8,7 @@
 
 - **Program:** Machining Technology
 - **Canvas sub-account:** [PLACEHOLDER: exact sub-account name]
-- **Designer:** Jodie Ward
+- **Designer:** Ixchel Padilla
 - **Backup designer:** [PLACEHOLDER]
 - **Lead instructor(s):** [PLACEHOLDER]
 - **Program length / schedule:** [PLACEHOLDER, e.g. open-entry, 900 hours]
