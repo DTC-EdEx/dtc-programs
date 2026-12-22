@@ -3,7 +3,7 @@
  * Turn on CSS and JavaScript for one or more programs (Trae or Wes only).
  *
  *   node tools/enable-program-code.js hvacr-technician
- *   node tools/enable-program-code.js udc-programs/weld plumbing-apprenticeship
+ *   node tools/enable-program-code.js udc-programs/tewt plumbing-apprenticeship
  *   node tools/enable-program-code.js --all
  *
  * For each program folder it:

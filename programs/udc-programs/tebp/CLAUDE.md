@@ -7,7 +7,7 @@
 ## Program basics
 
 - **Program:** UDC - TEBP
-- **Canvas sub-account:** [PLACEHOLDER: exact sub-account name]
+- **Canvas sub-account:** UDC - TEBP
 - **Designer:** Ixchel Padilla
 - **Backup designer:** [PLACEHOLDER]
 - **Lead instructor(s):** [PLACEHOLDER]
