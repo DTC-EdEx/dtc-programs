@@ -6,25 +6,23 @@
 > page, and designers use these checks to test a new component before
 > proposing it for SALT (see "Proposing a new SALT component" in `CLAUDE.md`).
 
-*Updated December 9, 2026.*
+*Updated December 22, 2026.*
 
 **Designers check their own pages and code for accessibility and phones.
-Another designer approves every program CSS or JavaScript change. Jodie
-Ward is the team's accessibility expert: ask her whenever you're unsure.**
+Jodie Ward approves every program CSS or JavaScript change, and then Trae or
+Wes approves it. Jodie is the team's accessibility expert: ask her whenever
+you're unsure.**
 
-Think of it like a kitchen: each cook tastes their own dish, a second cook
-tastes it before it goes out, and Jodie is the chef you call over when
-something seems off. She teaches and helps; she doesn't have to taste every
-plate.
+Think of it like a kitchen: each cook tastes their own dish, and a new
+recipe also gets tasted by the chef before it goes on the menu.
 
 ## Who does what
 
 | Who | What they do |
 | --- | --- |
 | **The program's designer** | Builds the pages and the program's `program.css` / `program.js` (only their own programs). Runs every check below before asking for a review. |
-| **Another designer** (any team member except the author) | Reviews and approves program code changes. Opens the Canvas link and tries it, by keyboard and on a phone. |
-| **Jodie Ward** | Answers questions. **Approves every change to SALT** (since December 16, 2026), because SALT runs on every page at the college. |
-| **Trae or Wes** | Decide whether to adopt a SALT proposal, and write or approve every SALT change along with Jodie. |
+| **Jodie Ward** | Answers questions. **Approves every program code change** (since December 22, 2026): opens the Canvas link and tries it, by keyboard and on a phone. **Approves every change to SALT** (since December 16, 2026), because SALT runs on every page at the college. |
+| **Trae or Wes** | Approve program code after Jodie does. Their own program code also needs a Canvas link and Jodie's approval. Decide whether to adopt a SALT proposal, and write or approve every SALT change along with Jodie. |
 
 Pages built only from SALT components need no reviewer: SALT's components
 were already checked, so the designer's own checks are enough.
@@ -36,7 +34,6 @@ Ask her (in Teams, or tag her in the pull request) when:
 - you're building something **interactive that SALT doesn't already have**
   (a game, a tab set, a pop-up, anything that moves or changes);
 - you **aren't sure** whether something passes;
-- you and your reviewer **disagree**;
 - you **propose code for SALT** (she reviews every proposal).
 
 Asking is never a bother. That's what her role is for now.
@@ -49,22 +46,22 @@ Asking is never a bother. That's what her role is for now.
 2. Check it      yourself, with the checklist below, in a Development course.
 3. Pull request  Copy it into your program's program.css / program.js. Fill
                  in the template, with the Canvas link where a reviewer can
-                 try it. Under "Reviewers", pick another designer.
-4. Review        The other designer opens the link, tries it by keyboard and
-                 on a phone, and approves or asks for changes.
-5. Merge         After their approval the Team rules check passes. Merge it,
+                 try it. Under "Reviewers", pick Jodie.
+4. Review        Jodie opens the link, tries it by keyboard and on a phone,
+                 and approves or asks for changes. Then Trae or Wes approves.
+5. Merge         After both approvals the Team rules check passes. Merge it,
                  and it's live in your program's sub-account in about 10
                  minutes.
 6. SALT? (opt.)  Check "Propose for SALT" if other programs could use it.
                  Jodie reviews it, then Trae and Wes decide.
 ```
 
-Only a program's designer (or backup designer) can change its
+Only a program's designer (or backup designer), Trae, or Wes can change its
 `program.css` / `program.js`. The Team rules check blocks anyone else.
 
-**Until people have GitHub usernames** in `.github/guard/people.json`, they
-can't approve in GitHub. The reviewer checks the change and tells Trae or
-Wes in Microsoft Teams, and Trae or Wes merge it.
+**Until Jodie accepts the GitHub organization invitation,** she may not be
+able to be picked under "Reviewers." Send her the pull request link in
+Microsoft Teams instead.
 
 ## Tools (all free)
 
@@ -122,7 +119,7 @@ below find the rest.
       and focus states, corners, and colors match SALT's, and it's clear how
       to use it without instructions.
 
-## What the reviewing designer checks
+## What Jodie checks
 
 Reviewing should take about 15 minutes. Don't just read the code: try it.
 
@@ -136,8 +133,7 @@ Reviewing should take about 15 minutes. Don't just read the code: try it.
 6. Are the template's checkboxes **really done**? Only the program's own
    files changed?
 
-Then **Approve**, or **Request changes** with what you found. Unsure? Ask
-Jodie before approving. Claude can make requested changes in a new session
+Then **Approve**, or **Request changes** with what you found. Claude can make requested changes in a new session
 ("the reviewer asked for these changes in pull request #...").
 
 ## Tips that make every design more accessible

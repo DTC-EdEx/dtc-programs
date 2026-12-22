@@ -30,21 +30,25 @@
  *       * Pages may not contain <script>, <style>, <link>, or style="..."
  *         (styles and scripts go in program.css / program.js).
  *       * program.css / program.js are changed only by the program's
- *         designer (or backup designer), and need another designer's
- *         approval (any team member in people.json other than the author).
- *         The designer checks accessibility and phones first; Jodie is the
- *         team's accessibility expert to ask, not a required approver.
+ *         designer (or backup designer), Trae, or Wes.
  *       * A page change by anyone but the program's designer (or backup
  *         designer) needs the designer's approval, except Heather's changes
  *         to home-page/ and banners/, and Keith's changes to student-lounge/.
  *       * canvas-upload/ loaders, the "Colors" and "Program code" sections of
  *         a program's CLAUDE.md, and adding or removing a program: Trae or Wes.
+ *   - Program CSS and JavaScript, in both phases and for everyone, Trae and
+ *     Wes included (Trae, December 22, 2026): the description links the
+ *     Canvas page where the component was built, Jodie approves
+ *     (accessibility), and Trae or Wes approves (or wrote it). The one
+ *     exception is code a sub-account already had: Trae or Wes tick
+ *     "Existing Canvas code, moved here unchanged".
  *   - development/<name>/: free range, changed only by its owner.
  *   - student-lounges/ (design, examples, code): Wes (or Trae).
  *   - Everything else (CLAUDE.md, README.md, .github/, docs/, templates/,
  *     tools/, anything at the top level): Trae or Wes only.
  *
- * Trae and Wes (the "admins" in people.json) pass every check.
+ * Trae and Wes (the "admins" in people.json) pass every check except the
+ * description and the program code approvals above.
  * The program's designer is read from its CLAUDE.md on main, so a pull
  * request can't change who must approve it.
  */
@@ -101,18 +105,7 @@ if (reviewsFile && fs.existsSync(reviewsFile)) {
         });
     }
 }
-/* An approval from any team member (people.json) other than the author. */
-function approvedByAnotherDesigner() {
-    return Object.keys(people.people || {}).some(function (person) {
-        return !isPerson(person) && approvedByPerson(person);
-    });
-}
-function othersWithUsernames() {
-    return Object.keys(people.people || {}).filter(function (person) {
-        return hasUsername(person) && !isPerson(person);
-    });
-}
-var ANOTHER = "Another designer";
+var ADMIN = "Trae or Wes";
 function approvedByPerson(person) {
     return hasUsername(person) && approvedBy[lower(usernameOf(person))] === true;
 }
@@ -153,8 +146,8 @@ function block(file, why) {
 /* Approvals still needed: "Person" -> [reasons]. */
 var waiting = {};
 function need(person, why) {
-    if (person === ANOTHER) {
-        if (approvedByAnotherDesigner()) return;
+    if (person === ADMIN) {
+        if (isAdmin || admins.some(function (u) { return approvedBy[u] === true; })) return;
     } else if (approvedByPerson(person) || isPerson(person)) return;
     waiting[person] = waiting[person] || [];
     if (waiting[person].indexOf(why) === -1) waiting[person].push(why);
@@ -233,8 +226,24 @@ function checkPage(file, text) {
     }
 }
 
+/* Program CSS or JavaScript (not the Canvas loader files). */
+function isProgramCode(file) {
+    var parts = file.split("/");
+    return parts[0] === "programs" && parts.indexOf("canvas-upload") === -1 && CODE.test(file);
+}
+/* Code a sub-account already had, moved here by Trae or Wes: no new approvals. */
+var movedCode = isAdmin && ticked("Existing Canvas code, moved here unchanged");
+function needCodeApprovals() {
+    if (movedCode) return;
+    need(roles.accessibility, "program CSS or JavaScript needs an accessibility approval first");
+    need(ADMIN, "program CSS or JavaScript needs Trae's or Wes's approval after Jodie's");
+}
+
 changed.forEach(function (file) {
-    if (isAdmin) return;
+    if (isAdmin) {
+        if (isProgramCode(file)) needCodeApprovals();
+        return;
+    }
     var parts = file.split("/");
     var name = parts[parts.length - 1];
     var oldText = fileAt(mergeBase, file);
@@ -300,7 +309,7 @@ changed.forEach(function (file) {
                     (codeDesigners.length ? " (" + codeDesigners.join(" or ") + ")" : "") +
                     ". Ask them, or build it in your Development folder.");
             }
-            need(ANOTHER, "program CSS or JavaScript needs another designer's approval after the designer's own checks (docs/accessibility-review.md)");
+            needCodeApprovals();
             return;
         } else if (CODE.test(name)) {
             return block(file, "program code goes only in the program's own program.css and program.js.");
@@ -356,10 +365,13 @@ if (programChanges.length) {
     if (!filledIn(field("Program"))) missing.push("**Program:** which program this is for.");
     if (!ticked("No student information")) missing.push("Tick \"No student information or personal details are in this change.\"");
 }
-if (pageChanges.length) {
+var codeChanges = movedCode ? [] : programChanges.filter(isProgramCode);
+if (pageChanges.length || codeChanges.length) {
     if (!/https:\/\/davistech(\.beta)?\.instructure\.com\/courses\/\d+\//i.test(field("Canvas page link"))) {
         missing.push("**Canvas page link:** the link to the page in Canvas where it was built and tested (it starts with `https://davistech.instructure.com/courses/`).");
     }
+}
+if (pageChanges.length) {
     [
         ["Canvas accessibility checker", "Accessibility: the Canvas accessibility checker shows no issues."],
         ["UDOIT", "Accessibility: UDOIT shows no errors."],
@@ -373,11 +385,7 @@ if (pageChanges.length) {
 
 var waitingLines = Object.keys(waiting).map(function (person) {
     var line = "- **" + person + "**: " + waiting[person].join("; ") + ".";
-    if (person === ANOTHER) {
-        if (!othersWithUsernames().length) {
-            line += " (No one else's GitHub username is in `.github/guard/people.json` yet, so no one can approve here. Another designer checks it and tells Trae or Wes in Teams, and they merge it.)";
-        }
-    } else if (!hasUsername(person)) {
+    if (person !== ADMIN && !hasUsername(person)) {
         line += " (" + person + "'s GitHub username isn't in `.github/guard/people.json` yet, so they can't approve here. Trae or Wes can merge it after " + person + " checks it.)";
     }
     return line;

@@ -5,15 +5,15 @@
         "on": true,
         "since": "2026-12-11"
     },
-    "admins": ["DurtschiDTCLSA", "WES-GITHUB-USERNAME"],
+    "admins": ["DurtschiDTCLSA", "Wes-Turner-DTC"],
     "people": {
         "Trae Durtschi": "DurtschiDTCLSA",
-        "Wes": "WES-GITHUB-USERNAME",
-        "Heather Andicochea": "HEATHER-GITHUB-USERNAME",
+        "Wes": "Wes-Turner-DTC",
+        "Heather Andicochea": "Handico",
         "Ixchel Padilla": "ixchelpadilla",
-        "Jodie Ward": "JODIE-GITHUB-USERNAME",
-        "Keith Collinwood": "KEITH-GITHUB-USERNAME",
-        "Stacie Gallagher": "STACIE-GITHUB-USERNAME"
+        "Jodie Ward": "JodieWard",
+        "Keith Collinwood": "KeithColli-max",
+        "Stacie Gallagher": "Dunner3021"
     },
     "roles": {
         "accessibility": "Jodie Ward",
