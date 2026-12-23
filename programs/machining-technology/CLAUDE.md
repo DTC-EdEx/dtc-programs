@@ -7,7 +7,7 @@
 ## Program basics
 
 - **Program:** Machining Technology
-- **Canvas sub-account:** [PLACEHOLDER: exact sub-account name]
+- **Canvas sub-account:** CNC Machining (sometimes called Machining)
 - **Designer:** Ixchel Padilla
 - **Backup designer:** [PLACEHOLDER]
 - **Lead instructor(s):** [PLACEHOLDER]
@@ -98,24 +98,38 @@ the page wrapper.
 
 - **SALT program class:** `salt-program-temt` (older name `salt-program-machining` still works) (primary `#C44D00`)
 
-## Program code (paused)
+## Program code (existing code moved here)
 
 Turned on 2026-12-08, paused 2026-12-11 (HTML-only phase, Wes's decision).
 This program's sub-account loads `program.css` and `program.js` from this
-folder, after SALT. For now they stay empty and only Trae or Wes change
-them; pages use SALT components only. See "Program code (paused)" in the
-team `CLAUDE.md`. Home page design stays in SALT (Heather), and Student
+folder, after SALT. On 2026-12-23 the code already running in the sub-account
+was moved here unchanged, so existing pages keep working. Only Trae or Wes
+change it. New pages use SALT components only. See "Program code (paused)" in
+the team `CLAUDE.md`. Home page design stays in SALT (Heather), and Student
 Lounge code stays in `student-lounges/` (Wes).
 
-`canvas-upload/` holds the two loader files for the Canvas sub-account
-theme. Don't change them.
+- The DTC Canvas Theme here is a copy of the one in
+  `programs/udc-programs/temt/` (v45). A fix to one may be needed in the other.
+- The rest of the old Canvas files (DesignPLUS, ReadSpeaker, Davis Tools,
+  module colors, navigation buttons) was a copy of what the root account
+  already loads, so it was not moved.
+- **Known conflict:** the 14-point minimum text size also enlarges small text
+  inside SALT components, so SALT pages here run longer than in other programs.
+
+`canvas-upload/` holds two loader files for the Canvas theme's **CSS file** and
+**JavaScript file** slots only. This code is written for a browser, so leave
+the Mobile app slots as they are. Don't change the loader files.
 
 ### Activities
 
 List each one: what it does, which pages use it, the date it merged, and
 who approved it.
 
-- (none yet)
+- **The DTC Canvas Theme v45** (`dtcsg-` and `ii-` classes): page layout, page
+  navigator, drop-downs, flip cards, image zoom, and the micrometer and caliper
+  practice tools. Existing code, moved 2026-12-23.
+- **14-point minimum text size:** enlarges smaller text in paragraphs, lists,
+  and table cells on every Canvas page. Existing code, moved 2026-12-23.
 
 ## Decisions and notes
 
@@ -123,4 +137,6 @@ who approved it.
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
 
+- 2026-12-23: The existing CSS and JavaScript moved here so the sub-account can
+  use the loader files. (Trae)
 - 2026-12-08 — Program CSS and JavaScript turned on (tools/enable-program-code.js).
