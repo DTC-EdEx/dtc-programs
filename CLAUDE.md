@@ -247,7 +247,7 @@ gets CSS or JavaScript uploaded in Canvas either.
 **Exception: code a sub-account already had.** When Trae or Wes switch a
 sub-account to the loaders, its existing CSS and JavaScript move into its
 folder unchanged, so current pages keep working (UDC - TEMT, December 22,
-2026). That code is not a pattern for new pages.
+2026; Drafting and Design, December 23, 2026). That code is not a pattern for new pages.
 
 **Approvals for program code** (Trae, December 22, 2026). Every component
 added to a program's CSS or JavaScript follows these steps, including Trae's
