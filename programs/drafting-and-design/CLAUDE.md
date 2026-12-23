@@ -7,7 +7,7 @@
 ## Program basics
 
 - **Program:** Drafting and Design
-- **Canvas sub-account:** [PLACEHOLDER: exact sub-account name]
+- **Canvas sub-account:** Architecture (sometimes called Drafting)
 - **Designer:** Heather Andicochea
 - **Backup designer:** [PLACEHOLDER]
 - **Lead instructor(s):** [PLACEHOLDER]
@@ -98,14 +98,20 @@ the page wrapper.
 
 - **SALT program class:** `salt-program-tedr` (older name `salt-program-drafting` still works) (primary `#0072B2`)
 
-## Program code (paused)
+## Program code (existing activities moved here)
 
 Turned on 2026-12-08, paused 2026-12-11 (HTML-only phase, Wes's decision).
 This program's sub-account loads `program.css` and `program.js` from this
-folder, after SALT. For now they stay empty and only Trae or Wes change
-them; pages use SALT components only. See "Program code (paused)" in the
-team `CLAUDE.md`. Home page design stays in SALT (Heather), and Student
-Lounge code stays in `student-lounges/` (Wes).
+folder, after SALT. `program.css` is empty. `program.js` holds two activities
+that were already running in the sub-account, moved here unchanged on
+2026-12-23 so existing pages keep working. Only Trae or Wes change them. New
+pages use SALT components only. See "Program code (paused)" in the team
+`CLAUDE.md`. Home page design stays in SALT (Heather), and Student Lounge
+code stays in `student-lounges/` (Wes).
+
+The rest of the old Canvas files (DesignPLUS, ReadSpeaker, Davis Tools,
+module colors, navigation buttons) was a copy of what the root account
+already loads, so it was not moved.
 
 `canvas-upload/` holds the two loader files for the Canvas sub-account
 theme. Don't change them.
@@ -115,7 +121,11 @@ theme. Don't change them.
 List each one: what it does, which pages use it, the date it merged, and
 who approved it.
 
-- (none yet)
+- **Visual glossary** (`dt-visual-glossary`): one term at a time, with term
+  buttons, Previous / Next, and a progress bar. Existing code, moved 2026-12-23.
+- **Thread callouts** (`dt-uts-callout`, `dt-metric-callout`): explains each
+  part of a Unified or Metric thread note. Existing code, moved 2026-12-23.
+- Pages that use them: [PLACEHOLDER]
 
 ## Decisions and notes
 
@@ -123,4 +133,6 @@ who approved it.
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
 
+- 2026-12-23: Two existing activities moved here from the Canvas theme so the
+  sub-account can use the loader files. (Trae)
 - 2026-12-08 — Program CSS and JavaScript turned on (tools/enable-program-code.js).
