@@ -120,6 +120,10 @@ who approved it.
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
 
+- 2026-12-23: UDC students must not be able to message each other. Along
+  with the Canvas permissions, every UDC `program.css` hides the Inbox
+  link (a deliberate exception to "never restyle Canvas's own menus"). A new
+  UDC program folder needs the same rule. (Trae)
 - 2026-12-08 — Program CSS and JavaScript turned on (tools/enable-program-code.js).
 
 - 2026-12-04 — UDC programs have no Student Lounges. Their orientation

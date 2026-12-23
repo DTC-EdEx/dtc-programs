@@ -6,7 +6,18 @@
    Follow docs/salt-look-and-feel.md: colors and corners come only from
    var(--salt-...) settings, so pages keep the SALT look and each program's
    colors. Program COLORS themselves live in DTC-Main-SALT.
-   Paused: stays empty while designers build HTML only (see
+   Paused: only the UDC Inbox rule below while designers build HTML only (see
    "Program code (paused)" in CLAUDE.md).
    Never restyle Canvas's own menus, buttons, or pages, or SALT's components.
    ========================================================= */
+
+/* UDC ONLY: hide the Canvas Inbox link (Trae, 2026-12-23). UDC students must not
+   message each other. This is a deliberate exception to "never restyle Canvas's
+   own menus": keep it, and don't copy it to main campus programs. It is in every
+   UDC file because each course loads its own sub-account's theme. Use it along
+   with the Canvas permissions, not instead of them.
+   Line 1: the side menu. Line 2: any other Inbox link, such as the menu on small screens. */
+#global_nav_conversations_link,
+a[href="/conversations"] {
+    display: none !important;
+}

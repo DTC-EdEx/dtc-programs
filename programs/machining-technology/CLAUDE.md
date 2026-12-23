@@ -79,6 +79,8 @@ unless the designer says otherwise for one page.
 
 - **Drop-downs, tabs, and flip cards (content that starts hidden):**
   [PLACEHOLDER: fine to use, use sparingly, or avoid and show everything]
+- **Text size:** at least 14 point everywhere it applies today, including SALT
+  pages. The program wants to keep this. (Trae, 2026-12-23)
 - **Page length and layout:** [PLACEHOLDER: short pages, one long scrolling
   page, checklists, lots of pictures, ...]
 - **Home page needs:** [PLACEHOLDER: what students must find in the first
@@ -103,7 +105,8 @@ the page wrapper.
 Turned on 2026-12-08, paused 2026-12-11 (HTML-only phase, Wes's decision).
 This program's sub-account loads `program.css` and `program.js` from this
 folder, after SALT. On 2026-12-23 the code already running in the sub-account
-was moved here unchanged, so existing pages keep working. Only Trae or Wes
+was moved here so existing pages keep working. The one change since: the rule
+that hid the Canvas Inbox is gone. Only Trae or Wes
 change it. New pages use SALT components only. See "Program code (paused)" in
 the team `CLAUDE.md`. Home page design stays in SALT (Heather), and Student
 Lounge code stays in `student-lounges/` (Wes).
@@ -137,6 +140,9 @@ who approved it.
 - 2026-12-01 — Instructors want the calendar link at the top of the home page. (Stacie)
 -->
 
+- 2026-12-23: Main campus Machining students keep the Canvas Inbox. The rule that
+  hid it came with the UDC - TEMT theme, so it was removed here. When copying a
+  theme fix from UDC - TEMT, leave its Inbox rules behind. (Trae)
 - 2026-12-23: The existing CSS and JavaScript moved here so the sub-account can
   use the loader files. (Trae)
 - 2026-12-08 — Program CSS and JavaScript turned on (tools/enable-program-code.js).

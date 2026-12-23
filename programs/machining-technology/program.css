@@ -1,5 +1,5 @@
 /* Machining Technology (Canvas sub-account: CNC Machining): browser CSS.
-   Moved from the Canvas sub-account theme on 2026-12-23 with no code changes: the
+   Moved from the Canvas sub-account theme on 2026-12-23 with one later change (see SECTION 0): the
    DTC Canvas Theme v45 (same as UDC - TEMT), then a 14-point minimum text size.
    GitHub is now the source. Only Trae or Wes merge changes (HTML-only phase). */
 /* ==========================================================================
@@ -70,7 +70,7 @@
 /* ==========================================================================
    SECTION 0 — CANVAS ADMIN TWEAKS + PRINT RULES (unchanged)
    ========================================================================== */
-#global_nav_conversations_link { display: none; }
+/* Machining only: the Inbox-hiding rule was removed 2026-12-23. It is for UDC, not main campus. */
 .question_holder { page-break-inside: avoid; }
 .answer { page-break-inside: avoid; }
 
