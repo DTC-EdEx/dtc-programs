@@ -5454,3 +5454,14 @@ table.ii-bd tr:last-child td{border-bottom:none}
 .ii--canvas table.ii-bd td:last-child{font-size:23px;width:130px}
 .ii--canvas .ii-readform{font-size:19px;padding:11px 8px}
 .ii--canvas .ii-hint{font-size:14px}
+
+/* UDC ONLY: hide the Canvas Inbox link (Trae, 2026-12-23). UDC students must not
+   message each other. This is a deliberate exception to "never restyle Canvas's
+   own menus": keep it, and don't copy it to main campus programs. It is in every
+   UDC file because each course loads its own sub-account's theme. Use it along
+   with the Canvas permissions, not instead of them.
+   Line 1: the side menu. Line 2: any other Inbox link, such as the menu on small screens. */
+#global_nav_conversations_link,
+a[href="/conversations"] {
+    display: none !important;
+}
