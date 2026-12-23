@@ -25,9 +25,10 @@ then `udc-programs/program.*`, then its own `udc-programs/tewt/program.*`.
 
 Use the **same file** for the browser slot and the Mobile app slot.
 
-**One exception: UDC - TEMT.** It had its own code before SALT, with different
+**Exceptions. UDC - TEMT** had its own code before SALT, with different
 CSS for the Canvas app, so it has three loader files. Follow the table in
-`programs/udc-programs/temt/CLAUDE.md`.
+`programs/udc-programs/temt/CLAUDE.md`. **Machining Technology** uses its two
+loader files in the browser slots only; leave its Mobile app slots as they are.
 
 ## One-time setup (root account admin)
 
